@@ -11,6 +11,22 @@ APP=Path(__file__).resolve().parents[1]/'streamlit_app.py'
 
 
 class DashboardTests(unittest.TestCase):
+    def test_st_limit_preview_does_not_present_existing_signals_as_live_data(self):
+        with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
+            (Path(folder)/'latest.json').write_text(json.dumps({'module':'super-trend',
+                'schema_version':1,'data_interval':'1d','records':[],
+                'triggers':[{'ticker':'000977','signal':'买入'}]}),encoding='utf-8')
+            app=AppTest.from_file(str(APP)).run(timeout=15)
+            app.sidebar.radio[0].set_value('st-板').run(timeout=15)
+            self.assertFalse(app.exception)
+            self.assertEqual(app.title[0].value,'st-板 股票监控')
+            self.assertIn('尚未接入',app.info[0].value)
+            self.assertEqual(app.metric[0].value,'待接入')
+            self.assertEqual(len(app.dataframe),4)
+            self.assertTrue(all(frame.value.empty for frame in app.dataframe))
+            self.assertIn('触发信号',app.dataframe[0].value.columns)
+            self.assertIn('封板选股日',app.dataframe[3].value.columns)
+
     def test_old_snapshot_is_not_shown_as_supertrend(self):
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
             (Path(folder)/'latest.json').write_text(json.dumps({'app':'A-CROSS','triggered':[{'ticker':'000977'}]}),encoding='utf-8')

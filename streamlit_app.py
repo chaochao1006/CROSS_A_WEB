@@ -125,8 +125,53 @@ def render_short_risk():
         st.write('0—3分：反弹正常；4—5分：偏热；6—7分：过热；8分及以上：衰竭风险。触发门槛严格大于6分。行情过期、失败或不足60日不触发。')
 
 
+def render_st_limit_preview():
+    st.title('st-板 股票监控')
+    st.caption('日线 ATR(10) × 3 · 收盘确认信号 · 下一交易日开盘执行')
+    st.info('页面预览：动态封板股票池、行情计算和每日自动更新尚未接入。以下表格仅展示字段，不代表没有触发信号。')
+    with st.container(border=True):
+        st.markdown('**股票池：上一交易日收盘封板的沪深主板股票**')
+        st.write('排除科创板、创业板、北交所；盘中触及涨停、收盘已开板的股票不纳入。封板按各股票实际涨停价判断，不统一假设涨幅为10%。')
+        st.caption('T 为本次已收盘的信号计算日；选股日为 T 的上一交易日，周末和节假日顺延至此前交易日。股票池每日重新生成，不自动累积历史名单。')
+
+    columns = st.columns(4)
+    for column, label, value in zip(columns,
+                                    ['封板选股日（T−1）', '信号计算日（T）', '入池股票数', '当日买入 / 卖出'],
+                                    ['待接入', '待接入', '—', '— / —']):
+        column.metric(label, value)
+
+    st.subheader('当日触发记录')
+    st.caption('正式接入后按买入在前、卖出在后排列。ST线是趋势参考线，不是委托成交价；计划执行价为下一交易日开盘价。')
+    st.dataframe(pd.DataFrame(columns=['代码', '名称', '触发信号', '封板选股日', '行情日期',
+                                       '复权收盘价', 'Supertrend线', '计划执行日']),
+                 width='stretch', hide_index=True)
+
+    state_columns = ['代码', '名称', '封板选股日', '行情日期', '复权收盘价',
+                     'Supertrend线', '最近触发日', '最近触发']
+    for title in ['股票池当前信号：持有', '股票池当前信号：观望']:
+        st.subheader(title)
+        st.dataframe(pd.DataFrame(columns=state_columns), width='stretch', hide_index=True)
+    st.caption('持有 / 观望表示 Supertrend 当前方向，不代表账户实际仓位。入池时已经处于多头方向的股票不补发买入信号；买卖触发只在趋势翻转当日产生。')
+
+    st.subheader('每日封板股票池')
+    st.dataframe(pd.DataFrame(columns=['代码', '名称', '所属市场', '封板选股日',
+                                       '封板日收盘价（不复权）', '涨停价（不复权）', '连板数', '数据状态']),
+                 width='stretch', hide_index=True)
+    st.caption('连板数仅作为展示字段；暂无数据时保持空白。ST股暂不额外剔除。行情异常的股票将单独提示，不混入正常信号。')
+    with st.expander('历史触发记录'):
+        st.info('待接入后记录真实触发；当前没有生成历史数据。')
+    with st.expander('规则与待补充内容'):
+        st.write('买入：Supertrend 由空头翻为多头，收盘确认后，计划下一交易日开盘买入。')
+        st.write('卖出：Supertrend 由多头翻为空头，收盘确认后，计划下一交易日开盘卖出。')
+        st.write('日更名单只用于当天筛选。已退出股票池的股票不会自动继续跟踪；如需跟踪已买入股票直至卖出，可后续增加独立持仓跟踪区。')
+        st.write('当前仅完成页面布局；封板数据源、交易日历、每日计算、历史存储及云端定时任务将在接入阶段完成。')
+
+
 st.set_page_config(page_title='股票监控',page_icon='📈',layout='wide')
-module = st.sidebar.radio('监控模块', ['Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险'])
+module = st.sidebar.radio('监控模块', ['Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险', 'st-板'])
+if module == 'st-板':
+    render_st_limit_preview()
+    st.stop()
 if module == '短线风险':
     if st.button('刷新数据'):
         st.rerun()
