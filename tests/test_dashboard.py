@@ -22,10 +22,11 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual(app.title[0].value,'st-板 股票监控')
             self.assertIn('尚未接入',app.info[0].value)
             self.assertEqual(app.metric[0].value,'待接入')
-            self.assertEqual(len(app.dataframe),4)
+            self.assertEqual(len(app.dataframe),5)
             self.assertTrue(all(frame.value.empty for frame in app.dataframe))
             self.assertIn('触发信号',app.dataframe[0].value.columns)
-            self.assertIn('封板选股日',app.dataframe[3].value.columns)
+            self.assertIn('历史买入触发日',app.dataframe[1].value.columns)
+            self.assertIn('往前3交易日是否买入',app.dataframe[4].value.columns)
 
     def test_old_snapshot_is_not_shown_as_supertrend(self):
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
