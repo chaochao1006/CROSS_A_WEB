@@ -15,34 +15,53 @@ from super_trend_core import a_trade_dates, completed_prices, calculate_supertre
 from run_monitor import save_json, require_fresh_coverage
 
 
+def validate_limit_pool(payload):
+    if not isinstance(payload, dict):
+        raise ValueError('Malformed historical limit-up response')
+    data = payload.get('data')
+    if not isinstance(data, dict) or not isinstance(data.get('pool'), list):
+        raise ValueError('Historical limit-up pool unavailable')
+    rows = data['pool']
+    if not rows:
+        raise ValueError('Empty pool; historical completeness cannot be confirmed')
+    codes = [row['c'] for row in rows]
+    if len(codes) != len(set(codes)) or int(data.get('tc', -1)) != len(codes):
+        raise ValueError('Limit-up pool contains duplicates or does not match total count')
+    return rows
+
+
 def fetch_limit_pool(day, audit_dir):
     path = audit_dir / f'limit-up-{day}.json'
+    payload = None
     if path.exists():
-        payload = json.loads(path.read_text(encoding='utf-8'))
-    else:
+        try:
+            cached = json.loads(path.read_text(encoding='utf-8'))
+            validate_limit_pool(cached)
+            payload = cached
+        except (OSError, ValueError, KeyError, TypeError):
+            pass  # Never silently deduplicate an incomplete cached response.
+    if payload is None:
         for attempt in range(3):
             try:
                 response = requests.get('https://push2ex.eastmoney.com/getTopicZTPool',
                     params={'ut':'7eea3edcaed734bea9cbfc24409ed989', 'dpt':'wz.ztzt',
                             'Pageindex':0, 'pagesize':10000, 'sort':'fbt:asc',
-                            'date':day.replace('-', '')}, timeout=25)
+                            'date':day.replace('-', ''), '_':time.time_ns()}, timeout=25)
                 response.raise_for_status()
                 payload = response.json()
-                if not isinstance(payload.get('data'), dict) or 'pool' not in payload['data']:
-                    raise ValueError(f'{day}: historical limit-up pool unavailable')
+                validate_limit_pool(payload)
                 path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
                 break
-            except (requests.RequestException, ValueError):
+            except (requests.RequestException, ValueError, KeyError, TypeError):
                 if attempt == 2:
                     raise
                 time.sleep(1)
-    rows = payload['data']['pool']
-    if not rows:
-        raise ValueError(f'{day}: empty pool; cannot assume historical coverage is complete')
+    rows = validate_limit_pool(payload)
     # Positive allow-list excludes STAR, ChiNext and Beijing securities.
     main = {r['c']:r for r in rows if r['c'].startswith(('000','001','002','003','600','601','603','605'))}
     return main, {'requested_date':day, 'response_qdate':payload['data'].get('qdate'),
-                  'source_count':len(rows), 'main_board_count':len(main)}
+                  'source_count':len(rows), 'source_unique_count':len(rows),
+                  'count_verified':True, 'main_board_count':len(main)}
 
 
 def resolve_as_of(as_of=None, now=None):

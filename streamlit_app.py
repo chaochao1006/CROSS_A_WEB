@@ -142,7 +142,7 @@ def render_st_limit_trial(snapshot):
              len(rows)-len(fresh), sum(r['signal']=='买入' for r in fresh), len({r['ticker'] for r in snapshot['recent_buys']})]):
         col.metric(label, value)
     labels = {'ticker':'代码', 'company_name':'名称', 'tracking_state':'跟踪状态',
-        'pool_date':'涨停封板选股日', 'remaining_sessions':'剩余跟踪交易日', 'expiry_date':'跟踪到期日',
+        'pool_date':'最近涨停封板日', 'remaining_sessions':'剩余跟踪交易日', 'expiry_date':'跟踪到期日',
         'exit_date':'退出名单日', 'data_date':'行情日期', 'close':'复权收盘价', 'supertrend':'Supertrend线',
         'signal':'触发信号', 'execution_date':'计划执行日', 'state':'当前信号',
         'last_event':'最近买入信号', 'last_event_date':'最近买入触发日', 'recent_buy':'往前3交易日是否买入',
@@ -156,11 +156,12 @@ def render_st_limit_trial(snapshot):
                      width='stretch', hide_index=True)
 
     st.subheader('当日买入触发记录')
-    show([r for r in snapshot['triggers'] if r.get('signal')=='买入'], ['ticker','company_name','tracking_state','signal','data_date',
+    show([r for r in snapshot['triggers'] if r.get('signal')=='买入'], ['ticker','company_name','tracking_state','pool_date',
+                               'remaining_sessions','expiry_date','signal','data_date',
                                'close','supertrend','execution_date'])
     if not snapshot['triggers']:
         st.info('正常计算的股票在本次信号计算日没有新买入触发。')
-    st.caption('ST线是趋势参考线，不是成交价；表中计划执行日为信号后的交易日。')
+    st.caption('“当日买入”指本次行情日期新出现ST买入，不要求当天涨停；延续跟踪股票依据最近涨停日保留5个交易日。ST线不是成交价，计划执行日为信号后的交易日。')
     st.subheader('当日名单：往前3个交易日买入信号')
     show(snapshot['recent_buys'], ['ticker','company_name','pool_date','buy_date','sessions_ago',
                                  'original_execution_date','state'])

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 
 import pandas as pd
 
@@ -12,6 +12,29 @@ import st_limit_monitor as monitor
 
 
 class LimitTrialTests(unittest.TestCase):
+    def test_duplicate_cache_and_responses_are_retried_instead_of_losing_stocks(self):
+        first={'c':'000001','n':'first','p':10000}
+        missing={'c':'605488','n':'second','p':51450}
+        invalid={'data':{'tc':2,'pool':[first,first]}}
+        valid={'data':{'tc':2,'pool':[first,missing],'qdate':20261130}}
+        with self.assertRaises(ValueError):
+            monitor.validate_limit_pool(invalid)
+        with self.assertRaises(ValueError):
+            monitor.validate_limit_pool({'data':{'tc':2,'pool':[first]}})
+        response=Mock()
+        response.json.side_effect=[invalid,valid]
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(monitor.requests,'get',return_value=response) as get, \
+                patch.object(monitor.time,'sleep'):
+            path=Path(folder)/'limit-up-2026-11-24.json'
+            path.write_text(json.dumps(invalid),encoding='utf-8')
+            rows,metadata=monitor.fetch_limit_pool('2026-11-24',Path(folder))
+            self.assertEqual(set(rows),{'000001','605488'})
+            self.assertEqual(get.call_count,2)
+            self.assertIn('_',get.call_args.kwargs['params'])
+            self.assertTrue(metadata['count_verified'])
+            self.assertEqual(len(monitor.validate_limit_pool(json.loads(path.read_text(encoding='utf-8')))),2)
+
     def test_five_day_retention_and_prior_three_sessions_exclude_today(self):
         dates = pd.bdate_range('2026-11-02', '2026-12-10')
         target = pd.Timestamp('2026-11-26')
