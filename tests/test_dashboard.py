@@ -11,6 +11,24 @@ APP=Path(__file__).resolve().parents[1]/'streamlit_app.py'
 
 
 class DashboardTests(unittest.TestCase):
+    def test_st_limit_trial_shows_dated_results_separately_from_today(self):
+        snapshot={'module':'st-limit','schema_version':1,'mode':'historical-trial',
+                  'as_of':'2026-11-26','pool_date':'2026-11-25',
+                  'lookback_dates':['2026-11-23','2026-11-24','2026-11-25'],
+                  'coverage_note':'fixture','records':[], 'triggers':[], 'recent_buys':[],
+                  'current_pool_count':0,'failure_count':0}
+        with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
+            target=Path(folder)/'st-limit'
+            target.mkdir()
+            (target/'trial.json').write_text(json.dumps(snapshot),encoding='utf-8')
+            app=AppTest.from_file(str(APP)).run(timeout=15)
+            app.sidebar.radio[0].set_value('st-板').run(timeout=15)
+            self.assertFalse(app.exception)
+            self.assertIn('历史试跑',app.info[0].value)
+            self.assertIn('2026-11-26',app.info[0].value)
+            self.assertEqual(len(app.dataframe),5)
+            self.assertIn('历史买入触发日',app.dataframe[1].value.columns)
+
     def test_st_limit_preview_does_not_present_existing_signals_as_live_data(self):
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
             (Path(folder)/'latest.json').write_text(json.dumps({'module':'super-trend',

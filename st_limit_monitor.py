@@ -1,0 +1,169 @@
+"""Manually dated st-板 trial; does not enable a scheduled cloud job."""
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import time
+
+import pandas as pd
+import requests
+
+from market_data_fallback import _daily_block
+from super_trend_core import a_trade_dates, completed_prices, calculate_supertrend, ROOT
+
+
+def fetch_limit_pool(day, audit_dir):
+    path = audit_dir / f'limit-up-{day}.json'
+    if path.exists():
+        payload = json.loads(path.read_text(encoding='utf-8'))
+    else:
+        for attempt in range(3):
+            try:
+                response = requests.get('https://push2ex.eastmoney.com/getTopicZTPool',
+                    params={'ut':'7eea3edcaed734bea9cbfc24409ed989', 'dpt':'wz.ztzt',
+                            'Pageindex':0, 'pagesize':10000, 'sort':'fbt:asc',
+                            'date':day.replace('-', '')}, timeout=25)
+                response.raise_for_status()
+                payload = response.json()
+                if not isinstance(payload.get('data'), dict) or 'pool' not in payload['data']:
+                    raise ValueError(f'{day}: historical limit-up pool unavailable')
+                path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
+                break
+            except (requests.RequestException, ValueError):
+                if attempt == 2:
+                    raise
+                time.sleep(1)
+    rows = payload['data']['pool']
+    if not rows:
+        raise ValueError(f'{day}: empty pool; cannot assume historical coverage is complete')
+    # Positive allow-list excludes STAR, ChiNext and Beijing securities.
+    main = {r['c']:r for r in rows if r['c'].startswith(('000','001','002','003','600','601','603','605'))}
+    return main, {'requested_date':day, 'response_qdate':payload['data'].get('qdate'),
+                  'source_count':len(rows), 'main_board_count':len(main)}
+
+
+def run_trial(as_of, output):
+    dates = a_trade_dates()
+    target = pd.Timestamp(as_of)
+    if target not in dates or target >= pd.Timestamp.now(tz='Asia/Shanghai').tz_localize(None).normalize():
+        raise ValueError('Trial requires a completed historical A-share trading date')
+    pos = dates.get_loc(target)
+    pool_dates = dates[pos-6:pos]
+    window = dates[pos-3:pos]
+    output.mkdir(parents=True, exist_ok=True)
+    audit = output / f'audit-{as_of}'
+    audit.mkdir(exist_ok=True)
+    pools, sources = {}, []
+    for day in pool_dates:
+        key = str(day.date())
+        pools[key], metadata = fetch_limit_pool(key, audit)
+        sources.append(metadata)
+        print(f'pool {key}: {len(pools[key])} main-board stocks', flush=True)
+    current_day = str(pool_dates[-1].date())
+    members = {}
+    for offset, day in enumerate(pool_dates):
+        key = str(day.date())
+        for ticker, item in pools[key].items():
+            current = offset == 5
+            remaining = None if current else offset + 1
+            members[ticker] = {'ticker':ticker, 'company_name':item['n'], 'market':'A',
+                'pool_date':key, 'tracking_state':'当日名单' if current else '延续跟踪',
+                'remaining_sessions':remaining,
+                'exit_date':None if current else str(dates[pos-6+offset+2].date()),
+                'expiry_date':None if current else str(dates[pos+remaining-1].date()),
+                'limit_close':item['p']/1000, 'consecutive_limits':item.get('lbc')}
+
+    def worker(item):
+        item = dict(item)
+        ticker = item['ticker']
+        try:
+            # qdate in this endpoint can report today's service date even for
+            # historical requests. Validate each membership against raw dated bars.
+            raw_path = audit / f'{ticker}-raw.csv'
+            if raw_path.exists():
+                raw = pd.read_csv(raw_path, index_col=0, parse_dates=True)
+            else:
+                raw = _daily_block(('sh' if ticker.startswith('6') else 'sz')+ticker,
+                                   str((pool_dates[0]-pd.Timedelta(days=7)).date()), as_of, '')
+                raw.to_csv(raw_path)
+            for day, pool in pools.items():
+                if ticker not in pool:
+                    continue
+                row = raw.loc[pd.Timestamp(day)]
+                if abs(float(row.Close)-pool[ticker]['p']/1000) > .011 or abs(float(row.Close)-float(row.High)) > .011:
+                    raise ValueError(f'{day}: limit-up pool does not match dated raw close/high')
+            price_path = audit / f'{ticker}-adjusted.csv'
+            meta_path = audit / f'{ticker}-source.json'
+            if price_path.exists() and meta_path.exists():
+                prices = pd.read_csv(price_path, index_col=0, parse_dates=True)
+                meta = json.loads(meta_path.read_text(encoding='utf-8'))
+                source, note = meta['source'], meta['note']
+            else:
+                prices, source, note = completed_prices(ticker, as_of)
+                prices.to_csv(price_path)
+                meta_path.write_text(json.dumps({'source':source, 'note':note}, ensure_ascii=False), encoding='utf-8')
+            prices = prices.loc['2016-01-01':as_of]
+            if prices.empty or prices.index[-1] != target:
+                raise ValueError('Missing target-day close; stale data excluded')
+            st = calculate_supertrend(prices)
+            recent = st.loc[st.index.isin(window) & (st.event == '买入')]
+            events = st[st.event != '']
+            current = item['tracking_state'] == '当日名单'
+            item.update({'data_date':as_of, 'close':float(st.iloc[-1].Close),
+                'supertrend':float(st.iloc[-1].supertrend),
+                'state':'持有' if st.iloc[-1].direction == 1 else '观望',
+                'signal':st.iloc[-1].event, 'execution_date':str(dates[pos+1].date()),
+                'last_event':events.iloc[-1].event if len(events) else '',
+                'last_event_date':str(events.index[-1].date()) if len(events) else '',
+                'recent_buy':'有' if len(recent) else '无', 'recent_buys':[],
+                'health':'正常', 'data_source':source, 'adjustment_note':note,
+                'daily_bar_count':len(prices), 'pool_price_verified':True})
+            if not all(day in st.index for day in window):
+                item['recent_buy'] = '数据不足'
+            if current:
+                for day in recent.index:
+                    idx = dates.get_loc(day)
+                    sold = st.loc[(st.index > day) & (st.event == '卖出')]
+                    item['recent_buys'].append({'ticker':ticker, 'company_name':item['company_name'],
+                        'pool_date':item['pool_date'], 'buy_date':str(day.date()),
+                        'sessions_ago':int(pos-idx), 'original_execution_date':str(dates[idx+1].date()),
+                        'state':item['state'], 'sold_since':'是' if len(sold) else '否'})
+            else:
+                item['recent_buy'] = '—'
+        except Exception as exc:
+            item.update({'health':'更新失败', 'error':str(exc), 'recent_buy':'数据不足',
+                         'recent_buys':[], 'signal':'', 'state':None})
+        return item
+
+    records = []
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        for record in executor.map(worker, members.values()):
+            records.append(record)
+            if len(records) % 20 == 0 or len(records) == len(members):
+                print(f'calculated {len(records)}/{len(members)}; errors {sum(r["health"] != "正常" for r in records)}', flush=True)
+    fresh = [r for r in records if r['health']=='正常']
+    triggers = sorted([r for r in fresh if r['signal']], key=lambda r:0 if r['signal']=='买入' else 1)
+    snapshot = {'module':'st-limit', 'schema_version':1, 'mode':'historical-trial',
+        'as_of':as_of, 'pool_date':current_day, 'lookback_dates':[str(d.date()) for d in window],
+        'generated_at_cn':pd.Timestamp.now(tz='Asia/Shanghai').isoformat(),
+        'strategy':{'interval':'1d', 'atr_length':10, 'multiplier':3, 'carry_sessions':5},
+        'coverage_note':'东方财富涨停池不含ST股票及未中断连续一字涨停的新股；接口qdate可能为服务当日，历史入池逐条用不复权收盘价及最高价核验。',
+        'pool_sources':sources, 'stock_pool_count':len(records), 'current_pool_count':len(pools[current_day]),
+        'success_count':len(fresh), 'failure_count':len(records)-len(fresh),
+        'records':records, 'triggers':triggers,
+        'recent_buys':[b for r in fresh for b in r['recent_buys']]}
+    target_path = output / f'trial-{as_of}.json'
+    target_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
+    (output/'trial.json').write_text(target_path.read_text(encoding='utf-8'), encoding='utf-8')
+    print(json.dumps({k:v for k,v in snapshot.items() if k in ('as_of','stock_pool_count','current_pool_count','success_count','failure_count')}, ensure_ascii=True), flush=True)
+    return snapshot
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--as-of', required=True)
+    parser.add_argument('--output', type=Path, default=ROOT/'data'/'st-limit')
+    args = parser.parse_args()
+    run_trial(args.as_of, args.output)

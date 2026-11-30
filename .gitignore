@@ -4,3 +4,4 @@ __pycache__/
 data/last_run.log
 *.docx
 EXCLE/
+data/st-limit/audit-*/
