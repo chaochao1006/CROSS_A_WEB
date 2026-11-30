@@ -12,11 +12,16 @@ APP=Path(__file__).resolve().parents[1]/'streamlit_app.py'
 
 class DashboardTests(unittest.TestCase):
     def test_st_limit_trial_shows_dated_results_separately_from_today(self):
+        base={'company_name':'fixture','health':'正常','state':'持有','signal':'买入',
+              'tracking_state':'当日名单','data_date':'2026-11-26','pool_date':'2026-11-26'}
+        current={**base,'ticker':'000001'}
+        retained={**base,'ticker':'605488','tracking_state':'延续跟踪','pool_date':'2026-11-24'}
         snapshot={'module':'st-limit','schema_version':2,'mode':'historical-trial','only_buy':True,
                   'as_of':'2026-11-26','pool_date':'2026-11-26',
                   'lookback_dates':['2026-11-23','2026-11-24','2026-11-25'],
-                  'coverage_note':'fixture','records':[], 'triggers':[], 'recent_buys':[],
-                  'current_pool_count':0,'failure_count':0}
+                  'coverage_note':'fixture','records':[current,retained],
+                  'triggers':[retained,{**current,'ticker':'000003','signal':'卖出'},current],
+                  'recent_buys':[],'current_pool_count':1,'failure_count':0}
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
             target=Path(folder)/'st-limit'
             target.mkdir()
@@ -26,8 +31,10 @@ class DashboardTests(unittest.TestCase):
             self.assertFalse(app.exception)
             self.assertIn('历史试跑',app.info[0].value)
             self.assertIn('2026-11-26',app.info[0].value)
-            self.assertEqual(len(app.dataframe),6)
-            self.assertIn('历史买入触发日',app.dataframe[1].value.columns)
+            self.assertEqual(len(app.dataframe),7)
+            self.assertEqual(app.dataframe[0].value['代码'].tolist(),['000001'])
+            self.assertEqual(app.dataframe[1].value['代码'].tolist(),['605488'])
+            self.assertIn('历史买入触发日',app.dataframe[2].value.columns)
 
     def test_st_limit_preview_does_not_present_existing_signals_as_live_data(self):
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):

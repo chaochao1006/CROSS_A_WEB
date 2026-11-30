@@ -156,11 +156,15 @@ def render_st_limit_trial(snapshot):
                      width='stretch', hide_index=True)
 
     st.subheader('当日买入触发记录')
-    show([r for r in snapshot['triggers'] if r.get('signal')=='买入'], ['ticker','company_name','tracking_state','pool_date',
-                               'remaining_sessions','expiry_date','signal','data_date',
-                               'close','supertrend','execution_date'])
-    if not snapshot['triggers']:
-        st.info('正常计算的股票在本次信号计算日没有新买入触发。')
+    for tracking in ['当日名单', '延续跟踪']:
+        triggers = [r for r in snapshot['triggers']
+                    if r.get('signal')=='买入' and r.get('tracking_state')==tracking]
+        st.markdown(f'#### {tracking}（{len(triggers)}只）')
+        show(triggers, ['ticker','company_name','tracking_state','pool_date',
+                        'remaining_sessions','expiry_date','signal','data_date',
+                        'close','supertrend','execution_date'])
+        if not triggers:
+            st.info(f'{tracking}中暂无当日新买入触发。')
     st.caption('“当日买入”指本次行情日期新出现ST买入，不要求当天涨停；延续跟踪股票依据最近涨停日保留5个交易日。ST线不是成交价，计划执行日为信号后的交易日。')
     st.subheader('当日名单：往前3个交易日买入信号')
     show(snapshot['recent_buys'], ['ticker','company_name','pool_date','buy_date','sessions_ago',
