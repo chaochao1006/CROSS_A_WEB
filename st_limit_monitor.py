@@ -1,4 +1,4 @@
-"""Manually dated st-板 trial; does not enable a scheduled cloud job."""
+"""Daily same-close limit-up watchlist with buy-only Supertrend alerts."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,8 @@ import pandas as pd
 import requests
 
 from market_data_fallback import _daily_block
-from super_trend_core import a_trade_dates, completed_prices, calculate_supertrend, ROOT
+from super_trend_core import a_trade_dates, completed_prices, calculate_supertrend, session_context, ROOT
+from run_monitor import save_json, require_fresh_coverage
 
 
 def fetch_limit_pool(day, audit_dir):
@@ -44,13 +45,47 @@ def fetch_limit_pool(day, audit_dir):
                   'source_count':len(rows), 'main_board_count':len(main)}
 
 
-def run_trial(as_of, output):
+def resolve_as_of(as_of=None, now=None):
+    closed, _ = session_context('A', now)
+    if as_of is not None and pd.Timestamp(as_of) > pd.Timestamp(closed):
+        raise ValueError('Requested date is not a completed A-share session')
+    return as_of or closed
+
+
+def save_results(output, snapshot):
+    if snapshot['mode'] == 'historical-trial':
+        save_json(output / f"trial-{snapshot['as_of']}.json", snapshot)
+        save_json(output / 'trial.json', snapshot)
+        return
+    # Only current-session buy events enter the daily alert history. A buy
+    # found by the three-session lookback is not a new event today.
+    history_path = output / 'history.json'
+    try:
+        previous = json.loads(history_path.read_text(encoding='utf-8'))
+        old = previous.get('records', []) if previous.get('schema_version') == 2 else []
+    except (OSError, ValueError):
+        old = []
+    events = {(r['ticker'], r['data_date']):r for r in old if r.get('signal') == '买入'}
+    for row in snapshot['triggers']:
+        events[(row['ticker'], row['data_date'])] = row
+    history = sorted(events.values(), key=lambda r:(r['data_date'], r['ticker']), reverse=True)
+    save_json(history_path, {'module':'st-limit','schema_version':2,
+                            'updated_at':snapshot['generated_at_cn'], 'records':history[:3000]})
+    save_json(output / 'latest.json', snapshot)
+
+
+def run_trial(as_of, output, *, now=None, mode='historical-trial'):
+    as_of = resolve_as_of(as_of, now)
+    output = Path(output)
     dates = a_trade_dates()
     target = pd.Timestamp(as_of)
-    if target not in dates or target >= pd.Timestamp.now(tz='Asia/Shanghai').tz_localize(None).normalize():
-        raise ValueError('Trial requires a completed historical A-share trading date')
+    if target not in dates:
+        raise ValueError('Requested date is not an A-share trading session')
     pos = dates.get_loc(target)
-    pool_dates = dates[pos-6:pos]
+    if pos < 5 or pos+5 >= len(dates):
+        raise ValueError('Trading calendar does not cover lookback and tracking expiry')
+    # Include T: T-5 is retained on its fifth absent session; T-6 expires.
+    pool_dates = dates[pos-5:pos+1]
     window = dates[pos-3:pos]
     output.mkdir(parents=True, exist_ok=True)
     audit = output / f'audit-{as_of}'
@@ -71,7 +106,7 @@ def run_trial(as_of, output):
             members[ticker] = {'ticker':ticker, 'company_name':item['n'], 'market':'A',
                 'pool_date':key, 'tracking_state':'当日名单' if current else '延续跟踪',
                 'remaining_sessions':remaining,
-                'exit_date':None if current else str(dates[pos-6+offset+2].date()),
+                'exit_date':None if current else str(dates[pos-5+offset+1].date()),
                 'expiry_date':None if current else str(dates[pos+remaining-1].date()),
                 'limit_close':item['p']/1000, 'consecutive_limits':item.get('lbc')}
 
@@ -109,12 +144,12 @@ def run_trial(as_of, output):
                 raise ValueError('Missing target-day close; stale data excluded')
             st = calculate_supertrend(prices)
             recent = st.loc[st.index.isin(window) & (st.event == '买入')]
-            events = st[st.event != '']
+            events = st[st.event == '买入']
             current = item['tracking_state'] == '当日名单'
             item.update({'data_date':as_of, 'close':float(st.iloc[-1].Close),
                 'supertrend':float(st.iloc[-1].supertrend),
                 'state':'持有' if st.iloc[-1].direction == 1 else '观望',
-                'signal':st.iloc[-1].event, 'execution_date':str(dates[pos+1].date()),
+                'signal':'买入' if st.iloc[-1].event == '买入' else '', 'execution_date':str(dates[pos+1].date()),
                 'last_event':events.iloc[-1].event if len(events) else '',
                 'last_event_date':str(events.index[-1].date()) if len(events) else '',
                 'recent_buy':'有' if len(recent) else '无', 'recent_buys':[],
@@ -125,11 +160,10 @@ def run_trial(as_of, output):
             if current:
                 for day in recent.index:
                     idx = dates.get_loc(day)
-                    sold = st.loc[(st.index > day) & (st.event == '卖出')]
                     item['recent_buys'].append({'ticker':ticker, 'company_name':item['company_name'],
                         'pool_date':item['pool_date'], 'buy_date':str(day.date()),
                         'sessions_ago':int(pos-idx), 'original_execution_date':str(dates[idx+1].date()),
-                        'state':item['state'], 'sold_since':'是' if len(sold) else '否'})
+                        'state':item['state']})
             else:
                 item['recent_buy'] = '—'
         except Exception as exc:
@@ -144,8 +178,8 @@ def run_trial(as_of, output):
             if len(records) % 20 == 0 or len(records) == len(members):
                 print(f'calculated {len(records)}/{len(members)}; errors {sum(r["health"] != "正常" for r in records)}', flush=True)
     fresh = [r for r in records if r['health']=='正常']
-    triggers = sorted([r for r in fresh if r['signal']], key=lambda r:0 if r['signal']=='买入' else 1)
-    snapshot = {'module':'st-limit', 'schema_version':1, 'mode':'historical-trial',
+    triggers = [r for r in fresh if r['signal']=='买入']
+    snapshot = {'module':'st-limit', 'schema_version':2, 'mode':mode, 'only_buy':True,
         'as_of':as_of, 'pool_date':current_day, 'lookback_dates':[str(d.date()) for d in window],
         'generated_at_cn':pd.Timestamp.now(tz='Asia/Shanghai').isoformat(),
         'strategy':{'interval':'1d', 'atr_length':10, 'multiplier':3, 'carry_sessions':5},
@@ -154,16 +188,15 @@ def run_trial(as_of, output):
         'success_count':len(fresh), 'failure_count':len(records)-len(fresh),
         'records':records, 'triggers':triggers,
         'recent_buys':[b for r in fresh for b in r['recent_buys']]}
-    target_path = output / f'trial-{as_of}.json'
-    target_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
-    (output/'trial.json').write_text(target_path.read_text(encoding='utf-8'), encoding='utf-8')
+    save_results(output, snapshot)
     print(json.dumps({k:v for k,v in snapshot.items() if k in ('as_of','stock_pool_count','current_pool_count','success_count','failure_count')}, ensure_ascii=True), flush=True)
     return snapshot
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--as-of', required=True)
+    parser.add_argument('--as-of', help='Optional completed date for a historical trial; omit for daily update')
     parser.add_argument('--output', type=Path, default=ROOT/'data'/'st-limit')
     args = parser.parse_args()
-    run_trial(args.as_of, args.output)
+    snapshot = run_trial(args.as_of, args.output, mode='historical-trial' if args.as_of else 'daily')
+    require_fresh_coverage([('st-板', snapshot)])

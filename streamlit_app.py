@@ -126,22 +126,26 @@ def render_short_risk():
 
 
 def render_st_limit_trial(snapshot):
-    st.info(f"历史试跑 · 信号计算日 {snapshot['as_of']} · 涨停封板选股日 {snapshot['pool_date']}。本页不是实时监控，尚未接入每日定时更新。")
+    if snapshot['mode'] == 'historical-trial':
+        st.info(f"历史试跑 · 信号计算日 {snapshot['as_of']} · 涨停封板选股日 {snapshot['pool_date']}。本页显示指定日期结果，不代表最新行情。")
+    else:
+        st.info(f"每日监控 · 信号计算日 {snapshot['as_of']} · 涨停封板选股日 {snapshot['pool_date']} · 只提醒买入信号。")
+    st.caption(f"北京时间更新于 {snapshot.get('generated_at_cn', '—')}；与其他模块共用工作日18:17启动的云端更新任务。")
     st.caption('往前3个交易日：' + '、'.join(snapshot['lookback_dates']) + '（不包含信号计算日当天）。')
     st.caption(snapshot['coverage_note'])
     rows = snapshot['records']
     fresh = [r for r in rows if r.get('health') == '正常']
     cols = st.columns(6)
     for col, label, value in zip(cols,
-            ['当日名单', '延续跟踪', '正常计算', '数据异常', '当日买入', '当日卖出'],
+            ['当日名单', '延续跟踪', '正常计算', '数据异常', '当日新买入', '此前3日买入股票'],
             [snapshot['current_pool_count'], len(rows)-snapshot['current_pool_count'], len(fresh),
-             len(rows)-len(fresh), sum(r['signal']=='买入' for r in fresh), sum(r['signal']=='卖出' for r in fresh)]):
+             len(rows)-len(fresh), sum(r['signal']=='买入' for r in fresh), len({r['ticker'] for r in snapshot['recent_buys']})]):
         col.metric(label, value)
     labels = {'ticker':'代码', 'company_name':'名称', 'tracking_state':'跟踪状态',
         'pool_date':'涨停封板选股日', 'remaining_sessions':'剩余跟踪交易日', 'expiry_date':'跟踪到期日',
         'exit_date':'退出名单日', 'data_date':'行情日期', 'close':'复权收盘价', 'supertrend':'Supertrend线',
         'signal':'触发信号', 'execution_date':'计划执行日', 'state':'当前信号',
-        'last_event':'最近触发', 'last_event_date':'最近触发日', 'recent_buy':'往前3交易日是否买入',
+        'last_event':'最近买入信号', 'last_event_date':'最近买入触发日', 'recent_buy':'往前3交易日是否买入',
         'buy_date':'历史买入触发日', 'sessions_ago':'距今交易日数',
         'original_execution_date':'原计划执行日', 'sold_since':'买入后是否触发卖出',
         'limit_close':'涨停封板日收盘价（不复权）', 'consecutive_limits':'连板数',
@@ -151,15 +155,15 @@ def render_st_limit_trial(snapshot):
         st.dataframe(pd.DataFrame(records).reindex(columns=fields).rename(columns=labels),
                      width='stretch', hide_index=True)
 
-    st.subheader('当日触发记录')
-    show(snapshot['triggers'], ['ticker','company_name','tracking_state','signal','data_date',
+    st.subheader('当日买入触发记录')
+    show([r for r in snapshot['triggers'] if r.get('signal')=='买入'], ['ticker','company_name','tracking_state','signal','data_date',
                                'close','supertrend','execution_date'])
     if not snapshot['triggers']:
-        st.info('正常计算的股票在本次信号计算日没有新买入或卖出触发。')
+        st.info('正常计算的股票在本次信号计算日没有新买入触发。')
     st.caption('ST线是趋势参考线，不是成交价；表中计划执行日为信号后的交易日。')
     st.subheader('当日名单：往前3个交易日买入信号')
     show(snapshot['recent_buys'], ['ticker','company_name','pool_date','buy_date','sessions_ago',
-                                 'original_execution_date','state','sold_since'])
+                                 'original_execution_date','state'])
     st.caption('历史信号不补发当日买入指令；仅针对当日名单，不含纯延续跟踪股票。')
     for state in ['持有', '观望']:
         records = [r for r in fresh if r['state']==state]
@@ -170,71 +174,36 @@ def render_st_limit_trial(snapshot):
     show(sorted(rows, key=lambda r:r['tracking_state']!='当日名单'),
          ['ticker','company_name','tracking_state','pool_date','exit_date','remaining_sessions',
           'expiry_date','limit_close','consecutive_limits','recent_buy','health','error'])
-    st.caption('退出每日名单后继续跟踪5个交易日，剩余天数包含本次计算日；到期不自动产生卖出信号。持有/观望是策略方向，不是实际账户仓位。')
+    st.caption('退出每日名单后继续跟踪5个交易日，剩余天数包含本次计算日；期间仅提醒买入。持有/观望是策略方向，不是实际账户仓位。')
     if snapshot['failure_count']:
         st.warning('异常股票不列入正常信号；原因见股票池表，不能据此判定没有买入信号。')
-    st.download_button('下载本次完整试跑结果（JSON）',
+    with st.expander('历史买入触发记录'):
+        history = load_json(DATA_DIR / 'st-limit' / 'history.json')
+        records = [r for r in history.get('records', []) if r.get('signal')=='买入'] if history.get('schema_version')==2 else []
+        show(records, ['ticker','company_name','signal','data_date','execution_date'])
+    st.download_button('下载本次完整结果（JSON）',
         json.dumps(snapshot, ensure_ascii=False, indent=2),
         file_name=f"st-板_{snapshot['as_of']}.json", mime='application/json')
 
 
 def render_st_limit_preview():
     st.title('st-板 股票监控')
-    st.caption('日线 ATR(10) × 3 · 收盘确认信号 · 下一交易日开盘执行')
-    trial = load_json(DATA_DIR / 'st-limit' / 'trial.json')
-    if trial.get('module') == 'st-limit' and trial.get('mode') == 'historical-trial' and trial.get('schema_version') == 1:
-        render_st_limit_trial(trial)
-        return
-    st.info('页面预览：动态涨停封板股票池、行情计算和每日自动更新尚未接入。以下表格仅展示字段，不代表没有触发信号。')
-    with st.container(border=True):
-        st.markdown('**股票池：上一交易日收盘涨停封板的沪深主板股票**')
-        st.write('排除科创板、创业板、北交所；盘中触及涨停、收盘已开板的股票不纳入。跌停封板不纳入。涨停封板按各股票实际涨停价判断，不统一假设涨幅为10%。')
-        st.caption('T 为本次已收盘的信号计算日；选股日为 T 的上一交易日。每日重新生成涨停封板名单，退出名单的股票继续跟踪5个交易日，周末和休市日不计数。')
-
-    columns = st.columns(4)
-    for column, label, value in zip(columns,
-                                    ['涨停封板选股日（T−1）', '信号计算日（T）', '入池股票数', '当日买入 / 卖出'],
-                                    ['待接入', '待接入', '—', '— / —']):
-        column.metric(label, value)
-
-    st.subheader('当日触发记录')
-    st.caption('正式接入后按买入在前、卖出在后排列。ST线是趋势参考线，不是委托成交价；计划执行价为下一交易日开盘价。')
-    st.dataframe(pd.DataFrame(columns=['代码', '名称', '触发信号', '涨停封板选股日', '行情日期',
-                                       '复权收盘价', 'Supertrend线', '计划执行日']),
-                 width='stretch', hide_index=True)
-
-    st.subheader('当日名单：往前3个交易日买入信号')
-    st.caption('仅检查当日涨停封板名单中的股票：以信号计算日 T 为基准，回看 T−1、T−2、T−3 三个交易日，不含 T 当天，周末与休市日跳过。这里只展示历史买入信号，不补发当日买入指令。')
-    st.dataframe(pd.DataFrame(columns=['代码', '名称', '涨停封板选股日', '历史买入触发日',
-                                       '距今交易日数', '原计划执行日', '当前信号', '买入后是否触发卖出']),
-                 width='stretch', hide_index=True)
-    st.caption('接入后，上表列出窗口内出现过买入信号的股票；完整股票池同时标记“有 / 无 / 数据不足”。历史买入后已触发卖出的情况将明确标记，不能视为当前仍可买入。')
-
-    state_columns = ['代码', '名称', '跟踪状态', '剩余跟踪交易日', '涨停封板选股日', '行情日期', '复权收盘价',
-                     'Supertrend线', '最近触发日', '最近触发']
-    for title in ['股票池当前信号：持有', '股票池当前信号：观望']:
-        st.subheader(title)
-        st.dataframe(pd.DataFrame(columns=state_columns), width='stretch', hide_index=True)
-    st.caption('持有 / 观望表示 Supertrend 当前方向，不代表账户实际仓位。入池时已经处于多头方向的股票不补发买入信号；买卖触发只在趋势翻转当日产生。')
-
-    st.subheader('每日涨停封板股票池与延续跟踪')
-    st.dataframe(pd.DataFrame(columns=['代码', '名称', '所属市场', '跟踪状态', '退出名单日',
-                                       '剩余跟踪交易日', '跟踪到期日', '涨停封板选股日',
-                                       '往前3交易日是否买入', '最近历史买入触发日',
-                                       '涨停封板日收盘价（不复权）', '涨停价（不复权）', '连板数', '数据状态']),
-                 width='stretch', hide_index=True)
-    st.caption('连板数仅作为展示字段；暂无数据时保持空白。ST股暂不额外剔除。行情异常的股票将单独提示，不混入正常信号。')
-    st.caption('往前3交易日买入检查仅适用于“当日名单”；仅处于延续跟踪期的股票该项显示“—”，继续正常监控当日买卖信号。')
-    with st.expander('历史触发记录'):
-        st.info('待接入后记录真实触发；当前没有生成历史数据。')
-    with st.expander('规则与待补充内容'):
-        st.write('买入：Supertrend 由空头翻为多头，收盘确认后，计划下一交易日开盘买入。')
-        st.write('卖出：Supertrend 由多头翻为空头，收盘确认后，计划下一交易日开盘卖出。')
-        st.write('历史买入检查：针对当日涨停封板名单，检查信号计算日之前三个交易日（T−1 / T−2 / T−3）是否发生过空头翻多头；当前处于持有方向不能代替历史买入事件。该检查只增加展示，不改变买卖规则，也不把过去信号记为今天触发。')
-        st.write('延续跟踪：股票首次不在每日涨停封板名单中的交易日记为第1天，第1至第5个交易日仍正常计算买卖信号，第6个交易日移出监控。周末及交易所休市日不计数。')
-        st.write('若期间重新进入每日涨停封板名单，恢复为“当日名单”，清除本轮离池计时；下次退出时重新计算5个交易日。同一股票不重复展示。')
-        st.write('“剩余跟踪交易日”包含当前交易日；当日名单中的股票显示“—”。跟踪到期只代表停止监控，不自动产生卖出信号，也不代表实际账户平仓。')
-        st.write('当前仅完成页面布局；涨停封板数据源、交易日历、每日计算、历史存储及云端定时任务将在接入阶段完成。')
+    st.caption('日线 ATR(10) × 3 · 收盘确认 · 仅监控买入 · 下一交易日开盘计划执行')
+    if st.button('刷新数据', help='重新读取云端任务已生成的结果，不在网页内拉取行情。'):
+        st.rerun()
+    with st.expander('监控规则'):
+        st.write('选股日与信号计算日相同：使用最近一个已收盘交易日收盘仍封住涨停的沪深主板股票。排除科创板、创业板、北交所及跌停封板，盘中涨停后收盘开板也不纳入。')
+        st.write('当日新买入与往前3个交易日的历史买入分开展示，不补发历史买入指令。延续跟踪期间也只提醒买入，不提示卖出。')
+        st.write('退出名单首个交易日算第1天，跟踪至第5天，第6天移除。重新入池重置计时；周末和休市日不计数。')
+        st.caption('与其他模块共用工作日北京时间18:17启动的GitHub Actions任务；结果供下一交易日开盘前查看。东方财富涨停池不覆盖ST股票及未中断连续一字涨停的新股。')
+    for name in ['latest.json', 'trial.json']:
+        snapshot = load_json(DATA_DIR / 'st-limit' / name)
+        if (snapshot.get('module') == 'st-limit' and snapshot.get('schema_version') == 2
+                and snapshot.get('only_buy') is True and snapshot.get('pool_date') == snapshot.get('as_of')
+                and snapshot.get('mode') in ('daily', 'historical-trial')):
+            render_st_limit_trial(snapshot)
+            return
+    st.info('等待首次 st-板 更新。旧版选股日与计算日不同的试跑结果不再展示，请运行 GitHub Actions 中的 Supertrend Monitor。')
 
 
 st.set_page_config(page_title='股票监控',page_icon='📈',layout='wide')

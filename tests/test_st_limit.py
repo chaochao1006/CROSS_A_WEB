@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -25,32 +26,65 @@ class LimitTrialTests(unittest.TestCase):
 
         def pool(day, audit):
             rows = {}
-            if day == str(dates[pos-6].date()):
+            if day == str(dates[pos-5].date()):
                 rows['000001'] = {'c':'000001', 'n':'old', 'p':10000, 'lbc':1}
-            if day == str(dates[pos-1].date()):
+            if day == str(dates[pos].date()):
                 rows['000002'] = {'c':'000002', 'n':'current', 'p':10000, 'lbc':1}
                 rows['000003'] = {'c':'000003', 'n':'reentered', 'p':10000, 'lbc':1}
-            if day == str(dates[pos-5].date()):
+            if day == str(dates[pos-4].date()):
                 rows['000003'] = {'c':'000003', 'n':'reentered', 'p':10000, 'lbc':1}
             return rows, {'requested_date':day}
 
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()), \
                 patch.object(monitor, 'a_trade_dates', return_value=dates), \
+                patch.object(monitor, 'session_context', return_value=('2026-11-30','2026-12-01')), \
                 patch.object(monitor, 'fetch_limit_pool', side_effect=pool), \
                 patch.object(monitor, '_daily_block', return_value=bars), \
                 patch.object(monitor, 'completed_prices', return_value=(bars, 'fixture', 'fixture')), \
                 patch.object(monitor, 'calculate_supertrend', return_value=indicators):
             result = monitor.run_trial('2026-11-26', Path(folder))
+            indicators.loc[target, 'event'] = '卖出'
+            indicators.loc[target, 'direction'] = -1
+            sell_result = monitor.run_trial('2026-11-26', Path(folder)/'sell-only')
         rows = {r['ticker']:r for r in result['records']}
         self.assertEqual(result['failure_count'], 0)
+        self.assertEqual(result['as_of'], result['pool_date'])
+        self.assertEqual(result['pool_sources'][0]['requested_date'], str(dates[pos-5].date()))
         self.assertEqual(rows['000001']['remaining_sessions'], 1)
         self.assertEqual(rows['000001']['expiry_date'], '2026-11-26')
         self.assertEqual(rows['000003']['tracking_state'], '当日名单')
         self.assertIsNone(rows['000003']['remaining_sessions'])
         self.assertEqual(len(result['triggers']), 3)
+        self.assertEqual(sell_result['triggers'], [])
+        self.assertTrue(all(r['signal'] == '' for r in sell_result['records']))
         self.assertEqual(len(result['recent_buys']), 2)
         self.assertTrue(all(r['sessions_ago']==3 for r in result['recent_buys']))
         self.assertNotIn('000001', [r['ticker'] for r in result['recent_buys']])
+
+    def test_premarket_weekend_and_close_buffer_use_latest_completed_session(self):
+        dates = pd.bdate_range('2026-11-02', '2026-12-10')
+        with patch('super_trend_core.a_trade_dates', return_value=dates):
+            for now, expected in [('2026-11-29T12:00:00+08:00','2026-11-27'),
+                                  ('2026-11-30T09:00:00+08:00','2026-11-27'),
+                                  ('2026-11-30T15:14:00+08:00','2026-11-27'),
+                                  ('2026-11-30T15:15:00+08:00','2026-11-30')]:
+                with self.subTest(now=now):
+                    self.assertEqual(monitor.resolve_as_of(now=now), expected)
+            with self.assertRaises(ValueError):
+                monitor.resolve_as_of('2026-11-30', '2026-11-30T09:00:00+08:00')
+
+    def test_daily_history_deduplicates_and_does_not_promote_prior_buys(self):
+        buy={'ticker':'000001','data_date':'2026-11-26','signal':'买入'}
+        snapshot={'module':'st-limit','schema_version':2,'mode':'daily',
+                  'as_of':'2026-11-26','generated_at_cn':'fixture','triggers':[buy],
+                  'recent_buys':[{'ticker':'000002','buy_date':'2026-11-25'}]}
+        with tempfile.TemporaryDirectory() as folder:
+            output=Path(folder)
+            monitor.save_results(output,snapshot)
+            monitor.save_results(output,snapshot)
+            history=json.loads((output/'history.json').read_text(encoding='utf-8'))
+            self.assertEqual(history['records'],[buy])
+            self.assertTrue((output/'latest.json').exists())
 
 
 if __name__ == '__main__':
