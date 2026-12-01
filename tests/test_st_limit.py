@@ -12,6 +12,21 @@ import st_limit_monitor as monitor
 
 
 class LimitTrialTests(unittest.TestCase):
+    def test_sina_fallback_uses_full_adjusted_history_and_rejects_stale_dates(self):
+        dates=pd.bdate_range('2026-11-02','2026-12-01')
+        adjusted=pd.DataFrame({'date':dates,'open':40.,'high':42.,'low':38.,'close':40.,'volume':1000.})
+        raw=pd.DataFrame({'Open':[20.],'High':[21.],'Low':[19.],'Close':[20.],'Volume':[1000.]},index=dates[-1:])
+        with patch.object(monitor.ak,'stock_zh_a_daily',return_value=adjusted), \
+                patch.object(monitor,'_daily_block',return_value=raw):
+            result,source,_=monitor.sina_completed_prices('000034','2026-12-01')
+            self.assertEqual(len(result),len(dates))
+            self.assertEqual(result.iloc[-1].Close,20.)
+            self.assertEqual(result.iloc[0].High,21.)
+            self.assertIn('新浪',source)
+        with patch.object(monitor.ak,'stock_zh_a_daily',return_value=adjusted.iloc[:-1]):
+            with self.assertRaisesRegex(ValueError,'lacks the target'):
+                monitor.sina_completed_prices('000034','2026-12-01')
+
     def test_duplicate_cache_and_responses_are_retried_instead_of_losing_stocks(self):
         first={'c':'000001','n':'first','p':10000}
         missing={'c':'605488','n':'second','p':51450}

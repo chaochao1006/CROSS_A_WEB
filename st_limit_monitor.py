@@ -7,11 +7,12 @@ import json
 from pathlib import Path
 import time
 
+import akshare as ak
 import pandas as pd
 import requests
 
 from market_data_fallback import _daily_block
-from super_trend_core import a_trade_dates, completed_prices, calculate_supertrend, session_context, ROOT
+from super_trend_core import a_trade_dates, completed_prices, calculate_supertrend, session_context, normalize, validate_daily, ROOT
 from run_monitor import save_json, require_fresh_coverage
 
 
@@ -62,6 +63,28 @@ def fetch_limit_pool(day, audit_dir):
     return main, {'requested_date':day, 'response_qdate':payload['data'].get('qdate'),
                   'source_count':len(rows), 'source_unique_count':len(rows),
                   'count_verified':True, 'main_board_count':len(main)}
+
+
+def sina_completed_prices(ticker, expected):
+    """Use complete adjusted history when the usual adjusted feed lags."""
+    symbol = ('sh' if ticker.startswith('6') else 'sz')+ticker
+    params = {'symbol':symbol, 'start_date':'20160101', 'end_date':expected.replace('-', '')}
+    prices = normalize(ak.stock_zh_a_daily(**params, adjust='hfq'), expected)
+    validate_daily(prices)
+    if prices.index[-1] != pd.Timestamp(expected):
+        raise ValueError('Sina also lacks the target completed session')
+    raw = _daily_block(symbol, expected, expected, '')
+    if raw.empty or raw.index[-1] != pd.Timestamp(expected):
+        raw = normalize(ak.stock_zh_a_daily(**{**params, 'start_date':params['end_date']}, adjust=''), expected)
+    validate_daily(raw)
+    if raw.index[-1] != pd.Timestamp(expected):
+        raise ValueError('Cannot align adjusted history with the target raw close')
+    scale = float(raw.iloc[-1].Close / prices.iloc[-1].Close)
+    if not 0 < scale < float('inf'):
+        raise ValueError('Invalid Sina adjustment normalization factor')
+    prices[['Open','High','Low','Close']] *= scale
+    validate_daily(prices)
+    return prices, '新浪财经 daily hfq（完整历史）', '后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线'
 
 
 def resolve_as_of(as_of=None, now=None):
@@ -155,12 +178,17 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
                 meta = json.loads(meta_path.read_text(encoding='utf-8'))
                 source, note = meta['source'], meta['note']
             else:
-                prices, source, note = completed_prices(ticker, as_of)
+                try:
+                    prices, source, note = completed_prices(ticker, as_of)
+                except Exception:
+                    prices, source, note = sina_completed_prices(ticker, as_of)
                 prices.to_csv(price_path)
                 meta_path.write_text(json.dumps({'source':source, 'note':note}, ensure_ascii=False), encoding='utf-8')
             prices = prices.loc['2016-01-01':as_of]
             if prices.empty or prices.index[-1] != target:
-                raise ValueError('Missing target-day close; stale data excluded')
+                prices, source, note = sina_completed_prices(ticker, as_of)
+                prices.to_csv(price_path)
+                meta_path.write_text(json.dumps({'source':source,'note':note},ensure_ascii=False),encoding='utf-8')
             st = calculate_supertrend(prices)
             recent = st.loc[st.index.isin(window) & (st.event == '买入')]
             events = st[st.event == '买入']
