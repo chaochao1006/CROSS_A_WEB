@@ -135,7 +135,7 @@ def render_st_limit_trial(snapshot):
     st.caption(snapshot['coverage_note'])
     if snapshot.get('pe_filter'):
         summary = next((s for s in snapshot.get('pool_sources', []) if s['requested_date']==snapshot['pool_date']), {})
-        st.caption(f"PE-TTM筛选：−30 ≤ PE-TTM ≤ 100（含端点，按涨停入池日）。"
+        st.caption(f"PE-TTM筛选：{snapshot['pe_filter']['min']:g} ≤ PE-TTM ≤ {snapshot['pe_filter']['max']:g}（含端点，按涨停入池日）。"
                    f"当天主板涨停 {snapshot.get('raw_current_pool_count', '—')} 只 → 合格 {snapshot['current_pool_count']} 只；"
                    f"超范围 {summary.get('pe_excluded_count', '—')} 只，PE缺失或日期价格不匹配 {summary.get('pe_missing_count', '—')} 只。")
     rows = snapshot['records']
@@ -207,7 +207,7 @@ def render_st_limit_preview():
         st.rerun()
     with st.expander('监控规则'):
         st.write('选股日与信号计算日相同：使用最近一个已收盘交易日收盘仍封住涨停的沪深主板股票。排除科创板、创业板、北交所及跌停封板，盘中涨停后收盘开板也不纳入。')
-        st.write('涨停入池日须满足 −30 ≤ PE-TTM ≤ 100（含端点，范围内的负PE保留）；PE缺失、无效或日期价格不匹配不入池。延续跟踪沿用最近合格入池日的PE条件，之后PE变化不自动重置计时。')
+        st.write('涨停入池日须满足 −20 ≤ PE-TTM ≤ 100（含端点，范围内的负PE保留）；PE缺失、无效或日期价格不匹配不入池。延续跟踪沿用最近合格入池日的PE条件，之后PE变化不自动重置计时。')
         st.write('当日新买入与往前3个交易日的历史买入分开展示，不补发历史买入指令。延续跟踪期间也只提醒买入，不提示卖出。')
         st.write('退出名单首个交易日算第1天，跟踪至第5天，第6天移除。重新入池重置计时；周末和休市日不计数。')
         st.caption('与其他模块共用工作日北京时间18:17启动的GitHub Actions任务；结果供下一交易日开盘前查看。东方财富涨停池不覆盖ST股票及未中断连续一字涨停的新股。')

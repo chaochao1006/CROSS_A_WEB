@@ -13,13 +13,13 @@ import st_limit_monitor as monitor
 
 class LimitTrialTests(unittest.TestCase):
     def test_pe_boundaries_negatives_missing_values_and_dated_price_alignment(self):
-        for value in [-30,-29.9,-1,0,100]:
+        for value in [-20,-19.9,-1,0,100]:
             self.assertTrue(monitor.pe_in_range(value))
-        for value in [-30.01,100.01,None,'-',float('nan'),float('inf')]:
+        for value in [-30,-20.01,100.01,None,'-',float('nan'),float('inf')]:
             self.assertFalse(monitor.pe_in_range(value))
         pool={str(i):{'p':10000} for i in range(6)}
         valuations={(str(i),'2026-12-01'):{'PE_TTM':pe,'CLOSE_PRICE':10.}
-                    for i,pe in enumerate([-30,100,-31,101,None,20])}
+                    for i,pe in enumerate([-20,100,-20.01,101,None,20])}
         valuations[('5','2026-12-01')]['CLOSE_PRICE']=11.
         kept,counts=monitor.filter_pool_by_pe(pool,'2026-12-01',valuations)
         self.assertEqual(set(kept),{'0','1'})

@@ -17,8 +17,8 @@ from market_data_fallback import _daily_block
 from super_trend_core import a_trade_dates, completed_prices, calculate_supertrend, session_context, normalize, validate_daily, ROOT
 from run_monitor import save_json, require_fresh_coverage
 
-PE_MIN, PE_MAX = -30.0, 100.0
-SELECTION_RULE = 'entry-pe-ttm-minus30-to100-v1'
+PE_MIN, PE_MAX = -20.0, 100.0
+SELECTION_RULE = 'entry-pe-ttm-minus20-to100-v1'
 
 
 def pe_in_range(value):
