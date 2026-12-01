@@ -12,6 +12,20 @@ import st_limit_monitor as monitor
 
 
 class LimitTrialTests(unittest.TestCase):
+    def test_pe_boundaries_negatives_missing_values_and_dated_price_alignment(self):
+        for value in [-30,-29.9,-1,0,100]:
+            self.assertTrue(monitor.pe_in_range(value))
+        for value in [-30.01,100.01,None,'-',float('nan'),float('inf')]:
+            self.assertFalse(monitor.pe_in_range(value))
+        pool={str(i):{'p':10000} for i in range(6)}
+        valuations={(str(i),'2026-12-01'):{'PE_TTM':pe,'CLOSE_PRICE':10.}
+                    for i,pe in enumerate([-30,100,-31,101,None,20])}
+        valuations[('5','2026-12-01')]['CLOSE_PRICE']=11.
+        kept,counts=monitor.filter_pool_by_pe(pool,'2026-12-01',valuations)
+        self.assertEqual(set(kept),{'0','1'})
+        self.assertEqual(counts,{'pe_pass_count':2,'pe_excluded_count':2,'pe_missing_count':2})
+        self.assertEqual(monitor.filter_pool_by_pe(pool,'2026-11-30',valuations)[0],{})
+
     def test_sina_fallback_uses_full_adjusted_history_and_rejects_stale_dates(self):
         dates=pd.bdate_range('2026-11-02','2026-12-01')
         adjusted=pd.DataFrame({'date':dates,'open':40.,'high':42.,'low':38.,'close':40.,'volume':1000.})
@@ -76,6 +90,9 @@ class LimitTrialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()), \
                 patch.object(monitor, 'a_trade_dates', return_value=dates), \
                 patch.object(monitor, 'session_context', return_value=('2026-11-30','2026-12-01')), \
+                patch.object(monitor, 'fetch_pe_history', return_value={
+                    (code,str(day.date())):{'PE_TTM':10.,'CLOSE_PRICE':10.}
+                    for code in ['000001','000002','000003'] for day in dates}), \
                 patch.object(monitor, 'fetch_limit_pool', side_effect=pool), \
                 patch.object(monitor, '_daily_block', return_value=bars), \
                 patch.object(monitor, 'completed_prices', return_value=(bars, 'fixture', 'fixture')), \

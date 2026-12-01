@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import hashlib
+import math
 from pathlib import Path
 import time
 
@@ -14,6 +16,88 @@ import requests
 from market_data_fallback import _daily_block
 from super_trend_core import a_trade_dates, completed_prices, calculate_supertrend, session_context, normalize, validate_daily, ROOT
 from run_monitor import save_json, require_fresh_coverage
+
+PE_MIN, PE_MAX = -30.0, 100.0
+SELECTION_RULE = 'entry-pe-ttm-minus30-to100-v1'
+
+
+def pe_in_range(value):
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(number) and PE_MIN <= number <= PE_MAX
+
+
+def fetch_pe_history(tickers, start, end, audit):
+    """Fetch dated PE-TTM, including negative values; never substitute today's PE."""
+    codes = sorted(set(tickers))
+    digest = hashlib.sha256(','.join(codes).encode()).hexdigest()[:12]
+    path = audit / f'pe-ttm-{start}-{end}-{digest}.json'
+    if path.exists():
+        rows = json.loads(path.read_text(encoding='utf-8'))['records']
+    else:
+        rows = []
+        for offset in range(0, len(codes), 100):
+            batch = codes[offset:offset+100]
+            symbols = ','.join(f'"{code}"' for code in batch)
+            filters = f'(SECURITY_CODE in ({symbols}))(TRADE_DATE>=\'{start}\')(TRADE_DATE<=\'{end}\')'
+            page, pages, received = 1, 1, []
+            expected_count = None
+            while page <= pages:
+                params = {'reportName':'RPT_VALUEANALYSIS_DET',
+                    'columns':'SECURITY_CODE,TRADE_DATE,PE_TTM,CLOSE_PRICE', 'filter':filters,
+                    'pageSize':5000, 'pageNumber':page, 'sortColumns':'TRADE_DATE,SECURITY_CODE',
+                    'sortTypes':'-1,1', 'source':'WEB', 'client':'WEB'}
+                for attempt in range(3):
+                    try:
+                        response = requests.get('https://datacenter-web.eastmoney.com/api/data/v1/get',
+                                                params=params, timeout=25)
+                        response.raise_for_status()
+                        payload = response.json()
+                        result = payload.get('result')
+                        if not payload.get('success') or not isinstance(result, dict):
+                            raise ValueError('Dated PE-TTM service unavailable')
+                        pages = int(result['pages'])
+                        expected_count = int(result['count'])
+                        received.extend(result.get('data') or [])
+                        break
+                    except (requests.RequestException, ValueError, KeyError, TypeError):
+                        if attempt == 2:
+                            raise
+                        time.sleep(1)
+                page += 1
+            if len(received) != expected_count:
+                raise ValueError('Incomplete PE-TTM response')
+            rows.extend(received)
+        save_json(path, {'source':'东方财富 RPT_VALUEANALYSIS_DET / PE_TTM',
+                         'start':start, 'end':end, 'records':rows})
+    lookup = {}
+    for row in rows:
+        code, day = row['SECURITY_CODE'], str(row['TRADE_DATE'])[:10]
+        if code not in codes or not start <= day <= end or (code, day) in lookup:
+            raise ValueError('Unexpected date, stock or duplicate in PE-TTM response')
+        lookup[(code, day)] = row
+    return lookup
+
+
+def filter_pool_by_pe(pool, day, valuations):
+    kept, excluded, missing = {}, 0, 0
+    for ticker, item in pool.items():
+        row = valuations.get((ticker, day))
+        try:
+            pe = float(row['PE_TTM'])
+            close = float(row['CLOSE_PRICE'])
+            valid = math.isfinite(pe) and math.isfinite(close) and abs(close-item['p']/1000) <= .011
+        except (KeyError, TypeError, ValueError):
+            valid = False
+        if not valid:
+            missing += 1
+        elif not pe_in_range(pe):
+            excluded += 1
+        else:
+            kept[ticker] = {**item, 'pe_ttm':pe, 'pe_date':day}
+    return kept, {'pe_pass_count':len(kept), 'pe_excluded_count':excluded, 'pe_missing_count':missing}
 
 
 def validate_limit_pool(payload):
@@ -139,6 +223,17 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
         sources.append(metadata)
         print(f'pool {key}: {len(pools[key])} main-board stocks', flush=True)
     current_day = str(pool_dates[-1].date())
+    raw_current_count = len(pools[current_day])
+    valuations = fetch_pe_history({ticker for pool in pools.values() for ticker in pool},
+                                  str(pool_dates[0].date()), as_of, audit)
+    for metadata in sources:
+        day = metadata['requested_date']
+        metadata.setdefault('main_board_count', len(pools[day]))
+        pools[day], summary = filter_pool_by_pe(pools[day], day, valuations)
+        metadata.update(summary)
+        print(f'PE filter {day}: {summary}', flush=True)
+    if sum(s['main_board_count']-s['pe_missing_count'] for s in sources) == 0:
+        raise ValueError('No valid dated PE-TTM observations; cannot treat data failure as an empty pool')
     members = {}
     for offset, day in enumerate(pool_dates):
         key = str(day.date())
@@ -150,7 +245,8 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
                 'remaining_sessions':remaining,
                 'exit_date':None if current else str(dates[pos-5+offset+1].date()),
                 'expiry_date':None if current else str(dates[pos+remaining-1].date()),
-                'limit_close':item['p']/1000, 'consecutive_limits':item.get('lbc')}
+                'limit_close':item['p']/1000, 'consecutive_limits':item.get('lbc'),
+                'pe_ttm':item['pe_ttm'], 'pe_date':item['pe_date'], 'selection_rule':SELECTION_RULE}
 
     def worker(item):
         item = dict(item)
@@ -209,6 +305,7 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
                     idx = dates.get_loc(day)
                     item['recent_buys'].append({'ticker':ticker, 'company_name':item['company_name'],
                         'pool_date':item['pool_date'], 'buy_date':str(day.date()),
+                        'pe_ttm':item['pe_ttm'], 'pe_date':item['pe_date'],
                         'sessions_ago':int(pos-idx), 'original_execution_date':str(dates[idx+1].date()),
                         'state':item['state']})
             else:
@@ -228,6 +325,10 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
     triggers = [r for r in fresh if r['signal']=='买入']
     snapshot = {'module':'st-limit', 'schema_version':2, 'mode':mode, 'only_buy':True,
         'as_of':as_of, 'pool_date':current_day, 'lookback_dates':[str(d.date()) for d in window],
+        'selection_rule':SELECTION_RULE,
+        'pe_filter':{'field':'PE_TTM', 'min':PE_MIN, 'max':PE_MAX, 'inclusive':True,
+                     'date_basis':'涨停入池日', 'source':'东方财富 RPT_VALUEANALYSIS_DET'},
+        'raw_current_pool_count':raw_current_count,
         'generated_at_cn':pd.Timestamp.now(tz='Asia/Shanghai').isoformat(),
         'strategy':{'interval':'1d', 'atr_length':10, 'multiplier':3, 'carry_sessions':5},
         'coverage_note':'东方财富涨停池不含ST股票及未中断连续一字涨停的新股；接口qdate可能为服务当日，历史入池逐条用不复权收盘价及最高价核验。',
@@ -246,4 +347,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=ROOT/'data'/'st-limit')
     args = parser.parse_args()
     snapshot = run_trial(args.as_of, args.output, mode='historical-trial' if args.as_of else 'daily')
-    require_fresh_coverage([('st-板', snapshot)])
+    if snapshot['stock_pool_count']:
+        require_fresh_coverage([('st-板', snapshot)])
+    else:
+        print('st-板: no stocks passed the PE-TTM selection rule', flush=True)

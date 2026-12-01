@@ -133,6 +133,11 @@ def render_st_limit_trial(snapshot):
     st.caption(f"北京时间更新于 {snapshot.get('generated_at_cn', '—')}；与其他模块共用工作日18:17启动的云端更新任务。")
     st.caption('往前3个交易日：' + '、'.join(snapshot['lookback_dates']) + '（不包含信号计算日当天）。')
     st.caption(snapshot['coverage_note'])
+    if snapshot.get('pe_filter'):
+        summary = next((s for s in snapshot.get('pool_sources', []) if s['requested_date']==snapshot['pool_date']), {})
+        st.caption(f"PE-TTM筛选：−30 ≤ PE-TTM ≤ 100（含端点，按涨停入池日）。"
+                   f"当天主板涨停 {snapshot.get('raw_current_pool_count', '—')} 只 → 合格 {snapshot['current_pool_count']} 只；"
+                   f"超范围 {summary.get('pe_excluded_count', '—')} 只，PE缺失或日期价格不匹配 {summary.get('pe_missing_count', '—')} 只。")
     rows = snapshot['records']
     fresh = [r for r in rows if r.get('health') == '正常']
     cols = st.columns(6)
@@ -143,6 +148,7 @@ def render_st_limit_trial(snapshot):
         col.metric(label, value)
     labels = {'ticker':'代码', 'company_name':'名称', 'tracking_state':'跟踪状态',
         'pool_date':'最近涨停封板日', 'remaining_sessions':'剩余跟踪交易日', 'expiry_date':'跟踪到期日',
+        'pe_ttm':'入池日PE-TTM', 'pe_date':'PE日期',
         'exit_date':'退出名单日', 'data_date':'行情日期', 'close':'复权收盘价', 'supertrend':'Supertrend线',
         'signal':'触发信号', 'execution_date':'计划执行日', 'state':'当前信号',
         'last_event':'最近买入信号', 'last_event_date':'最近买入触发日', 'recent_buy':'往前3交易日是否买入',
@@ -160,24 +166,24 @@ def render_st_limit_trial(snapshot):
         triggers = [r for r in snapshot['triggers']
                     if r.get('signal')=='买入' and r.get('tracking_state')==tracking]
         st.markdown(f'#### {tracking}（{len(triggers)}只）')
-        show(triggers, ['ticker','company_name','tracking_state','pool_date',
+        show(triggers, ['ticker','company_name','tracking_state','pool_date','pe_ttm','pe_date',
                         'remaining_sessions','expiry_date','signal','data_date',
                         'close','supertrend','execution_date'])
         if not triggers:
             st.info(f'{tracking}中暂无当日新买入触发。')
     st.caption('“当日买入”指本次行情日期新出现ST买入，不要求当天涨停；延续跟踪股票依据最近涨停日保留5个交易日。ST线不是成交价，计划执行日为信号后的交易日。')
     st.subheader('当日名单：往前3个交易日买入信号')
-    show(snapshot['recent_buys'], ['ticker','company_name','pool_date','buy_date','sessions_ago',
+    show(snapshot['recent_buys'], ['ticker','company_name','pool_date','pe_ttm','pe_date','buy_date','sessions_ago',
                                  'original_execution_date','state'])
     st.caption('历史信号不补发当日买入指令；仅针对当日名单，不含纯延续跟踪股票。')
     for state in ['持有', '观望']:
         records = [r for r in fresh if r['state']==state]
         st.subheader(f'股票池当前信号：{state}（{len(records)}只）')
-        show(records, ['ticker','company_name','tracking_state','remaining_sessions','data_date',
+        show(records, ['ticker','company_name','tracking_state','pe_ttm','pe_date','remaining_sessions','data_date',
                        'close','supertrend','last_event_date','last_event'])
     st.subheader('每日涨停封板股票池与延续跟踪')
     show(sorted(rows, key=lambda r:r['tracking_state']!='当日名单'),
-         ['ticker','company_name','tracking_state','pool_date','exit_date','remaining_sessions',
+         ['ticker','company_name','tracking_state','pool_date','pe_ttm','pe_date','exit_date','remaining_sessions',
           'expiry_date','limit_close','consecutive_limits','recent_buy','health','error'])
     st.caption('退出每日名单后继续跟踪5个交易日，剩余天数包含本次计算日；期间仅提醒买入。持有/观望是策略方向，不是实际账户仓位。')
     if snapshot['failure_count']:
@@ -185,7 +191,10 @@ def render_st_limit_trial(snapshot):
     with st.expander('历史买入触发记录'):
         history = load_json(DATA_DIR / 'st-limit' / 'history.json')
         records = [r for r in history.get('records', []) if r.get('signal')=='买入'] if history.get('schema_version')==2 else []
-        show(records, ['ticker','company_name','signal','data_date','execution_date'])
+        if snapshot.get('selection_rule'):
+            records = [r for r in records if r.get('selection_rule')==snapshot['selection_rule']]
+            st.caption('仅显示当前PE筛选规则下产生的买入记录；旧规则记录保留在原始历史文件中。')
+        show(records, ['ticker','company_name','signal','data_date','pe_ttm','pe_date','execution_date'])
     st.download_button('下载本次完整结果（JSON）',
         json.dumps(snapshot, ensure_ascii=False, indent=2),
         file_name=f"st-板_{snapshot['as_of']}.json", mime='application/json')
@@ -198,6 +207,7 @@ def render_st_limit_preview():
         st.rerun()
     with st.expander('监控规则'):
         st.write('选股日与信号计算日相同：使用最近一个已收盘交易日收盘仍封住涨停的沪深主板股票。排除科创板、创业板、北交所及跌停封板，盘中涨停后收盘开板也不纳入。')
+        st.write('涨停入池日须满足 −30 ≤ PE-TTM ≤ 100（含端点，范围内的负PE保留）；PE缺失、无效或日期价格不匹配不入池。延续跟踪沿用最近合格入池日的PE条件，之后PE变化不自动重置计时。')
         st.write('当日新买入与往前3个交易日的历史买入分开展示，不补发历史买入指令。延续跟踪期间也只提醒买入，不提示卖出。')
         st.write('退出名单首个交易日算第1天，跟踪至第5天，第6天移除。重新入池重置计时；周末和休市日不计数。')
         st.caption('与其他模块共用工作日北京时间18:17启动的GitHub Actions任务；结果供下一交易日开盘前查看。东方财富涨停池不覆盖ST股票及未中断连续一字涨停的新股。')
