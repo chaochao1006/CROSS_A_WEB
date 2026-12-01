@@ -2,14 +2,14 @@
   "module": "short-risk",
   "schema_version": 1,
   "data_interval": "1d",
-  "run_time_cn": "2026-12-01T07:26:24.085394+08:00",
+  "run_time_cn": "2026-12-01T16:32:13.456111+08:00",
   "market_dates": {
-    "A": "2026-11-30"
+    "A": "2026-12-01"
   },
   "stock_pool_count": 7,
-  "success_count": 7,
+  "success_count": 0,
   "failure_count": 0,
-  "stale_count": 0,
+  "stale_count": 7,
   "trigger_rule": "反弹确认分至少4分，风险分大于6分（至少7分）",
   "records": [
     {
@@ -21,7 +21,7 @@
       "ma20": 13.402217838144916,
       "ma50": 13.104220399731448,
       "rsi6": 70.53600597904777,
-      "rsi12": 66.96197589647772,
+      "rsi12": 66.96197589647795,
       "k": 77.12654671381145,
       "d": 71.11348840168078,
       "j": 89.15266333807278,
@@ -52,12 +52,12 @@
       "data_warning": "",
       "company_name": "海立股份",
       "market": "A",
-      "expected_date": "2026-11-30",
+      "expected_date": "2026-12-01",
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
-      "daily_bar_count": 366,
+      "daily_bar_count": 365,
       "data_date": "2026-11-30",
-      "health": "正常"
+      "health": "行情过期/停牌"
     },
     {
       "ticker": "600483",
@@ -68,7 +68,7 @@
       "ma20": 11.661458738538482,
       "ma50": 11.320629730480686,
       "rsi6": 72.93076743656286,
-      "rsi12": 69.03110869097092,
+      "rsi12": 69.03110869097146,
       "k": 70.48514011625274,
       "d": 74.33137284110879,
       "j": 62.79267466654062,
@@ -98,12 +98,12 @@
       "data_warning": "",
       "company_name": "福能股份",
       "market": "A",
-      "expected_date": "2026-11-30",
+      "expected_date": "2026-12-01",
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
-      "daily_bar_count": 366,
+      "daily_bar_count": 365,
       "data_date": "2026-11-30",
-      "health": "正常"
+      "health": "行情过期/停牌"
     },
     {
       "ticker": "000543",
@@ -114,7 +114,7 @@
       "ma20": 7.477065545425965,
       "ma50": 7.397904809808236,
       "rsi6": 49.10750022004455,
-      "rsi12": 52.179753052755785,
+      "rsi12": 52.17975305275665,
       "k": 32.579639816815906,
       "d": 42.91362418480214,
       "j": 11.911671080843448,
@@ -140,23 +140,23 @@
       "data_warning": "",
       "company_name": "皖能电力",
       "market": "A",
-      "expected_date": "2026-11-30",
+      "expected_date": "2026-12-01",
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
-      "daily_bar_count": 366,
+      "daily_bar_count": 365,
       "data_date": "2026-11-30",
-      "health": "正常"
+      "health": "行情过期/停牌"
     },
     {
       "ticker": "000921",
       "date": null,
       "close": 24.33,
-      "ma5": 24.40503578702357,
+      "ma5": 24.405035787023568,
       "ma10": 24.740573174279895,
       "ma20": 23.97676549316264,
-      "ma50": 24.645716613325575,
+      "ma50": 24.645716613325572,
       "rsi6": 49.25886440145991,
-      "rsi12": 51.09590375549412,
+      "rsi12": 51.095903755494106,
       "k": 42.09503658220956,
       "d": 55.269226728056246,
       "j": 15.746656290516185,
@@ -182,12 +182,12 @@
       "data_warning": "",
       "company_name": "海信家电",
       "market": "A",
-      "expected_date": "2026-11-30",
+      "expected_date": "2026-12-01",
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
-      "daily_bar_count": 366,
+      "daily_bar_count": 365,
       "data_date": "2026-11-30",
-      "health": "正常"
+      "health": "行情过期/停牌"
     },
     {
       "ticker": "000977",
@@ -196,9 +196,9 @@
       "ma5": 44.8050801056338,
       "ma10": 45.903435739436624,
       "ma20": 50.49335497359155,
-      "ma50": 58.23453098591549,
+      "ma50": 58.2345309859155,
       "rsi6": 61.38193238975156,
-      "rsi12": 48.05342202488954,
+      "rsi12": 48.05342202488996,
       "k": 41.53192385395434,
       "d": 24.449485714011484,
       "j": 75.69680013384004,
@@ -224,12 +224,12 @@
       "data_warning": "",
       "company_name": "浪潮信息",
       "market": "A",
-      "expected_date": "2026-11-30",
+      "expected_date": "2026-12-01",
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
-      "daily_bar_count": 366,
+      "daily_bar_count": 365,
       "data_date": "2026-11-30",
-      "health": "正常"
+      "health": "行情过期/停牌"
     },
     {
       "ticker": "001339",
@@ -240,7 +240,7 @@
       "ma20": 56.784453087051,
       "ma50": 63.15056410584175,
       "rsi6": 63.490794813557955,
-      "rsi12": 53.70369293225341,
+      "rsi12": 53.703692932253574,
       "k": 54.38584737336801,
       "d": 33.413346505403666,
       "j": 96.33084910929671,
@@ -270,12 +270,12 @@
       "data_warning": "",
       "company_name": "智微智能",
       "market": "A",
-      "expected_date": "2026-11-30",
+      "expected_date": "2026-12-01",
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
-      "daily_bar_count": 366,
+      "daily_bar_count": 365,
       "data_date": "2026-11-30",
-      "health": "正常"
+      "health": "行情过期/停牌"
     },
     {
       "ticker": "002015",
@@ -286,7 +286,7 @@
       "ma20": 12.47972743823147,
       "ma50": 13.53325565669701,
       "rsi6": 58.63560112417457,
-      "rsi12": 48.37884315951349,
+      "rsi12": 48.37884315951414,
       "k": 44.52008264135101,
       "d": 29.423523640314414,
       "j": 74.71320064342422,
@@ -312,12 +312,12 @@
       "data_warning": "",
       "company_name": "协鑫能科",
       "market": "A",
-      "expected_date": "2026-11-30",
+      "expected_date": "2026-12-01",
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
-      "daily_bar_count": 366,
+      "daily_bar_count": 365,
       "data_date": "2026-11-30",
-      "health": "正常"
+      "health": "行情过期/停牌"
     }
   ],
   "triggers": []
