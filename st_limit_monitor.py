@@ -116,7 +116,7 @@ def validate_limit_pool(payload):
     return rows
 
 
-def fetch_limit_pool(day, audit_dir):
+def fetch_limit_pool(day, audit_dir, archive_dir=None):
     path = audit_dir / f'limit-up-{day}.json'
     payload = None
     if path.exists():
@@ -126,6 +126,17 @@ def fetch_limit_pool(day, audit_dir):
             payload = cached
         except (OSError, ValueError, KeyError, TypeError):
             pass  # Never silently deduplicate an incomplete cached response.
+    if payload is None and archive_dir is not None:
+        archive_path = Path(archive_dir) / f'{day}.json'
+        try:
+            saved = json.loads(archive_path.read_text(encoding='utf-8'))
+            if not isinstance(saved, dict) or saved.get('requested_date') != day:
+                raise ValueError('Archived pool date does not match requested date')
+            validate_limit_pool(saved['payload'])
+            payload = saved['payload']
+            save_json(path, payload)
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     if payload is None:
         for attempt in range(3):
             try:
@@ -143,6 +154,8 @@ def fetch_limit_pool(day, audit_dir):
                     raise
                 time.sleep(1)
     rows = validate_limit_pool(payload)
+    if archive_dir is not None:
+        save_json(Path(archive_dir) / f'{day}.json', {'requested_date':day,'payload':payload})
     # Positive allow-list excludes STAR, ChiNext and Beijing securities.
     main = {r['c']:r for r in rows if r['c'].startswith(('000','001','002','003','600','601','603','605'))}
     return main, {'requested_date':day, 'response_qdate':payload['data'].get('qdate'),
@@ -242,7 +255,7 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
     pools, sources = {}, []
     for day in pool_dates:
         key = str(day.date())
-        pools[key], metadata = fetch_limit_pool(key, audit)
+        pools[key], metadata = fetch_limit_pool(key, audit, archive_dir=output/'pools')
         sources.append(metadata)
         print(f'pool {key}: {len(pools[key])} main-board stocks', flush=True)
     current_day = str(pool_dates[-1].date())

@@ -66,6 +66,9 @@ jobs:
           if [ -f data/st-limit/latest.json ] && [ -f data/st-limit/history.json ]; then
             git add data/st-limit/latest.json data/st-limit/history.json
           fi
+          if [ -d data/st-limit/pools ]; then
+            git add data/st-limit/pools
+          fi
           if [ -f data/short-risk/latest.json ] && [ -f data/short-risk/history.json ]; then
             git add data/short-risk/latest.json data/short-risk/history.json
           fi

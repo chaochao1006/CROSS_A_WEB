@@ -12,6 +12,25 @@ import st_limit_monitor as monitor
 
 
 class LimitTrialTests(unittest.TestCase):
+    def test_dated_complete_pool_archive_can_be_reused_without_a_network_call(self):
+        payload={'data':{'tc':1,'pool':[{'c':'000001','n':'fixture','p':10000}],'qdate':20261202}}
+        with tempfile.TemporaryDirectory() as folder,patch.object(monitor.requests,'get') as get:
+            root=Path(folder);audit=root/'audit';audit.mkdir()
+            archive=root/'pools';archive.mkdir()
+            path=archive/'2026-12-01.json'
+            path.write_text(json.dumps({'requested_date':'2026-12-01','payload':payload}),encoding='utf-8')
+            rows,metadata=monitor.fetch_limit_pool('2026-12-01',audit,archive_dir=archive)
+            self.assertEqual(set(rows),{'000001'})
+            self.assertTrue(metadata['count_verified'])
+            self.assertTrue((audit/'limit-up-2026-12-01.json').exists())
+            get.assert_not_called()
+            (audit/'limit-up-2026-12-01.json').unlink()
+            path.write_text(json.dumps({'requested_date':'2026-11-30','payload':payload}),encoding='utf-8')
+            response=Mock();response.json.return_value=payload;get.return_value=response
+            monitor.fetch_limit_pool('2026-12-01',audit,archive_dir=archive)
+            get.assert_called_once()
+            self.assertEqual(json.loads(path.read_text(encoding='utf-8'))['requested_date'],'2026-12-01')
+
     def test_pe_boundaries_negatives_missing_values_and_dated_price_alignment(self):
         for value in [10,10.01,50,100]:
             self.assertTrue(monitor.pe_in_range(value))
@@ -76,7 +95,7 @@ class LimitTrialTests(unittest.TestCase):
         indicators.loc[dates[pos-3], 'event'] = '买入'
         indicators.loc[dates[pos], 'event'] = '买入'
 
-        def pool(day, audit):
+        def pool(day, audit, archive_dir=None):
             rows = {}
             if day == str(dates[pos-5].date()):
                 rows['000001'] = {'c':'000001', 'n':'old', 'p':10000, 'lbc':1}
