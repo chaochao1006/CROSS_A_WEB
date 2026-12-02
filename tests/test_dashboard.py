@@ -13,13 +13,13 @@ APP=Path(__file__).resolve().parents[1]/'streamlit_app.py'
 
 class DashboardTests(unittest.TestCase):
     def test_st_limit_trial_shows_dated_results_separately_from_today(self):
-        metrics={'status':'正常','total_score':7,'trend_score':3,'relative_score':2,
-                 'anti_chase_score':2,'distance_ma20_pct':5.,'excess_return20':10.}
+        metrics={'status':'正常','scoring_version':2,'total_score':17.5,'trend_score':8,'relative_score':5.5,
+                 'anti_chase_score':4.,'distance_ma20_pct':5.,'excess_return20':13.75}
         base={'company_name':'fixture','health':'正常','state':'持有','signal':'买入','pe_ttm':20.,'trend_metrics':metrics,
               'tracking_state':'当日名单','data_date':'2026-11-26','pool_date':'2026-11-26'}
         current={**base,'ticker':'000001'}
         retained={**base,'ticker':'605488','tracking_state':'延续跟踪','pool_date':'2026-11-24',
-                  'trend_metrics':{**metrics,'total_score':5,'anti_chase_score':0,'distance_ma20_pct':20.}}
+                  'trend_metrics':{**metrics,'total_score':13.5,'anti_chase_score':0,'distance_ma20_pct':20.}}
         snapshot={'module':'st-limit','schema_version':2,'mode':'historical-trial','only_buy':True,
                   'as_of':'2026-11-26','pool_date':'2026-11-26',
                   'lookback_dates':['2026-11-23','2026-11-24','2026-11-25'],
@@ -48,7 +48,7 @@ class DashboardTests(unittest.TestCase):
             ranking=app.dataframe[0].value
             self.assertEqual(ranking['代码'].tolist(),['000001','605488'])
             self.assertEqual(ranking['优选排名'].tolist(),[1,2])
-            self.assertEqual(ranking['趋势评分（0–7）'].tolist(),[7,5])
+            self.assertEqual(ranking['总评分（0–20）'].tolist(),[17.5,13.5])
             self.assertFalse(any('成交额' in c for c in ranking.columns))
             app.selectbox[0].set_value('延续跟踪').run(timeout=15)
             self.assertFalse(app.exception)

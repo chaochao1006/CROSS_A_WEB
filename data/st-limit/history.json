@@ -1,7 +1,7 @@
 {
   "module": "st-limit",
   "schema_version": 2,
-  "updated_at": "2026-12-02T16:06:32.898584+08:00",
+  "updated_at": "2026-12-02T17:52:19.779248+08:00",
   "records": [
     {
       "ticker": "605178",
@@ -61,6 +61,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 16.148985666104554,
         "ma60": 17.88118381112985,
         "ma60_previous5": 18.244807757166946,
@@ -68,10 +69,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": -0.23185365435587357,
         "distance_ma20_pct": 4.588612246097767,
-        "trend_score": 1,
-        "relative_score": 0,
-        "anti_chase_score": 2,
-        "total_score": 3,
+        "trend_score": 2,
+        "relative_score": 0.0,
+        "anti_chase_score": 4.2,
+        "total_score": 6.2,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -107,6 +108,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 21.393730179028132,
         "ma60": 23.084880647911334,
         "ma60_previous5": 23.321442881500428,
@@ -114,10 +116,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": -8.680254959285305,
         "distance_ma20_pct": 5.077514822715301,
-        "trend_score": 1,
-        "relative_score": 0,
-        "anti_chase_score": 2,
-        "total_score": 3,
+        "trend_score": 2,
+        "relative_score": 0.0,
+        "anti_chase_score": 4.0,
+        "total_score": 6.0,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -180,6 +182,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 10.646262376237624,
         "ma60": 11.260220360497588,
         "ma60_previous5": 11.360147118558011,
@@ -187,10 +190,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": -0.3626245894011504,
         "distance_ma20_pct": 5.483028720626626,
-        "trend_score": 1,
-        "relative_score": 0,
-        "anti_chase_score": 2,
-        "total_score": 3,
+        "trend_score": 2,
+        "relative_score": 0.0,
+        "anti_chase_score": 3.8,
+        "total_score": 5.8,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -253,6 +256,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 10.260155503785672,
         "ma60": 10.102292321879247,
         "ma60_previous5": 10.074759998058628,
@@ -260,10 +264,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 18.74490280583703,
         "distance_ma20_pct": 12.376464428300293,
-        "trend_score": 3,
-        "relative_score": 2,
-        "anti_chase_score": 1,
-        "total_score": 6,
+        "trend_score": 8,
+        "relative_score": 6.0,
+        "anti_chase_score": 1.0,
+        "total_score": 15.0,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -326,6 +330,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 26.88585360752875,
         "ma60": 28.705623387940047,
         "ma60_previous5": 29.25239247124433,
@@ -333,10 +338,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": -0.3452660315774514,
         "distance_ma20_pct": 5.222621579989739,
-        "trend_score": 1,
-        "relative_score": 0,
-        "anti_chase_score": 2,
-        "total_score": 3,
+        "trend_score": 2,
+        "relative_score": 0.0,
+        "anti_chase_score": 3.9,
+        "total_score": 5.9,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -372,6 +377,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 20.207099841521394,
         "ma60": 29.90575029054411,
         "ma60_previous5": 31.166946011621764,
@@ -379,10 +385,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 0.0253958638486651,
         "distance_ma20_pct": 9.169550173010377,
-        "trend_score": 1,
-        "relative_score": 1,
-        "anti_chase_score": 2,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 0.0,
+        "anti_chase_score": 2.3,
+        "total_score": 4.3,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -475,6 +481,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 235.21953628569244,
         "ma60": 330.21988555461996,
         "ma60_previous5": 345.3654891678788,
@@ -482,10 +489,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 0.4354710380840343,
         "distance_ma20_pct": 9.30214558697713,
-        "trend_score": 1,
-        "relative_score": 1,
-        "anti_chase_score": 2,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 0.2,
+        "anti_chase_score": 2.3,
+        "total_score": 4.5,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -521,6 +528,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 16.774417099236643,
         "ma60": 17.87710900763359,
         "ma60_previous5": 18.173299541984736,
@@ -528,10 +536,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 3.7461071756165865,
         "distance_ma20_pct": 8.021637311168273,
-        "trend_score": 1,
-        "relative_score": 1,
-        "anti_chase_score": 2,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 1.5,
+        "anti_chase_score": 2.8,
+        "total_score": 6.3,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -594,6 +602,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 3.8747533417402273,
         "ma60": 4.0327822614543924,
         "ma60_previous5": 4.05817797393863,
@@ -601,10 +610,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": -1.6793864682107307,
         "distance_ma20_pct": 2.7162156911000768,
-        "trend_score": 1,
-        "relative_score": 0,
-        "anti_chase_score": 2,
-        "total_score": 3,
+        "trend_score": 2,
+        "relative_score": 0.0,
+        "anti_chase_score": 4.9,
+        "total_score": 6.9,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -694,6 +703,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 14.636982903587443,
         "ma60": 17.733798735675137,
         "ma60_previous5": 18.48654957648231,
@@ -701,10 +711,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 2.23958123962007,
         "distance_ma20_pct": 5.964460723654907,
-        "trend_score": 1,
-        "relative_score": 1,
-        "anti_chase_score": 2,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 0.9,
+        "anti_chase_score": 3.6,
+        "total_score": 6.5,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -740,6 +750,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 9.653206091231905,
         "ma60": 10.32092401893836,
         "ma60_previous5": 10.501017845761632,
@@ -747,10 +758,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 1.0543060108471725,
         "distance_ma20_pct": 5.975153781208542,
-        "trend_score": 1,
-        "relative_score": 1,
-        "anti_chase_score": 2,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 0.4,
+        "anti_chase_score": 3.6,
+        "total_score": 6.0,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -786,6 +797,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 57.47866309639727,
         "ma60": 66.19145093584333,
         "ma60_previous5": 68.81386616899276,
@@ -793,10 +805,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": -7.668348203750607,
         "distance_ma20_pct": 1.8116929787603375,
-        "trend_score": 1,
-        "relative_score": 0,
-        "anti_chase_score": 2,
-        "total_score": 3,
+        "trend_score": 2,
+        "relative_score": 0.0,
+        "anti_chase_score": 5.3,
+        "total_score": 7.3,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -859,6 +871,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 34.19822340641936,
         "ma60": 35.7756742586054,
         "ma60_previous5": 36.39692785357608,
@@ -866,10 +879,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": -1.3462046701062214,
         "distance_ma20_pct": 4.7715244566603365,
-        "trend_score": 1,
-        "relative_score": 0,
-        "anti_chase_score": 2,
-        "total_score": 3,
+        "trend_score": 2,
+        "relative_score": 0.0,
+        "anti_chase_score": 4.1,
+        "total_score": 6.1,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -905,6 +918,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 8.108081927710844,
         "ma60": 8.72783378514056,
         "ma60_previous5": 8.841941265060239,
@@ -912,10 +926,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": -2.0413396503353054,
         "distance_ma20_pct": 4.957005563985839,
-        "trend_score": 1,
-        "relative_score": 0,
-        "anti_chase_score": 2,
-        "total_score": 3,
+        "trend_score": 2,
+        "relative_score": 0.0,
+        "anti_chase_score": 4.0,
+        "total_score": 6.0,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -951,6 +965,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 24.558845794392525,
         "ma60": 30.969308830577525,
         "ma60_previous5": 32.37289396117901,
@@ -958,10 +973,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 9.940856011176491,
         "distance_ma20_pct": 8.026249369005555,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 2,
-        "total_score": 5,
+        "trend_score": 2,
+        "relative_score": 4.0,
+        "anti_chase_score": 2.8,
+        "total_score": 8.8,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1054,6 +1069,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 43.810801881104545,
         "ma60": 51.59079287752722,
         "ma60_previous5": 52.72890389485108,
@@ -1061,10 +1077,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 28.398331465991753,
         "distance_ma20_pct": 14.857518783975632,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 1,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 6.0,
+        "anti_chase_score": 0.1,
+        "total_score": 8.1,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1184,6 +1200,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 31.725819472963725,
         "ma60": 43.438152986919164,
         "ma60_previous5": 45.91535243174386,
@@ -1191,10 +1208,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 11.909815266856727,
         "distance_ma20_pct": 10.856080581216677,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 1,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 4.8,
+        "anti_chase_score": 1.7,
+        "total_score": 8.5,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1230,6 +1247,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 9.649983626760562,
         "ma60": 10.592545950704226,
         "ma60_previous5": 10.732112441314557,
@@ -1237,10 +1255,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 0.9558860230695965,
         "distance_ma20_pct": 4.559762899692599,
-        "trend_score": 1,
-        "relative_score": 1,
-        "anti_chase_score": 2,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 0.4,
+        "anti_chase_score": 4.2,
+        "total_score": 6.6,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1303,6 +1321,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 90.10718487489143,
         "ma60": 132.7926270279358,
         "ma60_previous5": 139.72576153249835,
@@ -1310,10 +1329,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 12.90992945077163,
         "distance_ma20_pct": 16.90521698825509,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 0,
-        "total_score": 3,
+        "trend_score": 2,
+        "relative_score": 5.2,
+        "anti_chase_score": 0.0,
+        "total_score": 7.2,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1349,6 +1368,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 19.986812801402895,
         "ma60": 20.013788908373517,
         "ma60_previous5": 19.90919443226655,
@@ -1356,10 +1376,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 6.0177598728012205,
         "distance_ma20_pct": 13.32472178060411,
-        "trend_score": 2,
-        "relative_score": 2,
-        "anti_chase_score": 1,
-        "total_score": 5,
+        "trend_score": 5,
+        "relative_score": 2.4,
+        "anti_chase_score": 0.7,
+        "total_score": 8.1,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1395,6 +1415,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 48.709960942948804,
         "ma60": 55.1285711628772,
         "ma60_previous5": 56.618211163807125,
@@ -1402,10 +1423,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 27.948205655913092,
         "distance_ma20_pct": 14.760921417022853,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 1,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 6.0,
+        "anti_chase_score": 0.1,
+        "total_score": 8.1,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1441,6 +1462,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 5.96125035794641,
         "ma60": 6.451056044180815,
         "ma60_previous5": 6.541203927183473,
@@ -1448,10 +1470,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 0.7713686086831872,
         "distance_ma20_pct": 7.695527188219375,
-        "trend_score": 1,
-        "relative_score": 1,
-        "anti_chase_score": 2,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 0.3,
+        "anti_chase_score": 2.9,
+        "total_score": 5.2,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1514,6 +1536,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 50.34598243183679,
         "ma60": 67.68648926390026,
         "ma60_previous5": 70.8660038725521,
@@ -1521,10 +1544,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 10.724430604264358,
         "distance_ma20_pct": 7.9728657070060605,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 2,
-        "total_score": 5,
+        "trend_score": 2,
+        "relative_score": 4.3,
+        "anti_chase_score": 2.8,
+        "total_score": 9.1,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1614,6 +1637,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 64.3442343220733,
         "ma60": 80.56131969554072,
         "ma60_previous5": 83.81418840521957,
@@ -1621,10 +1645,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 17.846976901729626,
         "distance_ma20_pct": 11.773806554300425,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 1,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 6.0,
+        "anti_chase_score": 1.3,
+        "total_score": 9.3,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1714,6 +1738,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 37.18203867613492,
         "ma60": 46.6330796911545,
         "ma60_previous5": 49.05922260264322,
@@ -1721,10 +1746,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 12.194508345182387,
         "distance_ma20_pct": 9.353874740863489,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 2,
-        "total_score": 5,
+        "trend_score": 2,
+        "relative_score": 4.9,
+        "anti_chase_score": 2.3,
+        "total_score": 9.2,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1760,6 +1785,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 30.136301598688256,
         "ma60": 41.420244995559194,
         "ma60_previous5": 43.392223918835825,
@@ -1767,10 +1793,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 11.344657418416814,
         "distance_ma20_pct": 13.451213938900143,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 1,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 4.5,
+        "anti_chase_score": 0.6,
+        "total_score": 7.1,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }
@@ -1890,6 +1916,7 @@
       "pool_price_verified": true,
       "trend_metrics": {
         "status": "正常",
+        "scoring_version": 2,
         "ma20": 19.44098577405858,
         "ma60": 20.82786209205021,
         "ma60_previous5": 21.183727382612737,
@@ -1897,10 +1924,10 @@
         "benchmark_return20": 1.8309398907921715,
         "excess_return20": 12.969879886330915,
         "distance_ma20_pct": 10.899726230801331,
-        "trend_score": 1,
-        "relative_score": 2,
-        "anti_chase_score": 1,
-        "total_score": 4,
+        "trend_score": 2,
+        "relative_score": 5.2,
+        "anti_chase_score": 1.6,
+        "total_score": 8.8,
         "baseline_date": "2026-11-03",
         "stock_baseline_date": "2026-11-03"
       }

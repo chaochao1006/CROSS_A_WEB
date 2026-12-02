@@ -23,14 +23,14 @@ def calculate_trend_metrics(prices, as_of, baseline_date, benchmark_return20):
     own_return = (last / float(history.iloc[-1])-1)*100
     excess = own_return-benchmark_return20
     distance = (last/ma20-1)*100
-    trend = int(last > ma20)+int(ma20 > ma60)+int(ma60 > previous_ma60)
-    strength = int(excess > 0)+int(excess >= 5-1e-9)
-    chase = int(0 <= distance <= 15+1e-9)+int(0 <= distance <= 10+1e-9)
-    return {'status':'正常', 'ma20':ma20, 'ma60':ma60, 'ma60_previous5':previous_ma60,
+    trend = 2*int(last > ma20)+3*int(ma20 > ma60)+3*int(ma60 > previous_ma60)
+    strength = round(min(6., max(0., excess*6/15)), 1)
+    chase = round(max(0., 6*(1-distance/15)), 1) if 0 <= distance <= 15 else 0.
+    return {'status':'正常', 'scoring_version':2, 'ma20':ma20, 'ma60':ma60, 'ma60_previous5':previous_ma60,
             'stock_return20':own_return, 'benchmark_return20':benchmark_return20,
             'excess_return20':excess, 'distance_ma20_pct':distance,
             'trend_score':trend, 'relative_score':strength, 'anti_chase_score':chase,
-            'total_score':trend+strength+chase, 'baseline_date':str(baseline.date()),
+            'total_score':round(trend+strength+chase,1), 'baseline_date':str(baseline.date()),
             'stock_baseline_date':str(history.index[-1].date())}
 
 
@@ -52,17 +52,22 @@ def build_trend_selection(records, as_of, pe_min, pe_max, benchmark):
                           'buy_date':as_of if today else row.get('last_event_date')})
         metrics = row.get('trend_metrics') or {'status':'数据不足', 'error':'等待评分数据更新'}
         candidate.update(metrics)
-        if metrics.get('status') == '正常':
+        if metrics.get('status') == '正常' and metrics.get('scoring_version') == 2:
             ranked.append(candidate)
         else:
-            candidate.update({'rank':None,'priority':'待数据'})
+            candidate.update({'rank':None,'priority':'待数据','status':'数据不足'})
+            for key in ['total_score','trend_score','relative_score','anti_chase_score']:
+                candidate.pop(key,None)
+            if metrics.get('status') == '正常':
+                candidate['error']='等待20分制评分更新'
             unavailable.append(candidate)
     ranked.sort(key=lambda r:(-r['total_score'], -r['trend_score'], -r['relative_score'],
                               abs(r['distance_ma20_pct']), -r['excess_return20'], r['ticker']))
     for rank, row in enumerate(ranked, 1):
-        row.update({'rank':rank, 'priority':'优先观察' if row['total_score']>=6 else
-                    ('次级观察' if row['total_score']>=4 else '低优先级')})
-    return {'version':1, 'as_of':as_of, 'benchmark':benchmark,
+        row.update({'rank':rank, 'priority':'优先观察' if row['total_score']>=16 else
+                    ('次级观察' if row['total_score']>=12 else '低优先级')})
+    return {'version':2, 'score_max':20, 'weights':{'trend':8,'relative':6,'anti_chase':6},
+            'as_of':as_of, 'benchmark':benchmark,
             'candidate_count':len(ranked)+len(unavailable), 'ranked_count':len(ranked),
             'unavailable_count':len(unavailable),
             'records':ranked+sorted(unavailable,key=lambda r:r['ticker'])}

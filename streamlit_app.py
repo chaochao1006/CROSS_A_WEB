@@ -128,11 +128,11 @@ def render_short_risk():
 def render_trend_selection(snapshot):
     st.subheader('趋势优选')
     ranking = snapshot.get('trend_selection') or {}
-    if ranking.get('version') != 1 or ranking.get('as_of') != snapshot['as_of']:
+    if ranking.get('version') != 2 or ranking.get('score_max') != 20 or ranking.get('as_of') != snapshot['as_of']:
         st.info('等待与当前行情日期一致的趋势评分，请运行日更任务更新评分数据。')
         return
     benchmark = ranking.get('benchmark', {})
-    st.caption(f"按 {snapshot['as_of']} 收盘数据评分 · 比较基准：沪深300 · 总分0–7分 · 总分越高越靠前。")
+    st.caption(f"按 {snapshot['as_of']} 收盘数据评分 · 比较基准：沪深300 · 总分0–20分，保留1位小数 · 总分越高越靠前。")
     columns = st.columns(3)
     columns[0].metric('候选股票', ranking['candidate_count'])
     columns[1].metric('已完成评分', ranking['ranked_count'])
@@ -140,9 +140,9 @@ def render_trend_selection(snapshot):
     scope = st.selectbox('查看候选范围', ['全部', '当日名单', '延续跟踪'], key='trend_selection_scope')
     rows = [r for r in ranking['records'] if scope=='全部' or r['tracking_state']==scope]
     labels = {'rank':'优选排名','priority':'优先级','ticker':'代码','company_name':'名称',
-              'tracking_state':'跟踪状态','total_score':'趋势评分（0–7）',
-              'trend_score':'均线趋势分（0–3）','relative_score':'相对强度分（0–2）',
-              'anti_chase_score':'防追高分（0–2）','excess_return20':'20日超额收益（百分点）',
+              'tracking_state':'跟踪状态','total_score':'总评分（0–20）',
+              'trend_score':'均线趋势分（0–8）','relative_score':'相对强度分（0–6）',
+              'anti_chase_score':'防追高分（0–6）','excess_return20':'20日超额收益（百分点）',
               'distance_ma20_pct':'偏离MA20（%）','pe_ttm':'入池日PE-TTM','buy_date':'买入信号日期',
               'ma20':'MA20','ma60':'MA60','ma60_previous5':'5根日线前MA60',
               'stock_return20':'个股20日收益（%）','benchmark_return20':'沪深300同期收益（%）',
@@ -150,20 +150,23 @@ def render_trend_selection(snapshot):
     fields = list(labels)
     table = pd.DataFrame(rows).reindex(columns=fields).rename(columns=labels)
     st.dataframe(table, width='stretch', hide_index=True,
-                 column_config={labels[key]:st.column_config.NumberColumn(format='%.2f')
+                 column_config={**{labels[key]:st.column_config.NumberColumn(format='%.1f')
+                                  for key in ['total_score','relative_score','anti_chase_score']},
+                                **{labels[key]:st.column_config.NumberColumn(format='%.2f')
                                 for key in ['excess_return20','distance_ma20_pct','pe_ttm','ma20','ma60',
-                                            'ma60_previous5','stock_return20','benchmark_return20']})
+                                            'ma60_previous5','stock_return20','benchmark_return20']}})
     if ranking['unavailable_count']:
         st.warning('评分所需历史日线或基准数据不足的股票放在末尾，不以0分代替缺失值。')
     if benchmark.get('status') != '正常':
         st.warning('沪深300基准数据异常：'+str(benchmark.get('error','等待数据')))
     with st.expander('三维评分与排序规则'):
         st.markdown('| 维度 | 加分条件 | 分值 |\n|---|---|---|\n'
-                    '| 均线趋势 | 收盘价高于MA20、MA20高于MA60、MA60高于5根日线前，各1分 | 0–3 |\n'
-                    '| 相对强度 | 与沪深300比较同一20交易日区间：超额收益大于0得1分，至少5个百分点再加1分 | 0–2 |\n'
-                    '| 防追高 | 股价位于MA20之上或等于MA20，偏离不超过15%得1分，不超过10%再加1分；低于MA20不加分 | 0–2 |')
+                    '| 均线趋势 | 收盘价高于MA20得2分；MA20高于MA60得3分；MA60高于5根日线前得3分 | 0–8 |\n'
+                    '| 相对强度 | 同一20交易日区间，每跑赢沪深300一个百分点得0.4分；不跑赢为0分，15个百分点及以上满分 | 0–6 |\n'
+                    '| 防追高 | 股价不低于MA20时，从6分起，每偏离MA20一个百分点扣0.4分；偏离15%及以上或低于MA20为0分 | 0–6 |')
+        st.caption('相对强度分和防追高分按实际指标细分，保留1位小数；总分为三个分项之和，保留1位小数。')
         st.write('按总分降序；同分依次比较均线分、相对强度分，再按距离MA20由近到远、超额收益由高到低排列。切换范围保留全局排名。')
-        st.write('6–7分：优先观察；4–5分：次级观察；0–3分：低优先级。仅从PE合格、行情正常、当前仍持有，且今天新买入或当日名单此前3日买入的股票中排序。')
+        st.write('16分及以上：优先观察；12到不足16分：次级观察；不足12分：低优先级。仅从PE合格、行情正常、当前仍持有，且今天新买入或当日名单此前3日买入的股票中排序。')
         st.caption(f"共同收益比较区间：{benchmark.get('baseline_date','—')} 至 {snapshot['as_of']}。评分是观察顺序，不是上涨概率；规则尚未通过收益有效性回测。历史买入不补发当日交易指令。")
 
 
