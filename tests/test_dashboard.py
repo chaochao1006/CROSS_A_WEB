@@ -6,16 +6,20 @@ import unittest
 from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
+from trend_selection import build_trend_selection
 
 APP=Path(__file__).resolve().parents[1]/'streamlit_app.py'
 
 
 class DashboardTests(unittest.TestCase):
     def test_st_limit_trial_shows_dated_results_separately_from_today(self):
-        base={'company_name':'fixture','health':'正常','state':'持有','signal':'买入','pe_ttm':20.,
+        metrics={'status':'正常','total_score':7,'trend_score':3,'relative_score':2,
+                 'anti_chase_score':2,'distance_ma20_pct':5.,'excess_return20':10.}
+        base={'company_name':'fixture','health':'正常','state':'持有','signal':'买入','pe_ttm':20.,'trend_metrics':metrics,
               'tracking_state':'当日名单','data_date':'2026-11-26','pool_date':'2026-11-26'}
         current={**base,'ticker':'000001'}
-        retained={**base,'ticker':'605488','tracking_state':'延续跟踪','pool_date':'2026-11-24'}
+        retained={**base,'ticker':'605488','tracking_state':'延续跟踪','pool_date':'2026-11-24',
+                  'trend_metrics':{**metrics,'total_score':5,'anti_chase_score':0,'distance_ma20_pct':20.}}
         snapshot={'module':'st-limit','schema_version':2,'mode':'historical-trial','only_buy':True,
                   'as_of':'2026-11-26','pool_date':'2026-11-26',
                   'lookback_dates':['2026-11-23','2026-11-24','2026-11-25'],
@@ -25,6 +29,8 @@ class DashboardTests(unittest.TestCase):
                       {**current,'ticker':'000006','pe_ttm':101.}],
                   'triggers':[retained,{**current,'ticker':'000003','signal':'卖出'},current],
                   'recent_buys':[],'current_pool_count':1,'failure_count':0}
+        snapshot['trend_selection']=build_trend_selection(snapshot['records'],snapshot['as_of'],10,100,
+            {'name':'沪深300','status':'正常','return20':0,'baseline_date':'2026-10-28'})
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
             target=Path(folder)/'st-limit'
             target.mkdir()
@@ -35,16 +41,18 @@ class DashboardTests(unittest.TestCase):
             self.assertIn('历史试跑',app.info[0].value)
             self.assertIn('2026-11-26',app.info[0].value)
             self.assertEqual(len(app.dataframe),8)
-            self.assertEqual(app.dataframe[0].value['代码'].tolist(),['000001'])
-            self.assertEqual(app.dataframe[1].value['代码'].tolist(),['605488'])
-            self.assertIn('历史买入触发日',app.dataframe[2].value.columns)
-            preview=app.dataframe[3].value
-            self.assertEqual(preview['代码'].tolist(),['000001','605488'])
-            self.assertTrue(preview['优选排名'].eq('待计算').all())
-            self.assertTrue(preview['成交额过滤'].eq('待核验').all())
+            self.assertEqual(app.subheader[0].value,'趋势优选')
+            self.assertEqual(app.dataframe[1].value['代码'].tolist(),['000001'])
+            self.assertEqual(app.dataframe[2].value['代码'].tolist(),['605488'])
+            self.assertIn('历史买入触发日',app.dataframe[3].value.columns)
+            ranking=app.dataframe[0].value
+            self.assertEqual(ranking['代码'].tolist(),['000001','605488'])
+            self.assertEqual(ranking['优选排名'].tolist(),[1,2])
+            self.assertEqual(ranking['趋势评分（0–7）'].tolist(),[7,5])
+            self.assertFalse(any('成交额' in c for c in ranking.columns))
             app.selectbox[0].set_value('延续跟踪').run(timeout=15)
             self.assertFalse(app.exception)
-            self.assertEqual(app.dataframe[3].value['代码'].tolist(),['605488'])
+            self.assertEqual(app.dataframe[0].value['代码'].tolist(),['605488'])
 
     def test_st_limit_preview_does_not_present_existing_signals_as_live_data(self):
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):

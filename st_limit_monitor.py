@@ -16,6 +16,7 @@ import requests
 from market_data_fallback import _daily_block
 from super_trend_core import a_trade_dates, completed_prices, calculate_supertrend, session_context, normalize, validate_daily, ROOT
 from run_monitor import save_json, require_fresh_coverage
+from trend_selection import calculate_trend_metrics, build_trend_selection
 
 PE_MIN, PE_MAX = 10.0, 100.0
 SELECTION_RULE = 'entry-pe-ttm-10-to100-v1'
@@ -178,6 +179,22 @@ def resolve_as_of(as_of=None, now=None):
     return as_of or closed
 
 
+def load_trend_benchmark(expected, baseline_date, audit):
+    path = audit / 'benchmark-csi300.csv'
+    if path.exists():
+        prices = pd.read_csv(path, index_col=0, parse_dates=True)
+    else:
+        prices = _daily_block('sh000300', baseline_date, expected, '')
+    prices = prices.loc[baseline_date:expected]
+    validate_daily(prices)
+    if pd.Timestamp(expected) not in prices.index or pd.Timestamp(baseline_date) not in prices.index:
+        raise ValueError('沪深300日线未覆盖共同的20交易日区间')
+    prices.to_csv(path)
+    result = (float(prices.loc[expected].Close)/float(prices.loc[baseline_date].Close)-1)*100
+    return {'name':'沪深300','symbol':'000300','source':'腾讯证券指数不复权日线',
+            'as_of':expected,'baseline_date':baseline_date,'return20':result,'status':'正常'}
+
+
 def save_results(output, snapshot):
     if snapshot['mode'] == 'historical-trial':
         save_json(output / f"trial-{snapshot['as_of']}.json", snapshot)
@@ -216,6 +233,12 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
     output.mkdir(parents=True, exist_ok=True)
     audit = output / f'audit-{as_of}'
     audit.mkdir(exist_ok=True)
+    try:
+        if pos < 20:
+            raise ValueError('交易日历不足20个交易日')
+        benchmark = load_trend_benchmark(as_of, str(dates[pos-20].date()), audit)
+    except Exception as exc:
+        benchmark = {'name':'沪深300','as_of':as_of,'status':'数据不足','error':str(exc)}
     pools, sources = {}, []
     for day in pool_dates:
         key = str(day.date())
@@ -310,6 +333,13 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
                         'state':item['state']})
             else:
                 item['recent_buy'] = '—'
+            try:
+                if benchmark['status'] != '正常':
+                    raise ValueError(benchmark['error'])
+                item['trend_metrics'] = calculate_trend_metrics(prices, as_of,
+                    benchmark['baseline_date'], benchmark['return20'])
+            except Exception as exc:
+                item['trend_metrics'] = {'status':'数据不足','error':str(exc)}
         except Exception as exc:
             item.update({'health':'更新失败', 'error':str(exc), 'recent_buy':'数据不足',
                          'recent_buys':[], 'signal':'', 'state':None})
@@ -336,6 +366,7 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
         'success_count':len(fresh), 'failure_count':len(records)-len(fresh),
         'records':records, 'triggers':triggers,
         'recent_buys':[b for r in fresh for b in r['recent_buys']]}
+    snapshot['trend_selection'] = build_trend_selection(records, as_of, PE_MIN, PE_MAX, benchmark)
     save_results(output, snapshot)
     print(json.dumps({k:v for k,v in snapshot.items() if k in ('as_of','stock_pool_count','current_pool_count','success_count','failure_count')}, ensure_ascii=True), flush=True)
     return snapshot

@@ -1,7 +1,7 @@
 {
   "module": "st-limit",
   "schema_version": 2,
-  "updated_at": "2026-12-02T15:22:41.005239+08:00",
+  "updated_at": "2026-12-02T16:06:32.898584+08:00",
   "records": [
     {
       "ticker": "605178",
@@ -58,7 +58,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 1259,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 16.148985666104554,
+        "ma60": 17.88118381112985,
+        "ma60_previous5": 18.244807757166946,
+        "stock_return20": 1.5990862364362979,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": -0.23185365435587357,
+        "distance_ma20_pct": 4.588612246097767,
+        "trend_score": 1,
+        "relative_score": 0,
+        "anti_chase_score": 2,
+        "total_score": 3,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "605003",
@@ -88,7 +104,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 1509,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 21.393730179028132,
+        "ma60": 23.084880647911334,
+        "ma60_previous5": 23.321442881500428,
+        "stock_return20": -6.849315068493134,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": -8.680254959285305,
+        "distance_ma20_pct": 5.077514822715301,
+        "trend_score": 1,
+        "relative_score": 0,
+        "anti_chase_score": 2,
+        "total_score": 3,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "603722",
@@ -145,7 +177,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2184,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 10.646262376237624,
+        "ma60": 11.260220360497588,
+        "ma60_previous5": 11.360147118558011,
+        "stock_return20": 1.468315301391021,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": -0.3626245894011504,
+        "distance_ma20_pct": 5.483028720626626,
+        "trend_score": 1,
+        "relative_score": 0,
+        "anti_chase_score": 2,
+        "total_score": 3,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "603608",
@@ -202,7 +250,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2242,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 10.260155503785672,
+        "ma60": 10.102292321879247,
+        "ma60_previous5": 10.074759998058628,
+        "stock_return20": 20.5758426966292,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 18.74490280583703,
+        "distance_ma20_pct": 12.376464428300293,
+        "trend_score": 3,
+        "relative_score": 2,
+        "anti_chase_score": 1,
+        "total_score": 6,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "603306",
@@ -259,7 +323,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 462,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 26.88585360752875,
+        "ma60": 28.705623387940047,
+        "ma60_previous5": 29.25239247124433,
+        "stock_return20": 1.48567385921472,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": -0.3452660315774514,
+        "distance_ma20_pct": 5.222621579989739,
+        "trend_score": 1,
+        "relative_score": 0,
+        "anti_chase_score": 2,
+        "total_score": 3,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "603067",
@@ -289,7 +369,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2465,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 20.207099841521394,
+        "ma60": 29.90575029054411,
+        "ma60_previous5": 31.166946011621764,
+        "stock_return20": 1.8563357546408366,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 0.0253958638486651,
+        "distance_ma20_pct": 9.169550173010377,
+        "trend_score": 1,
+        "relative_score": 1,
+        "anti_chase_score": 2,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "603009",
@@ -376,7 +472,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2029,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 235.21953628569244,
+        "ma60": 330.21988555461996,
+        "ma60_previous5": 345.3654891678788,
+        "stock_return20": 2.2664109288762058,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 0.4354710380840343,
+        "distance_ma20_pct": 9.30214558697713,
+        "trend_score": 1,
+        "relative_score": 1,
+        "anti_chase_score": 2,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "600980",
@@ -406,7 +518,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2639,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 16.774417099236643,
+        "ma60": 17.87710900763359,
+        "ma60_previous5": 18.173299541984736,
+        "stock_return20": 5.577047066408758,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 3.7461071756165865,
+        "distance_ma20_pct": 8.021637311168273,
+        "trend_score": 1,
+        "relative_score": 1,
+        "anti_chase_score": 2,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "600743",
@@ -463,7 +591,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2567,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 3.8747533417402273,
+        "ma60": 4.0327822614543924,
+        "ma60_previous5": 4.05817797393863,
+        "stock_return20": 0.15155342258144078,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": -1.6793864682107307,
+        "distance_ma20_pct": 2.7162156911000768,
+        "trend_score": 1,
+        "relative_score": 0,
+        "anti_chase_score": 2,
+        "total_score": 3,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "600536",
@@ -547,7 +691,23 @@
       "data_source": "新浪财经 daily hfq（完整历史）",
       "adjustment_note": "后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线",
       "daily_bar_count": 2645,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 14.636982903587443,
+        "ma60": 17.733798735675137,
+        "ma60_previous5": 18.48654957648231,
+        "stock_return20": 4.070521130412241,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 2.23958123962007,
+        "distance_ma20_pct": 5.964460723654907,
+        "trend_score": 1,
+        "relative_score": 1,
+        "anti_chase_score": 2,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "600366",
@@ -577,7 +737,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2649,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 9.653206091231905,
+        "ma60": 10.32092401893836,
+        "ma60_previous5": 10.501017845761632,
+        "stock_return20": 2.885245901639344,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 1.0543060108471725,
+        "distance_ma20_pct": 5.975153781208542,
+        "trend_score": 1,
+        "relative_score": 1,
+        "anti_chase_score": 2,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "600259",
@@ -607,7 +783,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2648,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 57.47866309639727,
+        "ma60": 66.19145093584333,
+        "ma60_previous5": 68.81386616899276,
+        "stock_return20": -5.837408312958436,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": -7.668348203750607,
+        "distance_ma20_pct": 1.8116929787603375,
+        "trend_score": 1,
+        "relative_score": 0,
+        "anti_chase_score": 2,
+        "total_score": 3,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "600130",
@@ -664,7 +856,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2650,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 34.19822340641936,
+        "ma60": 35.7756742586054,
+        "ma60_previous5": 36.39692785357608,
+        "stock_return20": 0.4847352206859501,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": -1.3462046701062214,
+        "distance_ma20_pct": 4.7715244566603365,
+        "trend_score": 1,
+        "relative_score": 0,
+        "anti_chase_score": 2,
+        "total_score": 3,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002968",
@@ -694,7 +902,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 1686,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 8.108081927710844,
+        "ma60": 8.72783378514056,
+        "ma60_previous5": 8.841941265060239,
+        "stock_return20": -0.21039975954313395,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": -2.0413396503353054,
+        "distance_ma20_pct": 4.957005563985839,
+        "trend_score": 1,
+        "relative_score": 0,
+        "anti_chase_score": 2,
+        "total_score": 3,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002957",
@@ -724,7 +948,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 1782,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 24.558845794392525,
+        "ma60": 30.969308830577525,
+        "ma60_previous5": 32.37289396117901,
+        "stock_return20": 11.771795901968662,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 9.940856011176491,
+        "distance_ma20_pct": 8.026249369005555,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 2,
+        "total_score": 5,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002943",
@@ -811,7 +1051,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2239,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 43.810801881104545,
+        "ma60": 51.59079287752722,
+        "ma60_previous5": 52.72890389485108,
+        "stock_return20": 30.229271356783926,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 28.398331465991753,
+        "distance_ma20_pct": 14.857518783975632,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 1,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002868",
@@ -925,7 +1181,23 @@
       "data_source": "新浪财经 daily hfq（完整历史）",
       "adjustment_note": "后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线",
       "daily_bar_count": 2650,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 31.725819472963725,
+        "ma60": 43.438152986919164,
+        "ma60_previous5": 45.91535243174386,
+        "stock_return20": 13.740755157648898,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 11.909815266856727,
+        "distance_ma20_pct": 10.856080581216677,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 1,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002457",
@@ -955,7 +1227,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2650,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 9.649983626760562,
+        "ma60": 10.592545950704226,
+        "ma60_previous5": 10.732112441314557,
+        "stock_return20": 2.786825913861768,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 0.9558860230695965,
+        "distance_ma20_pct": 4.559762899692599,
+        "trend_score": 1,
+        "relative_score": 1,
+        "anti_chase_score": 2,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002436",
@@ -1012,7 +1300,23 @@
       "data_source": "新浪财经 daily hfq（完整历史）",
       "adjustment_note": "后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线",
       "daily_bar_count": 2650,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 90.10718487489143,
+        "ma60": 132.7926270279358,
+        "ma60_previous5": 139.72576153249835,
+        "stock_return20": 14.740869341563801,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 12.90992945077163,
+        "distance_ma20_pct": 16.90521698825509,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 0,
+        "total_score": 3,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002265",
@@ -1042,7 +1346,23 @@
       "data_source": "新浪财经 daily hfq（完整历史）",
       "adjustment_note": "后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线",
       "daily_bar_count": 2626,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 19.986812801402895,
+        "ma60": 20.013788908373517,
+        "ma60_previous5": 19.90919443226655,
+        "stock_return20": 7.848699763593392,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 6.0177598728012205,
+        "distance_ma20_pct": 13.32472178060411,
+        "trend_score": 2,
+        "relative_score": 2,
+        "anti_chase_score": 1,
+        "total_score": 5,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002222",
@@ -1072,7 +1392,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2650,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 48.709960942948804,
+        "ma60": 55.1285711628772,
+        "ma60_previous5": 56.618211163807125,
+        "stock_return20": 29.779145546705266,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 27.948205655913092,
+        "distance_ma20_pct": 14.760921417022853,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 1,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002166",
@@ -1102,7 +1438,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2634,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 5.96125035794641,
+        "ma60": 6.451056044180815,
+        "ma60_previous5": 6.541203927183473,
+        "stock_return20": 2.6023084994753587,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 0.7713686086831872,
+        "distance_ma20_pct": 7.695527188219375,
+        "trend_score": 1,
+        "relative_score": 1,
+        "anti_chase_score": 2,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "002076",
@@ -1159,7 +1511,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2650,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 50.34598243183679,
+        "ma60": 67.68648926390026,
+        "ma60_previous5": 70.8660038725521,
+        "stock_return20": 12.555370495056529,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 10.724430604264358,
+        "distance_ma20_pct": 7.9728657070060605,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 2,
+        "total_score": 5,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "001239",
@@ -1243,7 +1611,23 @@
       "data_source": "腾讯证券 daily (2-year chunks, verified 1d)",
       "adjustment_note": "后复权全历史归一至末日原始价；成交量为腾讯原始单位",
       "daily_bar_count": 2647,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 64.3442343220733,
+        "ma60": 80.56131969554072,
+        "ma60_previous5": 83.81418840521957,
+        "stock_return20": 19.6779167925218,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 17.846976901729626,
+        "distance_ma20_pct": 11.773806554300425,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 1,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "000859",
@@ -1327,7 +1711,23 @@
       "data_source": "新浪财经 daily hfq（完整历史）",
       "adjustment_note": "后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线",
       "daily_bar_count": 2602,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 37.18203867613492,
+        "ma60": 46.6330796911545,
+        "ma60_previous5": 49.05922260264322,
+        "stock_return20": 14.025448235974558,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 12.194508345182387,
+        "distance_ma20_pct": 9.353874740863489,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 2,
+        "total_score": 5,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "000636",
@@ -1357,7 +1757,23 @@
       "data_source": "新浪财经 daily hfq（完整历史）",
       "adjustment_note": "后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线",
       "daily_bar_count": 2568,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 30.136301598688256,
+        "ma60": 41.420244995559194,
+        "ma60_previous5": 43.392223918835825,
+        "stock_return20": 13.175597309208985,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 11.344657418416814,
+        "distance_ma20_pct": 13.451213938900143,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 1,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "000544",
@@ -1471,7 +1887,23 @@
       "data_source": "新浪财经 daily hfq（完整历史）",
       "adjustment_note": "后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线",
       "daily_bar_count": 2622,
-      "pool_price_verified": true
+      "pool_price_verified": true,
+      "trend_metrics": {
+        "status": "正常",
+        "ma20": 19.44098577405858,
+        "ma60": 20.82786209205021,
+        "ma60_previous5": 21.183727382612737,
+        "stock_return20": 14.800819777123086,
+        "benchmark_return20": 1.8309398907921715,
+        "excess_return20": 12.969879886330915,
+        "distance_ma20_pct": 10.899726230801331,
+        "trend_score": 1,
+        "relative_score": 2,
+        "anti_chase_score": 1,
+        "total_score": 4,
+        "baseline_date": "2026-11-03",
+        "stock_baseline_date": "2026-11-03"
+      }
     },
     {
       "ticker": "000026",
