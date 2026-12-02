@@ -125,6 +125,52 @@ def render_short_risk():
         st.write('0—3分：反弹正常；4—5分：偏热；6—7分：过热；8分及以上：衰竭风险。触发门槛严格大于6分。行情过期、失败或不足60日不触发。')
 
 
+def render_trend_selection_preview(snapshot):
+    st.subheader('趋势优选')
+    st.info('预览版：先展示基础条件候选和排序字段。成交额、均线、相对强度及评分尚未接入；本表不是已完成筛选的推荐名单。')
+    bounds = snapshot.get('pe_filter') or {'min':10, 'max':100}
+    candidates = []
+    for row in snapshot.get('records', []):
+        try:
+            pe_ok = bounds['min'] <= float(row.get('pe_ttm')) <= bounds['max']
+        except (TypeError, ValueError):
+            pe_ok = False
+        today_buy = row.get('signal') == '买入'
+        prior_buy = row.get('tracking_state') == '当日名单' and row.get('recent_buy') == '有'
+        if (row.get('health') != '正常' or row.get('data_date') != snapshot['as_of']
+                or row.get('state') != '持有' or not pe_ok or not (today_buy or prior_buy)):
+            continue
+        candidates.append({'代码':row['ticker'], '名称':row.get('company_name',''),
+            '跟踪状态':row.get('tracking_state',''),
+            '信号来源':'当日新买入' if today_buy else '此前3个交易日买入',
+            '买入信号日期':snapshot['as_of'] if today_buy else row.get('last_event_date',''),
+            '入池日PE-TTM':row['pe_ttm'], 'PE日期':row.get('pe_date',''),
+            '成交额过滤':'待核验', '20日均额（亿元）':'待计算', '均线趋势':'待计算',
+            '20日超额收益（百分点）':'待计算', '偏离MA20（%）':'待计算',
+            '入池日连板数':row.get('consecutive_limits'), '趋势评分（0–7）':'待计算', '优选排名':'待计算'})
+    columns = st.columns(3)
+    columns[0].metric('待核验候选', len(candidates))
+    columns[1].metric('成交额门槛（草案）', '日均≥2亿元')
+    columns[2].metric('排序评分（草案）', '0–7分')
+    with st.expander('基础过滤与排序规则（草案）'):
+        st.markdown(f"**基础过滤**：入池日 PE-TTM 在{bounds['min']:g}到{bounds['max']:g}之间；行情完整；今天或此前3个交易日出现买入信号，当前仍为持有。此前3日检查沿用当日名单范围；延续跟踪检查当日新买入。")
+        st.markdown('**待接入的必要条件**：近20个交易日平均成交额≥2亿元；金额、单位和日期核验完成前，不标记为过滤通过。')
+        st.markdown('**通过基础过滤后按评分降序排列**，不要求所有加分条件同时满足：')
+        st.markdown('| 维度 | 草案加分条件 | 分值 |\n|---|---|---|\n'
+                    '| 均线趋势 | 收盘价高于MA20、MA20高于MA60、MA60高于5个交易日前，各1分 | 0–3 |\n'
+                    '| 相对强度 | 近20日收益超过沪深300得1分；超额达到5个百分点再加1分 | 0–2 |\n'
+                    '| 追高风险 | 收盘价高于MA20且偏离不超过15%得1分；不超过10%再加1分 | 0–2 |')
+        st.caption('连板数先作为参考字段。上述阈值和权重尚未回测验证，评分不是上涨概率或收益预测；历史买入也不补发当日指令。')
+    scope = st.selectbox('查看候选范围', ['全部', '当日名单', '延续跟踪'], key='trend_preview_scope')
+    visible = [r for r in candidates if scope=='全部' or r['跟踪状态']==scope]
+    fields = ['代码','名称','跟踪状态','信号来源','买入信号日期','入池日PE-TTM','PE日期',
+              '成交额过滤','20日均额（亿元）','均线趋势','20日超额收益（百分点）',
+              '偏离MA20（%）','入池日连板数','趋势评分（0–7）','优选排名']
+    st.dataframe(pd.DataFrame(sorted(visible, key=lambda r:r['代码'])).reindex(columns=fields),
+                 width='stretch', hide_index=True)
+    st.caption(f"候选依据 {snapshot['as_of']} 收盘快照；当前按代码排列，仅供预览，不代表优选顺序。")
+
+
 def render_st_limit_trial(snapshot):
     if snapshot['mode'] == 'historical-trial':
         st.info(f"历史试跑 · 信号计算日 {snapshot['as_of']} · 涨停封板选股日 {snapshot['pool_date']}。本页显示指定日期结果，不代表最新行情。")
@@ -176,6 +222,7 @@ def render_st_limit_trial(snapshot):
     show(snapshot['recent_buys'], ['ticker','company_name','pool_date','pe_ttm','pe_date','buy_date','sessions_ago',
                                  'original_execution_date','state'])
     st.caption('历史信号不补发当日买入指令；仅针对当日名单，不含纯延续跟踪股票。')
+    render_trend_selection_preview(snapshot)
     for state in ['持有', '观望']:
         records = [r for r in fresh if r['state']==state]
         st.subheader(f'股票池当前信号：{state}（{len(records)}只）')
