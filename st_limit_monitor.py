@@ -17,6 +17,7 @@ from market_data_fallback import _daily_block
 from super_trend_core import a_trade_dates, completed_prices, calculate_supertrend, session_context, normalize, validate_daily, ROOT
 from run_monitor import save_json, require_fresh_coverage
 from trend_selection import calculate_trend_metrics, build_trend_selection
+from closed_daily_completion import complete_sina_hfq_session
 
 PE_MIN, PE_MAX = 10.0, 100.0
 SELECTION_RULE = 'entry-pe-ttm-10-to100-v1'
@@ -163,15 +164,41 @@ def fetch_limit_pool(day, audit_dir, archive_dir=None):
                   'count_verified':True, 'main_board_count':len(main)}
 
 
+def supplement_sina_completed_session(prices, ticker, expected):
+    now = pd.Timestamp.now(tz='Asia/Shanghai')
+    if expected != now.date().isoformat() or now.hour*60+now.minute < 15*60+15:
+        raise ValueError('Sina also lacks the target completed session; live supplementation is not available')
+    dates = a_trade_dates()
+    position = dates.get_loc(pd.Timestamp(expected))
+    previous = str(dates[position-1].date())
+    if prices.empty or prices.index[-1] != pd.Timestamp(previous):
+        raise ValueError('Sina history is missing more than one market session')
+    symbol = ('sh' if ticker.startswith('6') else 'sz')+ticker
+    raw = _daily_block(symbol,previous,expected,'')
+    validate_daily(raw)
+    factors = ak.stock_zh_a_daily(symbol=symbol,adjust='hfq-factor')
+    response = requests.get('https://qt.gtimg.cn/q='+symbol,timeout=20)
+    response.raise_for_status()
+    fields = response.text.split('"')[1].split('~')
+    if len(fields)<35 or fields[2] != ticker:
+        raise ValueError('Unexpected Tencent closing quote')
+    quote = {'time':fields[30],'Close':float(fields[3]),'previous_close':float(fields[4]),
+             'Open':float(fields[5]),'High':float(fields[33]),'Low':float(fields[34])}
+    prices = complete_sina_hfq_session(prices,raw,factors,quote,expected,previous)
+    return prices, raw.loc[[pd.Timestamp(expected)]]
+
+
 def sina_completed_prices(ticker, expected):
     """Use complete adjusted history when the usual adjusted feed lags."""
     symbol = ('sh' if ticker.startswith('6') else 'sz')+ticker
     params = {'symbol':symbol, 'start_date':'20160101', 'end_date':expected.replace('-', '')}
     prices = normalize(ak.stock_zh_a_daily(**params, adjust='hfq'), expected)
     validate_daily(prices)
-    if prices.index[-1] != pd.Timestamp(expected):
-        raise ValueError('Sina also lacks the target completed session')
-    raw = _daily_block(symbol, expected, expected, '')
+    supplemented = prices.index[-1] != pd.Timestamp(expected)
+    if supplemented:
+        prices,raw = supplement_sina_completed_session(prices,ticker,expected)
+    else:
+        raw = _daily_block(symbol, expected, expected, '')
     if raw.empty or raw.index[-1] != pd.Timestamp(expected):
         raw = normalize(ak.stock_zh_a_daily(**{**params, 'start_date':params['end_date']}, adjust=''), expected)
     validate_daily(raw)
@@ -182,7 +209,12 @@ def sina_completed_prices(ticker, expected):
         raise ValueError('Invalid Sina adjustment normalization factor')
     prices[['Open','High','Low','Close']] *= scale
     validate_daily(prices)
-    return prices, '新浪财经 daily hfq（完整历史）', '后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线'
+    source = '新浪财经 daily hfq（完整历史）'
+    note = '后复权全历史归一至目标日原始收盘价；不拼接不同复权口径的单根K线'
+    if supplemented:
+        source += ' + 经收盘报价及新浪历史因子核验的末日日线'
+        note += '；仅补一个已收盘交易日，同时核对OHLC、重叠日复权价格及除权参考昨收'
+    return prices, source, note
 
 
 def resolve_as_of(as_of=None, now=None):
