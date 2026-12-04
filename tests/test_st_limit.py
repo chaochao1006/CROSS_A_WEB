@@ -84,10 +84,11 @@ class LimitTrialTests(unittest.TestCase):
             self.assertEqual(len(monitor.validate_limit_pool(json.loads(path.read_text(encoding='utf-8')))),2)
 
     def test_five_day_retention_and_prior_three_sessions_exclude_today(self):
-        dates = pd.bdate_range('2026-11-02', '2026-12-10')
+        dates = pd.bdate_range('2026-10-01', '2026-12-10')
         target = pd.Timestamp('2026-11-26')
         pos = dates.get_loc(target)
         bars = pd.DataFrame({'Open':10., 'High':10., 'Low':10., 'Close':10., 'Volume':100.}, index=dates[:pos+1])
+        bars.loc[target,'Volume'] = 200.
         indicators = bars.copy()
         indicators['event'] = ''
         indicators['direction'] = 1
@@ -128,7 +129,9 @@ class LimitTrialTests(unittest.TestCase):
         self.assertEqual(rows['000001']['expiry_date'], '2026-11-26')
         self.assertEqual(rows['000003']['tracking_state'], '当日名单')
         self.assertIsNone(rows['000003']['remaining_sessions'])
-        self.assertEqual(len(result['triggers']), 3)
+        self.assertEqual({r['ticker'] for r in result['triggers']}, {'000002','000003'})
+        self.assertTrue(all(r['volume_label']=='明显放量' for r in result['triggers']))
+        self.assertEqual(result['volume_filter']['min_multiple'],2)
         self.assertEqual(sell_result['triggers'], [])
         self.assertTrue(all(r['signal'] == '' for r in sell_result['records']))
         self.assertEqual(len(result['recent_buys']), 2)

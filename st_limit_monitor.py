@@ -18,9 +18,10 @@ from super_trend_core import a_trade_dates, completed_prices, calculate_supertre
 from run_monitor import save_json, require_fresh_coverage
 from trend_selection import calculate_trend_metrics, build_trend_selection
 from closed_daily_completion import complete_sina_hfq_session
+from limit_volume_filter import VOLUME_RULE, volume_confirmation, qualifies_entry
 
 PE_MIN, PE_MAX = 10.0, 100.0
-SELECTION_RULE = 'entry-pe-ttm-10-to100-v1'
+SELECTION_RULE = 'entry-pe-ttm-10-to100-' + VOLUME_RULE
 
 
 def pe_in_range(value):
@@ -354,6 +355,7 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
                 prices.to_csv(price_path)
                 meta_path.write_text(json.dumps({'source':source,'note':note},ensure_ascii=False),encoding='utf-8')
             st = calculate_supertrend(prices)
+            item.update(volume_confirmation(prices, as_of))
             recent = st.loc[st.index.isin(window) & (st.event == '买入')]
             events = st[st.event == '买入']
             current = item['tracking_state'] == '当日名单'
@@ -397,10 +399,14 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
             if len(records) % 20 == 0 or len(records) == len(members):
                 print(f'calculated {len(records)}/{len(members)}; errors {sum(r["health"] != "正常" for r in records)}', flush=True)
     fresh = [r for r in records if r['health']=='正常']
-    triggers = [r for r in fresh if r['signal']=='买入']
+    triggers = [r for r in fresh if qualifies_entry(r, as_of)]
     snapshot = {'module':'st-limit', 'schema_version':2, 'mode':mode, 'only_buy':True,
         'as_of':as_of, 'pool_date':current_day, 'lookback_dates':[str(d.date()) for d in window],
         'selection_rule':SELECTION_RULE,
+        'volume_filter':{'version':1, 'rule':VOLUME_RULE, 'lookback':20,
+                        'min_multiple':2, 'exclude_today':True, 'same_day_only':True,
+                        'bands':{'明显放量':'2≤倍数<3','大幅放量':'3≤倍数<4',
+                                 '爆量':'4≤倍数<5','极端爆量':'倍数≥5'}},
         'pe_filter':{'field':'PE_TTM', 'min':PE_MIN, 'max':PE_MAX, 'inclusive':True,
                      'date_basis':'涨停入池日', 'source':'东方财富 RPT_VALUEANALYSIS_DET'},
         'raw_current_pool_count':raw_current_count,
@@ -411,7 +417,7 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
         'success_count':len(fresh), 'failure_count':len(records)-len(fresh),
         'records':records, 'triggers':triggers,
         'recent_buys':[b for r in fresh for b in r['recent_buys']]}
-    snapshot['trend_selection'] = build_trend_selection(records, as_of, PE_MIN, PE_MAX, benchmark)
+    snapshot['trend_selection'] = build_trend_selection(triggers, as_of, PE_MIN, PE_MAX, benchmark)
     save_results(output, snapshot)
     print(json.dumps({k:v for k,v in snapshot.items() if k in ('as_of','stock_pool_count','current_pool_count','success_count','failure_count')}, ensure_ascii=True), flush=True)
     return snapshot

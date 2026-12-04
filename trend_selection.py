@@ -47,7 +47,7 @@ def build_trend_selection(records, as_of, pe_min, pe_max, benchmark):
                 or not pe_ok or not (today or prior)):
             continue
         candidate = {key:row.get(key) for key in ['ticker','company_name','tracking_state',
-                     'pe_ttm','pe_date','consecutive_limits']}
+                     'pe_ttm','pe_date','consecutive_limits','volume_multiple20','volume_label']}
         candidate.update({'signal_source':'当日新买入' if today else '此前3个交易日买入',
                           'buy_date':as_of if today else row.get('last_event_date')})
         metrics = row.get('trend_metrics') or {'status':'数据不足', 'error':'等待评分数据更新'}
