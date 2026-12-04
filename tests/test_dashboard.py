@@ -40,19 +40,18 @@ class DashboardTests(unittest.TestCase):
             self.assertFalse(app.exception)
             self.assertIn('历史试跑',app.info[0].value)
             self.assertIn('2026-11-26',app.info[0].value)
-            self.assertEqual(len(app.dataframe),8)
-            self.assertEqual(app.subheader[0].value,'趋势优选')
-            self.assertEqual(app.dataframe[1].value['代码'].tolist(),['000001'])
-            self.assertEqual(app.dataframe[2].value['代码'].tolist(),['605488'])
-            self.assertIn('历史买入触发日',app.dataframe[3].value.columns)
+            self.assertEqual(len(app.dataframe),3)
+            self.assertEqual([x.value for x in app.subheader],
+                             ['趋势优选','当日买入触发记录','历史买入触发记录'])
+            self.assertEqual(app.dataframe[1].value['代码'].tolist(),['605488','000001'])
             ranking=app.dataframe[0].value
             self.assertEqual(ranking['代码'].tolist(),['000001','605488'])
             self.assertEqual(ranking['优选排名'].tolist(),[1,2])
             self.assertEqual(ranking['总评分（0–20）'].tolist(),[17.5,13.5])
             self.assertFalse(any('成交额' in c for c in ranking.columns))
-            app.selectbox[0].set_value('延续跟踪').run(timeout=15)
-            self.assertFalse(app.exception)
-            self.assertEqual(app.dataframe[0].value['代码'].tolist(),['605488'])
+            self.assertEqual(len(app.selectbox),0)
+            self.assertEqual(len(app.metric),0)
+            self.assertEqual(len(app.expander),0)
 
     def test_st_limit_preview_does_not_present_existing_signals_as_live_data(self):
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):

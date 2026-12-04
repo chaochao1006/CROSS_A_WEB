@@ -133,12 +133,7 @@ def render_trend_selection(snapshot):
         return
     benchmark = ranking.get('benchmark', {})
     st.caption(f"按 {snapshot['as_of']} 收盘数据评分 · 比较基准：沪深300 · 总分0–20分，保留1位小数 · 总分越高越靠前。")
-    columns = st.columns(3)
-    columns[0].metric('候选股票', ranking['candidate_count'])
-    columns[1].metric('已完成评分', ranking['ranked_count'])
-    columns[2].metric('评分数据不足', ranking['unavailable_count'])
-    scope = st.selectbox('查看候选范围', ['全部', '当日名单', '延续跟踪'], key='trend_selection_scope')
-    rows = [r for r in ranking['records'] if scope=='全部' or r['tracking_state']==scope]
+    rows = ranking['records']
     labels = {'rank':'优选排名','priority':'优先级','ticker':'代码','company_name':'名称',
               'tracking_state':'跟踪状态','total_score':'总评分（0–20）',
               'volume_multiple20':'前20日均量倍数','volume_label':'放量级别',
@@ -160,105 +155,45 @@ def render_trend_selection(snapshot):
         st.warning('评分所需历史日线或基准数据不足的股票放在末尾，不以0分代替缺失值。')
     if benchmark.get('status') != '正常':
         st.warning('沪深300基准数据异常：'+str(benchmark.get('error','等待数据')))
-    with st.expander('三维评分与排序规则'):
-        st.markdown('| 维度 | 加分条件 | 分值 |\n|---|---|---|\n'
-                    '| 均线趋势 | 收盘价高于MA20得2分；MA20高于MA60得3分；MA60高于5根日线前得3分 | 0–8 |\n'
-                    '| 相对强度 | 同一20交易日区间，每跑赢沪深300一个百分点得0.4分；不跑赢为0分，15个百分点及以上满分 | 0–6 |\n'
-                    '| 防追高 | 股价不低于MA20时，从6分起，每偏离MA20一个百分点扣0.4分；偏离15%及以上或低于MA20为0分 | 0–6 |')
-        st.caption('相对强度分和防追高分按实际指标细分，保留1位小数；总分为三个分项之和，保留1位小数。')
-        st.write('按总分降序；同分依次比较均线分、相对强度分，再按距离MA20由近到远、超额收益由高到低排列。切换范围保留全局排名。')
-        st.write('16分及以上：优先观察；12到不足16分：次级观察；不足12分：低优先级。' +
-                 ('仅对当天PE合格涨停封板、当天ST新买入、前20日均量倍数至少2倍的股票排序。'
-                  if snapshot.get('volume_filter') else '旧版候选含当日新买入及此前3日买入，等待放量筛选更新。'))
-        st.caption(f"共同收益比较区间：{benchmark.get('baseline_date','—')} 至 {snapshot['as_of']}。评分是观察顺序，不是上涨概率；规则尚未通过收益有效性回测。历史买入不补发当日交易指令。")
 
 
 def render_st_limit_trial(snapshot):
-    strict_volume = bool(snapshot.get('volume_filter'))
-    if strict_volume:
-        st.caption('合格触发：当天PE合格涨停封板＋当天ST新买入＋当天成交量≥此前20个交易日均量的2倍（不含当天）。'
-                   '2至不足3倍：明显放量；3至不足4倍：大幅放量；4至不足5倍：爆量；5倍及以上：极端爆量。')
-    else:
-        st.warning('当前快照尚未应用新增放量筛选，请运行每日更新任务；以下是旧规则结果。')
-    render_trend_selection(snapshot)
     if snapshot['mode'] == 'historical-trial':
-        st.info(f"历史试跑 · 信号计算日 {snapshot['as_of']} · 涨停封板选股日 {snapshot['pool_date']}。本页显示指定日期结果，不代表最新行情。")
+        st.info(f"历史试跑 · 行情日期 {snapshot['as_of']}，不代表最新行情。")
     else:
-        st.info(f"每日监控 · 信号计算日 {snapshot['as_of']} · 涨停封板选股日 {snapshot['pool_date']} · 只提醒买入信号。")
-    st.caption(f"北京时间更新于 {snapshot.get('generated_at_cn', '—')}；与其他模块共用工作日18:17启动的云端更新任务。")
-    st.caption('往前3个交易日：' + '、'.join(snapshot['lookback_dates']) + '（不包含信号计算日当天）。')
-    st.caption(snapshot['coverage_note'])
-    if snapshot.get('pe_filter'):
-        summary = next((s for s in snapshot.get('pool_sources', []) if s['requested_date']==snapshot['pool_date']), {})
-        st.caption(f"PE-TTM筛选：{snapshot['pe_filter']['min']:g} ≤ PE-TTM ≤ {snapshot['pe_filter']['max']:g}（含端点，按涨停入池日）。"
-                   f"当天主板涨停 {snapshot.get('raw_current_pool_count', '—')} 只 → 合格 {snapshot['current_pool_count']} 只；"
-                   f"超范围 {summary.get('pe_excluded_count', '—')} 只，PE缺失或日期价格不匹配 {summary.get('pe_missing_count', '—')} 只。")
-    rows = snapshot['records']
-    fresh = [r for r in rows if r.get('health') == '正常']
-    cols = st.columns(6)
-    for col, label, value in zip(cols,
-            ['当日名单', '延续跟踪', '正常计算', '数据异常', '合格买入触发' if strict_volume else '当日新买入', '此前3日买入股票'],
-            [snapshot['current_pool_count'], len(rows)-snapshot['current_pool_count'], len(fresh),
-             len(rows)-len(fresh), len(snapshot['triggers']), len({r['ticker'] for r in snapshot['recent_buys']})]):
-        col.metric(label, value)
-    labels = {'ticker':'代码', 'company_name':'名称', 'tracking_state':'跟踪状态',
-        'volume_today':'当天成交量（股）', 'volume_mean20_prior':'此前20日均量（股）',
-        'volume_multiple20':'前20日均量倍数', 'volume_label':'放量级别', 'volume_status':'成交量数据状态',
-        'pool_date':'最近涨停封板日', 'remaining_sessions':'剩余跟踪交易日', 'expiry_date':'跟踪到期日',
-        'pe_ttm':'入池日PE-TTM', 'pe_date':'PE日期',
-        'exit_date':'退出名单日', 'data_date':'行情日期', 'close':'复权收盘价', 'supertrend':'Supertrend线',
-        'signal':'触发信号', 'execution_date':'计划执行日', 'state':'当前信号',
-        'last_event':'最近买入信号', 'last_event_date':'最近买入触发日', 'recent_buy':'往前3交易日是否买入',
-        'buy_date':'历史买入触发日', 'sessions_ago':'距今交易日数',
-        'original_execution_date':'原计划执行日', 'sold_since':'买入后是否触发卖出',
-        'limit_close':'涨停封板日收盘价（不复权）', 'consecutive_limits':'连板数',
-        'health':'数据状态', 'error':'原因'}
+        st.caption(f"行情日期：{snapshot['as_of']} · 更新于：{snapshot.get('generated_at_cn', '—')}")
+    if not snapshot.get('volume_filter'):
+        st.warning('当前仍是旧规则快照，请运行每日更新以应用放量筛选。')
+    render_trend_selection(snapshot)
+    labels = {'ticker':'代码','company_name':'名称','signal':'触发信号',
+              'data_date':'行情日期','close':'复权收盘价','supertrend':'Supertrend线',
+              'pe_ttm':'PE-TTM','volume_today':'当天成交量（股）',
+              'volume_mean20_prior':'此前20日均量（股）',
+              'volume_multiple20':'前20日均量倍数','volume_label':'放量级别',
+              'execution_date':'计划执行日'}
 
     def show(records, fields):
         st.dataframe(pd.DataFrame(records).reindex(columns=fields).rename(columns=labels),
-                     width='stretch', hide_index=True)
+                     width='stretch', hide_index=True,
+                     column_config={'前20日均量倍数':st.column_config.NumberColumn(format='%.2f')})
 
     st.subheader('当日买入触发记录')
-    for tracking in ['当日名单', '延续跟踪']:
-        triggers = [r for r in snapshot['triggers']
-                    if r.get('signal')=='买入' and r.get('tracking_state')==tracking]
-        st.markdown(f'#### {tracking}（{len(triggers)}只）')
-        show(triggers, ['ticker','company_name','tracking_state','pool_date','pe_ttm','pe_date',
-                        'remaining_sessions','expiry_date','signal','data_date',
-                        'close','supertrend','volume_today','volume_mean20_prior',
-                        'volume_multiple20','volume_label','execution_date'])
-        if not triggers:
-            st.info(f'{tracking}中暂无当日新买入触发。')
-    st.caption(('本表仅提醒当天涨停封板且ST新买入、成交量达到2倍门槛的股票；延续跟踪只供参考，不进入合格触发。'
-                if strict_volume else '旧规则：当日买入不要求当天涨停，延续跟踪股票也可触发。') +
-               'ST线不是成交价，计划执行日为信号后的交易日。')
-    st.subheader('当日名单：往前3个交易日买入信号')
-    show(snapshot['recent_buys'], ['ticker','company_name','pool_date','pe_ttm','pe_date','buy_date','sessions_ago',
-                                 'original_execution_date','state'])
-    st.caption('历史信号仅供参考，不进入新版合格触发及趋势优选，不补发当日买入指令；仅针对当日名单。')
-    for state in ['持有', '观望']:
-        records = [r for r in fresh if r['state']==state]
-        st.subheader(f'股票池当前信号：{state}（{len(records)}只）')
-        show(records, ['ticker','company_name','tracking_state','pe_ttm','pe_date','remaining_sessions','data_date',
-                       'close','supertrend','last_event_date','last_event'])
-    st.subheader('每日涨停封板股票池与延续跟踪')
-    show(sorted(rows, key=lambda r:r['tracking_state']!='当日名单'),
-         ['ticker','company_name','tracking_state','pool_date','pe_ttm','pe_date','exit_date','remaining_sessions',
-          'expiry_date','limit_close','consecutive_limits','recent_buy',
-          'volume_multiple20','volume_label','volume_status','health','error'])
-    st.caption('退出每日名单后继续跟踪5个交易日，剩余天数包含本次计算日；延续跟踪不进入新版合格触发。持有/观望是策略方向，不是实际账户仓位。')
-    if snapshot['failure_count']:
-        st.warning('异常股票不列入正常信号；原因见股票池表，不能据此判定没有买入信号。')
-    with st.expander('历史买入触发记录'):
-        history = load_json(DATA_DIR / 'st-limit' / 'history.json')
-        records = [r for r in history.get('records', []) if r.get('signal')=='买入'] if history.get('schema_version')==2 else []
-        if snapshot.get('selection_rule'):
-            records = [r for r in records if r.get('selection_rule')==snapshot['selection_rule']]
-            st.caption('仅显示当前筛选规则下产生的买入记录；旧规则记录保留在原始历史文件中。')
-        show(records, ['ticker','company_name','signal','data_date','pe_ttm','pe_date','execution_date'])
-    st.download_button('下载本次完整结果（JSON）',
-        json.dumps(snapshot, ensure_ascii=False, indent=2),
-        file_name=f"st-板_{snapshot['as_of']}.json", mime='application/json')
+    triggers = [r for r in snapshot['triggers'] if r.get('signal') == '买入']
+    show(triggers, ['ticker','company_name','signal','data_date','pe_ttm','close','supertrend',
+                    'volume_today','volume_mean20_prior','volume_multiple20','volume_label','execution_date'])
+    if not triggers:
+        st.info('当日暂无符合条件的买入触发。')
+    if snapshot.get('failure_count'):
+        st.warning(f"{snapshot['failure_count']}只股票行情异常，未参与本次筛选。")
+
+    st.subheader('历史买入触发记录')
+    history = load_json(DATA_DIR / 'st-limit' / 'history.json')
+    records = [r for r in history.get('records', []) if r.get('signal')=='买入'] if history.get('schema_version')==2 else []
+    if snapshot.get('selection_rule'):
+        records = [r for r in records if r.get('selection_rule')==snapshot['selection_rule']]
+    records = sorted(records, key=lambda r:(r.get('data_date',''),r.get('ticker','')),reverse=True)
+    show(records, ['ticker','company_name','signal','data_date','pe_ttm','close',
+                   'volume_multiple20','volume_label','execution_date'])
 
 
 def render_st_limit_preview():
@@ -266,12 +201,6 @@ def render_st_limit_preview():
     st.caption('日线 ATR(10) × 3 · 收盘确认 · 仅监控买入 · 下一交易日开盘计划执行')
     if st.button('刷新数据', help='重新读取云端任务已生成的结果，不在网页内拉取行情。'):
         st.rerun()
-    with st.expander('监控规则'):
-        st.write('选股日与信号计算日相同：使用最近一个已收盘交易日收盘仍封住涨停的沪深主板股票。排除科创板、创业板、北交所及跌停封板，盘中涨停后收盘开板也不纳入。')
-        st.write('涨停入池日须满足 10 ≤ PE-TTM ≤ 100（含端点，仅保留该范围内正PE）；PE缺失、无效或日期价格不匹配不入池。延续跟踪沿用最近合格入池日的PE条件，之后PE变化不自动重置计时。')
-        st.write('当日新买入与往前3个交易日的历史买入分开展示，不补发历史买入指令。延续跟踪期间也只提醒买入，不提示卖出。')
-        st.write('退出名单首个交易日算第1天，跟踪至第5天，第6天移除。重新入池重置计时；周末和休市日不计数。')
-        st.caption('与其他模块共用工作日北京时间18:17启动的GitHub Actions任务；结果供下一交易日开盘前查看。东方财富涨停池不覆盖ST股票及未中断连续一字涨停的新股。')
     for name in ['latest.json', 'trial.json']:
         snapshot = load_json(DATA_DIR / 'st-limit' / name)
         if (snapshot.get('module') == 'st-limit' and snapshot.get('schema_version') == 2
