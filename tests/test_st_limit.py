@@ -88,7 +88,7 @@ class LimitTrialTests(unittest.TestCase):
         target = pd.Timestamp('2026-11-26')
         pos = dates.get_loc(target)
         bars = pd.DataFrame({'Open':10., 'High':10., 'Low':10., 'Close':10., 'Volume':100.}, index=dates[:pos+1])
-        bars.loc[target,'Volume'] = 200.
+        bars.loc[target,'Volume'] = 250.
         indicators = bars.copy()
         indicators['event'] = ''
         indicators['direction'] = 1
@@ -131,7 +131,7 @@ class LimitTrialTests(unittest.TestCase):
         self.assertIsNone(rows['000003']['remaining_sessions'])
         self.assertEqual({r['ticker'] for r in result['triggers']}, {'000002','000003'})
         self.assertTrue(all(r['volume_label']=='明显放量' for r in result['triggers']))
-        self.assertEqual(result['volume_filter']['min_multiple'],2)
+        self.assertEqual(result['volume_filter']['min_multiple'],2.5)
         self.assertEqual(sell_result['triggers'], [])
         self.assertTrue(all(r['signal'] == '' for r in sell_result['records']))
         self.assertEqual(len(result['recent_buys']), 2)

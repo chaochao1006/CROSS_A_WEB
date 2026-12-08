@@ -190,7 +190,12 @@ def render_st_limit_trial(snapshot):
     history = load_json(DATA_DIR / 'st-limit' / 'history.json')
     records = [r for r in history.get('records', []) if r.get('signal')=='买入'] if history.get('schema_version')==2 else []
     if snapshot.get('selection_rule'):
-        records = [r for r in records if r.get('selection_rule')==snapshot['selection_rule']]
+        allowed_rules = {snapshot['selection_rule']}
+        minimum = snapshot.get('volume_filter', {}).get('min_multiple', 0)
+        if minimum >= 2.5:
+            allowed_rules.add('entry-pe-ttm-10-to100-same-day-limit-st-buy-volume20-ge2-v1')
+        records = [r for r in records if r.get('selection_rule') in allowed_rules
+                   and (r.get('volume_multiple20') or 0) >= minimum]
     records = sorted(records, key=lambda r:(r.get('data_date',''),r.get('ticker','')),reverse=True)
     show(records, ['ticker','company_name','signal','data_date','pe_ttm','close',
                    'volume_multiple20','volume_label','execution_date'])

@@ -18,7 +18,7 @@ from super_trend_core import a_trade_dates, completed_prices, calculate_supertre
 from run_monitor import save_json, require_fresh_coverage
 from trend_selection import calculate_trend_metrics, build_trend_selection
 from closed_daily_completion import complete_sina_hfq_session
-from limit_volume_filter import VOLUME_RULE, volume_confirmation, qualifies_entry
+from limit_volume_filter import MIN_VOLUME_MULTIPLE, VOLUME_RULE, volume_confirmation, qualifies_entry
 
 PE_MIN, PE_MAX = 10.0, 100.0
 SELECTION_RULE = 'entry-pe-ttm-10-to100-' + VOLUME_RULE
@@ -404,8 +404,8 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
         'as_of':as_of, 'pool_date':current_day, 'lookback_dates':[str(d.date()) for d in window],
         'selection_rule':SELECTION_RULE,
         'volume_filter':{'version':1, 'rule':VOLUME_RULE, 'lookback':20,
-                        'min_multiple':2, 'exclude_today':True, 'same_day_only':True,
-                        'bands':{'明显放量':'2≤倍数<3','大幅放量':'3≤倍数<4',
+                        'min_multiple':MIN_VOLUME_MULTIPLE, 'exclude_today':True, 'same_day_only':True,
+                        'bands':{'明显放量':'2.5≤倍数<3','大幅放量':'3≤倍数<4',
                                  '爆量':'4≤倍数<5','极端爆量':'倍数≥5'}},
         'pe_filter':{'field':'PE_TTM', 'min':PE_MIN, 'max':PE_MAX, 'inclusive':True,
                      'date_basis':'涨停入池日', 'source':'东方财富 RPT_VALUEANALYSIS_DET'},
