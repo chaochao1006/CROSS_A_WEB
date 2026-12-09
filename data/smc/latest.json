@@ -3,7 +3,7 @@
   "schema_version": 1,
   "data_interval": "1d",
   "swing_length": 50,
-  "run_time_cn": "2026-12-09T16:40:01.116466+08:00",
+  "run_time_cn": "2026-12-09T18:18:13.495799+08:00",
   "market_dates": {
     "A": "2026-12-09",
     "HK": "2026-12-09"
@@ -22,8 +22,10 @@
       "ticker": "000977",
       "company_name": "浪潮信息",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2026-04-20"
     },
     {
       "ticker": "603083",
@@ -38,15 +40,19 @@
       "ticker": "603629",
       "company_name": "利通电子",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-01-21"
     },
     {
       "ticker": "601869",
       "company_name": "长飞光纤",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-12-22"
     },
     {
       "ticker": "600105",
@@ -61,8 +67,10 @@
       "ticker": "002050",
       "company_name": "三花智控",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-09-16"
     },
     {
       "ticker": "600580",
@@ -77,8 +85,10 @@
       "ticker": "002472",
       "company_name": "双环传动",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-08-06"
     },
     {
       "ticker": "001309",
@@ -129,8 +139,10 @@
       "ticker": "001270",
       "company_name": "铖昌科技",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2025-12-05"
     },
     {
       "ticker": "600879",
@@ -154,8 +166,10 @@
       "ticker": "002405",
       "company_name": "四维图新",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2026-01-07"
     },
     {
       "ticker": "300346",
@@ -179,22 +193,28 @@
       "ticker": "002384",
       "company_name": "东山精密",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-12-29"
     },
     {
       "ticker": "002428",
       "company_name": "云南锗业",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-01-07"
     },
     {
       "ticker": "002463",
       "company_name": "沪电股份",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-02-26"
     },
     {
       "ticker": "300604",
@@ -218,8 +238,10 @@
       "ticker": "603019",
       "company_name": "中科曙光",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2025-08-22"
     },
     {
       "ticker": "300115",
@@ -243,8 +265,10 @@
       "ticker": "002475",
       "company_name": "立讯精密",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-05-11"
     },
     {
       "ticker": "002281",
@@ -268,15 +292,19 @@
       "ticker": "603667",
       "company_name": "五洲新春",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-12-08"
     },
     {
       "ticker": "603650",
       "company_name": "彤程新材",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-06-11"
     },
     {
       "ticker": "601689",
@@ -341,22 +369,28 @@
       "ticker": "600487",
       "company_name": "亨通光电",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-12-22"
     },
     {
       "ticker": "002916",
       "company_name": "深南电路",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-07-15"
     },
     {
       "ticker": "603773",
       "company_name": "沃格光电",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-01-23"
     },
     {
       "ticker": "603986",
@@ -371,8 +405,10 @@
       "ticker": "603186",
       "company_name": "华正新材",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2025-06-30"
     },
     {
       "ticker": "02476.HK",
@@ -406,15 +442,19 @@
       "ticker": "000938",
       "company_name": "紫光股份",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2026-04-27"
     },
     {
       "ticker": "002396",
       "company_name": "星网锐捷",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2026-07-08"
     },
     {
       "ticker": "002015",
@@ -429,8 +469,10 @@
       "ticker": "600176",
       "company_name": "中国巨石",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-01-05"
     },
     {
       "ticker": "600699",
@@ -490,15 +532,19 @@
       "ticker": "000426",
       "company_name": "兴业银锡",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-01-06"
     },
     {
       "ticker": "603799",
       "company_name": "华友钴业",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-01-06"
     },
     {
       "ticker": "600362",
@@ -513,8 +559,10 @@
       "ticker": "002842",
       "company_name": "翔鹭钨业",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-06-22"
     },
     {
       "ticker": "002460",
@@ -529,8 +577,10 @@
       "ticker": "000657",
       "company_name": "中钨高新",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-06-03"
     },
     {
       "ticker": "603993",
@@ -572,8 +622,10 @@
       "ticker": "300124",
       "company_name": "汇川技术",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-08-28"
     },
     {
       "ticker": "001339",
@@ -588,36 +640,46 @@
       "ticker": "000636",
       "company_name": "风华高科",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2025-07-29"
     },
     {
       "ticker": "603296",
       "company_name": "华勤技术",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-05-07"
     },
     {
       "ticker": "603690",
       "company_name": "至纯科技",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-10-13"
     },
     {
       "ticker": "601137",
       "company_name": "博威合金",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2025-08-13"
     },
     {
       "ticker": "001216",
       "company_name": "华瓷股份",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2026-09-21"
     },
     {
       "ticker": "002074",
@@ -650,8 +712,10 @@
       "ticker": "002149",
       "company_name": "西部材料",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2025-12-09"
     },
     {
       "ticker": "301682",
@@ -664,15 +728,19 @@
       "ticker": "002865",
       "company_name": "钧达股份",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing CHoCH",
+      "last_event_date": "2025-12-26"
     },
     {
       "ticker": "300136",
       "company_name": "信维通信",
       "market": "A",
-      "data_date": "2026-12-08",
-      "health": "行情过期/停牌"
+      "data_date": "2026-12-09",
+      "health": "正常",
+      "last_event": "Swing BOS",
+      "last_event_date": "2026-05-06"
     },
     {
       "ticker": "600118",
