@@ -1,7 +1,7 @@
 {
   "module": "smc",
   "schema_version": 1,
-  "updated_at": "2026-12-10T08:55:43.704112+08:00",
+  "updated_at": "2026-12-10T18:44:25.365898+08:00",
   "records": [
     {
       "ticker": "001216",
@@ -10,8 +10,8 @@
       "data_date": "2026-09-21",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 23.19755127408328,
-      "level": 21.50748290863891
+      "close": 24.06,
+      "level": 22.2
     },
     {
       "ticker": "002396",
@@ -20,8 +20,8 @@
       "data_date": "2026-07-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 28.86039100868908,
-      "level": 27.350268228182852
+      "close": 29.1,
+      "level": 27.49
     },
     {
       "ticker": "600703",
@@ -40,8 +40,8 @@
       "data_date": "2026-06-22",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 51.82638813559322,
-      "level": 47.78549152542373
+      "close": 52.49,
+      "level": 48.36
     },
     {
       "ticker": "603650",
@@ -70,8 +70,8 @@
       "data_date": "2026-06-03",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 71.10906710897925,
-      "level": 70.90100327251535
+      "close": 71.48,
+      "level": 71.27
     },
     {
       "ticker": "002185",
@@ -100,8 +100,8 @@
       "data_date": "2026-05-18",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 35.90181951353496,
-      "level": 34.93433515427106
+      "close": 36.81,
+      "level": 35.75
     },
     {
       "ticker": "600584",
@@ -150,8 +150,8 @@
       "data_date": "2026-05-07",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 78.87072385657608,
-      "level": 78.07409985777377
+      "close": 79.28,
+      "level": 78.46
     },
     {
       "ticker": "300136",
@@ -160,8 +160,8 @@
       "data_date": "2026-05-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 96.37640089040015,
-      "level": 93.76639265244596
+      "close": 97.18,
+      "level": 94.53
     },
     {
       "ticker": "002371",
@@ -180,8 +180,8 @@
       "data_date": "2026-04-27",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 31.882887221413366,
-      "level": 31.855181991264413
+      "close": 32.13,
+      "level": 32.1
     },
     {
       "ticker": "600183",
@@ -190,8 +190,8 @@
       "data_date": "2026-04-22",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 74.2166703103948,
-      "level": 74.03580242519766
+      "close": 74.29935489550061,
+      "level": 74.11828550589773
     },
     {
       "ticker": "002709",
@@ -250,8 +250,8 @@
       "data_date": "2026-03-27",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 75.25079251034184,
-      "level": 72.09069018070979
+      "close": 79.52,
+      "level": 76.04
     },
     {
       "ticker": "001339",
@@ -260,8 +260,8 @@
       "data_date": "2026-03-10",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 59.88794203669237,
-      "level": 59.42809093326244
+      "close": 59.9,
+      "level": 59.44
     },
     {
       "ticker": "002015",
@@ -270,8 +270,8 @@
       "data_date": "2026-03-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 15.476434045986284,
-      "level": 14.768592174263814
+      "close": 15.52,
+      "level": 14.81
     },
     {
       "ticker": "000988",
@@ -290,8 +290,8 @@
       "data_date": "2026-02-27",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 61.05683272882442,
-      "level": 60.37729784510349
+      "close": 62.27,
+      "level": 61.56
     },
     {
       "ticker": "002463",
@@ -310,8 +310,8 @@
       "data_date": "2026-02-24",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 32.9267445905942,
-      "level": 32.39821893978698
+      "close": 33.55,
+      "level": 32.97
     },
     {
       "ticker": "603881",
@@ -390,8 +390,8 @@
       "data_date": "2026-01-19",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 48.223065009435814,
-      "level": 47.75604867573372
+      "close": 47.92,
+      "level": 47.42
     },
     {
       "ticker": "600584",
@@ -420,8 +420,8 @@
       "data_date": "2026-01-12",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 17.87350307287094,
-      "level": 17.750693590869183
+      "close": 18.29,
+      "level": 18.16
     },
     {
       "ticker": "300442",
@@ -430,8 +430,8 @@
       "data_date": "2026-01-09",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 67.46835814455233,
-      "level": 62.10538079827401
+      "close": 68.53,
+      "level": 62.86
     },
     {
       "ticker": "002428",
@@ -460,8 +460,8 @@
       "data_date": "2026-01-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 69.76432368576491,
-      "level": 69.31347903130538
+      "close": 72.99,
+      "level": 72.5
     },
     {
       "ticker": "603596",
@@ -490,8 +490,8 @@
       "data_date": "2026-01-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 40.076093127027086,
-      "level": 39.67643026834962
+      "close": 40.08,
+      "level": 39.68
     },
     {
       "ticker": "600176",
@@ -500,8 +500,8 @@
       "data_date": "2026-01-05",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 18.192793647002627,
-      "level": 18.11284451874851
+      "close": 16.98,
+      "level": 16.89
     },
     {
       "ticker": "002384",
@@ -520,8 +520,8 @@
       "data_date": "2025-12-26",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 53.638400000000004,
-      "level": 49.1028
+      "close": 54.87,
+      "level": 50.1
     },
     {
       "ticker": "002371",
@@ -560,8 +560,8 @@
       "data_date": "2025-12-22",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 13.734730508474577,
-      "level": 13.558413559322034
+      "close": 13.57,
+      "level": 13.39
     },
     {
       "ticker": "002149",
@@ -570,8 +570,8 @@
       "data_date": "2025-12-09",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 24.05490142901846,
-      "level": 23.001055596119745
+      "close": 23.72,
+      "level": 22.61
     },
     {
       "ticker": "603667",
@@ -610,8 +610,8 @@
       "data_date": "2025-11-18",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 19.708377874456186,
-      "level": 18.24546923555003
+      "close": 20.22,
+      "level": 18.61
     },
     {
       "ticker": "601179",
@@ -620,8 +620,8 @@
       "data_date": "2025-10-27",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 7.816106194690264,
-      "level": 7.752486725663716
+      "close": 7.57,
+      "level": 7.5
     },
     {
       "ticker": "603690",
@@ -630,8 +630,8 @@
       "data_date": "2025-10-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 36.11401349072513,
-      "level": 33.88703625632378
+      "close": 36.75,
+      "level": 34.44
     },
     {
       "ticker": "300136",
@@ -640,8 +640,8 @@
       "data_date": "2025-10-09",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 29.76655916428584,
-      "level": 28.260725991621822
+      "close": 29.55,
+      "level": 28.02
     },
     {
       "ticker": "603296",
@@ -650,8 +650,8 @@
       "data_date": "2025-09-25",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 75.84256306609775,
-      "level": 73.95738453477055
+      "close": 76.15,
+      "level": 74.21
     },
     {
       "ticker": "000977",
@@ -670,8 +670,8 @@
       "data_date": "2025-09-17",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 15.997345526753994,
-      "level": 15.724467636085166
+      "close": 15.79,
+      "level": 15.49
     },
     {
       "ticker": "002050",
@@ -700,8 +700,8 @@
       "data_date": "2025-09-08",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 47.08372305682561,
-      "level": 43.90560418027434
+      "close": 48.5,
+      "level": 45.0
     },
     {
       "ticker": "300274",
@@ -710,8 +710,8 @@
       "data_date": "2025-09-05",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 128.6918375495181,
-      "level": 112.60277550765777
+      "close": 128.84830613401982,
+      "level": 112.73981167348565
     },
     {
       "ticker": "300207",
@@ -720,8 +720,8 @@
       "data_date": "2025-09-05",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 28.266787279679193,
-      "level": 24.960036370418724
+      "close": 29.25,
+      "level": 25.69
     },
     {
       "ticker": "002475",
@@ -780,8 +780,8 @@
       "data_date": "2025-08-28",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 71.81922466011576,
-      "level": 70.4088354065546
+      "close": 73.02,
+      "level": 71.51
     },
     {
       "ticker": "000021",
@@ -790,8 +790,8 @@
       "data_date": "2025-08-28",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 22.261016266365548,
-      "level": 22.151276589251378
+      "close": 21.86,
+      "level": 21.74
     },
     {
       "ticker": "605358",
@@ -880,8 +880,8 @@
       "data_date": "2025-08-19",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 12.10145741878841,
-      "level": 11.374047410008778
+      "close": 12.18,
+      "level": 11.41
     },
     {
       "ticker": "600703",
@@ -910,8 +910,8 @@
       "data_date": "2025-08-18",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 45.99277452805105,
-      "level": 43.97709385801649
+      "close": 45.95,
+      "level": 43.93
     },
     {
       "ticker": "600699",
@@ -920,8 +920,8 @@
       "data_date": "2025-08-15",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 20.22113860196973,
-      "level": 19.987328849387456
+      "close": 20.29,
+      "level": 20.05
     },
     {
       "ticker": "601137",
@@ -930,8 +930,8 @@
       "data_date": "2025-08-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 22.998819124423964,
-      "level": 21.157200460829493
+      "close": 24.36,
+      "level": 22.21
     },
     {
       "ticker": "600487",
@@ -950,8 +950,8 @@
       "data_date": "2025-08-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 25.107807017543863,
-      "level": 24.88561403508772
+      "close": 23.91,
+      "level": 23.64
     },
     {
       "ticker": "300346",
@@ -980,8 +980,8 @@
       "data_date": "2025-08-08",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 32.05251773280406,
-      "level": 31.59318539727989
+      "close": 30.6,
+      "level": 30.11
     },
     {
       "ticker": "300115",
@@ -1010,8 +1010,8 @@
       "data_date": "2025-08-04",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 29.102039340732993,
-      "level": 28.744489961715395
+      "close": 29.56,
+      "level": 29.21
     },
     {
       "ticker": "601869",
@@ -1040,8 +1040,8 @@
       "data_date": "2025-07-29",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 15.021579239302694,
-      "level": 14.974868858954041
+      "close": 14.18,
+      "level": 14.13
     },
     {
       "ticker": "600584",
@@ -1070,8 +1070,8 @@
       "data_date": "2025-07-24",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 14.075749462622401,
-      "level": 14.040141867685692
+      "close": 12.36,
+      "level": 12.32
     },
     {
       "ticker": "603799",
@@ -1080,8 +1080,8 @@
       "data_date": "2025-07-23",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 38.81150620200827,
-      "level": 38.63660956881276
+      "close": 39.33,
+      "level": 39.14
     },
     {
       "ticker": "600580",
@@ -1110,8 +1110,8 @@
       "data_date": "2025-07-21",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 13.756793039154756,
-      "level": 13.693188315724052
+      "close": 13.67,
+      "level": 13.6
     },
     {
       "ticker": "600183",
@@ -1120,8 +1120,8 @@
       "data_date": "2025-07-15",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 37.3196217301777,
-      "level": 36.48434095126726
+      "close": 37.36119941651367,
+      "level": 36.52498805362038
     },
     {
       "ticker": "002916",
@@ -1140,8 +1140,8 @@
       "data_date": "2025-07-11",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 29.773810539790915,
-      "level": 27.960678472370393
+      "close": 29.58,
+      "level": 27.69
     },
     {
       "ticker": "002396",
@@ -1150,8 +1150,8 @@
       "data_date": "2025-07-11",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 18.79370608235739,
-      "level": 18.745689459765774
+      "close": 18.34,
+      "level": 18.28
     },
     {
       "ticker": "002463",
@@ -1200,8 +1200,8 @@
       "data_date": "2025-06-27",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 8.39587982832618,
-      "level": 8.249370529327612
+      "close": 7.92,
+      "level": 7.76
     },
     {
       "ticker": "002384",
@@ -1230,8 +1230,8 @@
       "data_date": "2025-06-12",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 18.918857142857142,
-      "level": 18.476
+      "close": 18.16,
+      "level": 17.66
     },
     {
       "ticker": "002015",
@@ -1240,8 +1240,8 @@
       "data_date": "2025-06-09",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 8.894465510286405,
-      "level": 8.68627672448568
+      "close": 8.86,
+      "level": 8.65
     },
     {
       "ticker": "000426",
@@ -1250,8 +1250,8 @@
       "data_date": "2025-06-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 15.140953994257028,
-      "level": 14.631039312496128
+      "close": 15.14,
+      "level": 14.63
     },
     {
       "ticker": "000657",
@@ -1260,8 +1260,8 @@
       "data_date": "2025-06-04",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 11.910029138835343,
-      "level": 11.682459317702964
+      "close": 11.65,
+      "level": 11.42
     },
     {
       "ticker": "002074",
@@ -1270,8 +1270,8 @@
       "data_date": "2025-05-21",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 27.009972599736958,
-      "level": 26.347450679526528
+      "close": 26.45,
+      "level": 25.85
     },
     {
       "ticker": "002842",
@@ -1280,8 +1280,8 @@
       "data_date": "2025-05-16",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 8.693505084745762,
-      "level": 8.340871186440678
+      "close": 8.42,
+      "level": 8.06
     },
     {
       "ticker": "600105",
@@ -1300,8 +1300,8 @@
       "data_date": "2025-03-20",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 13.6652543587294,
-      "level": 13.371659660855027
+      "close": 11.9,
+      "level": 11.57
     },
     {
       "ticker": "002008",
@@ -1310,8 +1310,8 @@
       "data_date": "2025-02-21",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 30.43546300514089,
-      "level": 30.37911368516952
+      "close": 28.87,
+      "level": 28.81
     },
     {
       "ticker": "000938",
@@ -1320,8 +1320,8 @@
       "data_date": "2025-02-21",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 32.03162056221301,
-      "level": 30.697395005039752
+      "close": 32.28,
+      "level": 30.89
     },
     {
       "ticker": "600699",
@@ -1330,8 +1330,8 @@
       "data_date": "2025-02-10",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 19.190559692529426,
-      "level": 18.561770357914963
+      "close": 19.21,
+      "level": 18.55
     },
     {
       "ticker": "002600",
@@ -1340,8 +1340,8 @@
       "data_date": "2025-02-07",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 10.117611940298508,
-      "level": 9.919227392449518
+      "close": 10.08,
+      "level": 9.87
     },
     {
       "ticker": "000977",
@@ -1370,8 +1370,8 @@
       "data_date": "2025-02-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 67.35422121574433,
-      "level": 63.67402065039234
+      "close": 68.24,
+      "level": 64.3
     },
     {
       "ticker": "300115",
@@ -1410,8 +1410,8 @@
       "data_date": "2024-12-30",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 20.985887096774192,
-      "level": 20.01796658986175
+      "close": 22.01,
+      "level": 20.88
     },
     {
       "ticker": "600580",
@@ -1460,8 +1460,8 @@
       "data_date": "2024-12-17",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 26.648416503546283,
-      "level": 26.122255382972778
+      "close": 26.678105429943916,
+      "level": 26.151358114735547
     },
     {
       "ticker": "603296",
@@ -1470,8 +1470,8 @@
       "data_date": "2024-11-12",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 44.39818100157197,
-      "level": 43.49270154951718
+      "close": 43.71,
+      "level": 42.77
     },
     {
       "ticker": "002460",
@@ -1480,8 +1480,8 @@
       "data_date": "2024-11-12",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 40.8636903984324,
-      "level": 40.00105813193991
+      "close": 41.65,
+      "level": 40.7
     },
     {
       "ticker": "603773",
@@ -1500,8 +1500,8 @@
       "data_date": "2024-11-11",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 29.827023608768975,
-      "level": 28.765792580101184
+      "close": 30.23,
+      "level": 29.13
     },
     {
       "ticker": "603667",
@@ -1590,8 +1590,8 @@
       "data_date": "2024-10-23",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 16.374169187441325,
-      "level": 16.34568686763325
+      "close": 15.63,
+      "level": 15.6
     },
     {
       "ticker": "603186",
@@ -1650,8 +1650,8 @@
       "data_date": "2024-10-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 18.078260869565216,
-      "level": 17.690091280326687
+      "close": 18.04,
+      "level": 17.63
     },
     {
       "ticker": "600584",
@@ -1680,8 +1680,8 @@
       "data_date": "2024-10-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 26.456587287886016,
-      "level": 26.272645699836502
+      "close": 26.97,
+      "level": 26.79
     },
     {
       "ticker": "600111",
@@ -1690,8 +1690,8 @@
       "data_date": "2024-10-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 22.71610305099211,
-      "level": 22.104106037977388
+      "close": 22.21,
+      "level": 21.57
     },
     {
       "ticker": "300442",
@@ -1700,8 +1700,8 @@
       "data_date": "2024-10-08",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 37.49877885652643,
-      "level": 35.31678317152104
+      "close": 36.86,
+      "level": 34.56
     },
     {
       "ticker": "300308",
@@ -1720,8 +1720,8 @@
       "data_date": "2024-10-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 72.48255445669989,
-      "level": 65.80413791738259
+      "close": 73.73,
+      "level": 66.58
     },
     {
       "ticker": "002463",
@@ -1740,8 +1740,8 @@
       "data_date": "2024-10-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 14.287346052134492,
-      "level": 13.869601435587459
+      "close": 13.52,
+      "level": 13.07
     },
     {
       "ticker": "002156",
@@ -1760,8 +1760,8 @@
       "data_date": "2024-10-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 27.139881564391228,
-      "level": 25.00373007093122
+      "close": 25.34,
+      "level": 23.05
     },
     {
       "ticker": "000988",
@@ -1790,8 +1790,8 @@
       "data_date": "2024-10-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 26.395793481912865,
-      "level": 25.28175159592339
+      "close": 26.41,
+      "level": 25.25
     },
     {
       "ticker": "000725",
@@ -1830,8 +1830,8 @@
       "data_date": "2024-09-30",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 8.634070796460176,
-      "level": 8.352327433628318
+      "close": 8.47,
+      "level": 8.17
     },
     {
       "ticker": "300604",
@@ -1860,8 +1860,8 @@
       "data_date": "2024-09-30",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 21.214386832043267,
-      "level": 18.538105940501723
+      "close": 21.66,
+      "level": 18.78
     },
     {
       "ticker": "300136",
@@ -1870,8 +1870,8 @@
       "data_date": "2024-09-30",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 23.414667063958074,
-      "level": 21.838813033495168
+      "close": 23.1,
+      "level": 21.5
     },
     {
       "ticker": "300115",
@@ -1930,8 +1930,8 @@
       "data_date": "2024-09-30",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 23.081333844804913,
-      "level": 22.307229285401142
+      "close": 22.9,
+      "level": 22.2
     },
     {
       "ticker": "000636",
@@ -1940,8 +1940,8 @@
       "data_date": "2024-09-30",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 16.32048712361331,
-      "level": 16.26359627575277
+      "close": 15.55,
+      "level": 15.49
     },
     {
       "ticker": "000021",
@@ -1950,8 +1950,8 @@
       "data_date": "2024-09-30",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 17.024174321726125,
-      "level": 16.740949125644704
+      "close": 16.12,
+      "level": 15.81
     },
     {
       "ticker": "603799",
@@ -1960,8 +1960,8 @@
       "data_date": "2024-09-27",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 26.40550502067336,
-      "level": 24.3533845245127
+      "close": 25.84,
+      "level": 23.61
     },
     {
       "ticker": "300274",
@@ -1970,8 +1970,8 @@
       "data_date": "2024-09-27",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 80.84402476683616,
-      "level": 76.07701004398142
+      "close": 80.94166842887569,
+      "level": 76.16993027781608
     },
     {
       "ticker": "002472",
@@ -1990,8 +1990,8 @@
       "data_date": "2024-09-26",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 24.22648896570061,
-      "level": 24.203496410529116
+      "close": 24.11,
+      "level": 24.08
     },
     {
       "ticker": "600879",
@@ -2010,8 +2010,8 @@
       "data_date": "2024-07-16",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 17.97196959806024,
-      "level": 17.312906835773568
+      "close": 18.17,
+      "level": 17.46
     },
     {
       "ticker": "002428",
@@ -2050,8 +2050,8 @@
       "data_date": "2024-06-26",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 6.244389815627744,
-      "level": 6.140474100087796
+      "close": 5.98,
+      "level": 5.87
     },
     {
       "ticker": "600522",
@@ -2100,8 +2100,8 @@
       "data_date": "2024-06-12",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 16.28504531998657,
-      "level": 16.129311807611316
+      "close": 15.31,
+      "level": 15.14
     },
     {
       "ticker": "605358",
@@ -2120,8 +2120,8 @@
       "data_date": "2024-05-31",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 42.354667265513875,
-      "level": 42.181488135339464
+      "close": 41.6,
+      "level": 41.42
     },
     {
       "ticker": "000725",
@@ -2140,8 +2140,8 @@
       "data_date": "2024-04-30",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 21.63508757658185,
-      "level": 21.20922591961767
+      "close": 21.659191167224165,
+      "level": 21.232855058977393
     },
     {
       "ticker": "601179",
@@ -2150,8 +2150,8 @@
       "data_date": "2024-04-12",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 6.68004424778761,
-      "level": 6.2528849557522115
+      "close": 6.33,
+      "level": 5.85
     },
     {
       "ticker": "603690",
@@ -2160,8 +2160,8 @@
       "data_date": "2024-03-26",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 28.70951517706577,
-      "level": 28.580881112984823
+      "close": 29.07,
+      "level": 28.94
     },
     {
       "ticker": "300442",
@@ -2170,8 +2170,8 @@
       "data_date": "2024-03-22",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 32.90344336569579,
-      "level": 27.603559870550164
+      "close": 32.01,
+      "level": 26.41
     },
     {
       "ticker": "601137",
@@ -2180,8 +2180,8 @@
       "data_date": "2024-03-19",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 15.615213133640554,
-      "level": 15.563819124423963
+      "close": 15.74,
+      "level": 15.68
     },
     {
       "ticker": "001309",
@@ -2200,8 +2200,8 @@
       "data_date": "2024-03-18",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 10.307287398574438,
-      "level": 10.198378984175372
+      "close": 10.03,
+      "level": 9.92
     },
     {
       "ticker": "000426",
@@ -2210,8 +2210,8 @@
       "data_date": "2024-03-15",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 10.336997541677857,
-      "level": 10.136943830437747
+      "close": 10.34,
+      "level": 10.14
     },
     {
       "ticker": "600580",
@@ -2240,8 +2240,8 @@
       "data_date": "2024-03-07",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 6.52414878397711,
-      "level": 6.398569384835479
+      "close": 5.83,
+      "level": 5.69
     },
     {
       "ticker": "600362",
@@ -2250,8 +2250,8 @@
       "data_date": "2024-03-07",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 20.611666666666668,
-      "level": 20.605131578947372
+      "close": 18.28,
+      "level": 18.27
     },
     {
       "ticker": "002916",
@@ -2310,8 +2310,8 @@
       "data_date": "2024-02-23",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 13.374285714285714,
-      "level": 13.33295238095238
+      "close": 11.9,
+      "level": 11.85
     },
     {
       "ticker": "002463",
@@ -2330,8 +2330,8 @@
       "data_date": "2024-01-17",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 13.46602858918583,
-      "level": 12.939018023617153
+      "close": 13.35,
+      "level": 12.77
     },
     {
       "ticker": "001339",
@@ -2340,8 +2340,8 @@
       "data_date": "2024-01-04",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 30.24287423557565,
-      "level": 27.61405876096783
+      "close": 30.15,
+      "level": 27.51
     },
     {
       "ticker": "601137",
@@ -2350,8 +2350,8 @@
       "data_date": "2023-11-15",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 15.383940092165899,
-      "level": 15.058444700460827
+      "close": 15.47,
+      "level": 15.09
     },
     {
       "ticker": "603629",
@@ -2400,8 +2400,8 @@
       "data_date": "2023-10-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 19.323267153062005,
-      "level": 19.287093576022578
+      "close": 19.344795151027387,
+      "level": 19.308581273106814
     },
     {
       "ticker": "300136",
@@ -2410,8 +2410,8 @@
       "data_date": "2023-10-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 22.016558287907735,
-      "level": 20.84467074474611
+      "close": 21.68,
+      "level": 20.49
     },
     {
       "ticker": "000426",
@@ -2420,8 +2420,8 @@
       "data_date": "2023-10-09",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 10.047141942281076,
-      "level": 9.819969839072861
+      "close": 10.05,
+      "level": 9.82
     },
     {
       "ticker": "002475",
@@ -2480,8 +2480,8 @@
       "data_date": "2023-06-12",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 16.891052125870765,
-      "level": 16.04661301945712
+      "close": 16.79,
+      "level": 15.9
     },
     {
       "ticker": "002156",
@@ -2500,8 +2500,8 @@
       "data_date": "2023-06-12",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 27.223185323052384,
-      "level": 26.740341664450945
+      "close": 27.12,
+      "level": 26.63
     },
     {
       "ticker": "603629",
@@ -2530,8 +2530,8 @@
       "data_date": "2023-04-14",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 6.261030042918455,
-      "level": 6.072660944206008
+      "close": 5.54,
+      "level": 5.33
     },
     {
       "ticker": "600487",
@@ -2560,8 +2560,8 @@
       "data_date": "2023-04-06",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 12.825142857142856,
-      "level": 12.453142857142858
+      "close": 11.28,
+      "level": 10.86
     },
     {
       "ticker": "002600",
@@ -2570,8 +2570,8 @@
       "data_date": "2023-04-06",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 6.353028972783142,
-      "level": 6.286900790166813
+      "close": 6.09,
+      "level": 6.02
     },
     {
       "ticker": "000636",
@@ -2580,8 +2580,8 @@
       "data_date": "2023-04-06",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 19.35426644215531,
-      "level": 19.3261204437401
+      "close": 18.75,
+      "level": 18.72
     },
     {
       "ticker": "600703",
@@ -2670,8 +2670,8 @@
       "data_date": "2023-03-15",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 5.516716814159292,
-      "level": 5.425831858407079
+      "close": 5.04,
+      "level": 4.94
     },
     {
       "ticker": "002371",
@@ -2690,8 +2690,8 @@
       "data_date": "2023-03-14",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 7.830546821740657,
-      "level": 7.5406912223438765
+      "close": 7.83,
+      "level": 7.54
     },
     {
       "ticker": "600105",
@@ -2710,8 +2710,8 @@
       "data_date": "2023-02-21",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 24.480248596061866,
-      "level": 24.081880718572602
+      "close": 25.03,
+      "level": 24.64
     },
     {
       "ticker": "603186",
@@ -2740,8 +2740,8 @@
       "data_date": "2023-02-15",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 18.097465054778997,
-      "level": 17.586088024178316
+      "close": 17.59,
+      "level": 17.04
     },
     {
       "ticker": "600183",
@@ -2750,8 +2750,8 @@
       "data_date": "2023-02-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 19.949727737244835,
-      "level": 19.604434501868475
+      "close": 19.971953673197355,
+      "level": 19.626275747591862
     },
     {
       "ticker": "300308",
@@ -2770,8 +2770,8 @@
       "data_date": "2023-02-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 71.35242095761444,
-      "level": 70.23183177214888
+      "close": 72.52,
+      "level": 71.32
     },
     {
       "ticker": "002156",
@@ -2810,8 +2810,8 @@
       "data_date": "2023-02-10",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 13.392275154881435,
-      "level": 13.383399151585436
+      "close": 12.14,
+      "level": 12.13
     },
     {
       "ticker": "603083",
@@ -2840,8 +2840,8 @@
       "data_date": "2023-02-09",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 18.914095665433894,
-      "level": 18.785595849473296
+      "close": 18.53,
+      "level": 18.4
     },
     {
       "ticker": "002916",
@@ -2880,8 +2880,8 @@
       "data_date": "2023-02-06",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 27.934802588996767,
-      "level": 26.82014455231931
+      "close": 26.76,
+      "level": 25.58
     },
     {
       "ticker": "001339",
@@ -2890,8 +2890,8 @@
       "data_date": "2023-02-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 21.942561818665247,
-      "level": 21.37541212443499
+      "close": 21.82,
+      "level": 21.25
     },
     {
       "ticker": "600111",
@@ -2900,8 +2900,8 @@
       "data_date": "2023-02-01",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 30.553613185406448,
-      "level": 29.4054693834009
+      "close": 30.4,
+      "level": 29.2
     },
     {
       "ticker": "002428",
@@ -2950,8 +2950,8 @@
       "data_date": "2023-01-18",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 18.997500000000002,
-      "level": 18.72956140350877
+      "close": 16.25,
+      "level": 15.92
     },
     {
       "ticker": "000938",
@@ -2960,8 +2960,8 @@
       "data_date": "2023-01-04",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 22.285212229812966,
-      "level": 20.67247620114234
+      "close": 22.13,
+      "level": 20.45
     },
     {
       "ticker": "603773",
@@ -2990,8 +2990,8 @@
       "data_date": "2022-11-02",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 68.05529443437086,
-      "level": 67.31777929101375
+      "close": 68.99,
+      "level": 68.2
     },
     {
       "ticker": "300604",
@@ -3130,8 +3130,8 @@
       "data_date": "2022-06-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 18.95792566406355,
-      "level": 18.887853714570664
+      "close": 19.04,
+      "level": 18.96
     },
     {
       "ticker": "002865",
@@ -3140,8 +3140,8 @@
       "data_date": "2022-06-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 70.9988,
-      "level": 66.3204
+      "close": 73.13,
+      "level": 68.21
     },
     {
       "ticker": "601899",
@@ -3150,8 +3150,8 @@
       "data_date": "2022-04-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 12.11657142857143,
-      "level": 11.602857142857141
+      "close": 10.48,
+      "level": 9.9
     },
     {
       "ticker": "600522",
@@ -3170,8 +3170,8 @@
       "data_date": "2022-02-23",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 10.474666101694915,
-      "level": 10.269562711864406
+      "close": 10.24,
+      "level": 10.03
     },
     {
       "ticker": "603019",
@@ -3220,8 +3220,8 @@
       "data_date": "2021-12-03",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 46.598326283594716,
-      "level": 46.299504132231405
+      "close": 46.18,
+      "level": 45.86
     },
     {
       "ticker": "002074",
@@ -3230,8 +3230,8 @@
       "data_date": "2021-11-30",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 70.92936431389742,
-      "level": 70.33193226654977
+      "close": 66.12,
+      "level": 65.58
     },
     {
       "ticker": "000977",
@@ -3270,8 +3270,8 @@
       "data_date": "2021-11-18",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 11.63044335858699,
-      "level": 11.623941363697496
+      "close": 11.37,
+      "level": 11.36
     },
     {
       "ticker": "002405",
@@ -3350,8 +3350,8 @@
       "data_date": "2021-09-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 8.046051502145923,
-      "level": 7.639413447782547
+      "close": 7.53,
+      "level": 7.07
     },
     {
       "ticker": "601899",
@@ -3360,8 +3360,8 @@
       "data_date": "2021-09-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 11.992571428571429,
-      "level": 11.986666666666668
+      "close": 10.34,
+      "level": 10.33
     },
     {
       "ticker": "600362",
@@ -3370,8 +3370,8 @@
       "data_date": "2021-09-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 28.09434210526316,
-      "level": 27.911359649122808
+      "close": 27.66,
+      "level": 27.43
     },
     {
       "ticker": "600879",
@@ -3400,8 +3400,8 @@
       "data_date": "2021-08-11",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 10.675280354981846,
-      "level": 10.625635336829365
+      "close": 10.66,
+      "level": 10.61
     },
     {
       "ticker": "002149",
@@ -3410,8 +3410,8 @@
       "data_date": "2021-08-10",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 20.6844935850631,
-      "level": 19.792047564410137
+      "close": 20.17,
+      "level": 19.23
     },
     {
       "ticker": "002842",
@@ -3420,8 +3420,8 @@
       "data_date": "2021-08-06",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 11.658508474576271,
-      "level": 11.338259322033899
+      "close": 11.45,
+      "level": 11.12
     },
     {
       "ticker": "603186",
@@ -3440,8 +3440,8 @@
       "data_date": "2021-08-03",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 5.171353982300885,
-      "level": 4.925964601769911
+      "close": 4.66,
+      "level": 4.39
     },
     {
       "ticker": "603596",
@@ -3460,8 +3460,8 @@
       "data_date": "2021-07-27",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 26.45768309733839,
-      "level": 26.212689325571347
+      "close": 26.48715952818088,
+      "level": 26.24189280953698
     },
     {
       "ticker": "600703",
@@ -3490,8 +3490,8 @@
       "data_date": "2021-07-16",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 36.53470364500793,
-      "level": 36.44966679873217
+      "close": 36.88,
+      "level": 36.79
     },
     {
       "ticker": "300274",
@@ -3500,8 +3500,8 @@
       "data_date": "2021-07-15",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 87.65729218004306,
-      "level": 82.06186016407251
+      "close": 87.76316492744294,
+      "level": 82.16097473145466
     },
     {
       "ticker": "603773",
@@ -3520,8 +3520,8 @@
       "data_date": "2021-07-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 39.9247976391231,
-      "level": 39.442419898819566
+      "close": 40.68,
+      "level": 40.18
     },
     {
       "ticker": "600089",
@@ -3530,8 +3530,8 @@
       "data_date": "2021-07-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 9.887393700857517,
-      "level": 9.775439666610271
+      "close": 9.07,
+      "level": 8.94
     },
     {
       "ticker": "000938",
@@ -3540,8 +3540,8 @@
       "data_date": "2021-07-12",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 24.974077724269232,
-      "level": 24.676611042669947
+      "close": 24.93,
+      "level": 24.62
     },
     {
       "ticker": "002460",
@@ -3550,8 +3550,8 @@
       "data_date": "2021-07-09",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 99.14649902024821,
-      "level": 97.58338340953625
+      "close": 105.84,
+      "level": 104.11
     },
     {
       "ticker": "603667",
@@ -3570,8 +3570,8 @@
       "data_date": "2021-07-07",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 24.70431406016642,
-      "level": 24.28298165137615
+      "close": 24.28,
+      "level": 23.84
     },
     {
       "ticker": "002074",
@@ -3580,8 +3580,8 @@
       "data_date": "2021-07-07",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 49.651949802718114,
-      "level": 47.59232025427444
+      "close": 46.9,
+      "level": 45.04
     },
     {
       "ticker": "603799",
@@ -3590,8 +3590,8 @@
       "data_date": "2021-07-05",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 85.44672179562906,
-      "level": 82.71056113408152
+      "close": 90.04,
+      "level": 87.07
     },
     {
       "ticker": "300124",
@@ -3600,8 +3600,8 @@
       "data_date": "2021-07-01",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 76.93888125232594,
-      "level": 74.67818042171774
+      "close": 78.5,
+      "level": 76.08
     },
     {
       "ticker": "002865",
@@ -3610,8 +3610,8 @@
       "data_date": "2021-07-01",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 14.545200000000001,
-      "level": 14.5248
+      "close": 13.75,
+      "level": 13.73
     },
     {
       "ticker": "601137",
@@ -3620,8 +3620,8 @@
       "data_date": "2021-06-24",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 11.238156682027649,
-      "level": 11.041146313364056
+      "close": 10.63,
+      "level": 10.4
     },
     {
       "ticker": "603986",
@@ -3670,8 +3670,8 @@
       "data_date": "2021-06-18",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 16.765003777861732,
-      "level": 16.63535889686438
+      "close": 16.17,
+      "level": 16.03
     },
     {
       "ticker": "002428",
@@ -3710,8 +3710,8 @@
       "data_date": "2021-06-04",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 32.85020423388977,
-      "level": 30.73148186141938
+      "close": 34.18,
+      "level": 31.9
     },
     {
       "ticker": "603650",
@@ -3740,8 +3740,8 @@
       "data_date": "2021-06-01",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 8.750349329642408,
-      "level": 8.54051521474167
+      "close": 8.75,
+      "level": 8.54
     },
     {
       "ticker": "300604",
@@ -3770,8 +3770,8 @@
       "data_date": "2021-03-03",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 5.99158829067109,
-      "level": 5.809532433765186
+      "close": 5.67,
+      "level": 5.48
     },
     {
       "ticker": "300442",
@@ -3780,8 +3780,8 @@
       "data_date": "2021-02-25",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 25.689713052858686,
-      "level": 24.264843581445525
+      "close": 24.39,
+      "level": 22.88
     },
     {
       "ticker": "600111",
@@ -3790,8 +3790,8 @@
       "data_date": "2021-01-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 15.25888308086196,
-      "level": 14.828199274589293
+      "close": 14.41,
+      "level": 13.96
     },
     {
       "ticker": "300604",
@@ -3820,8 +3820,8 @@
       "data_date": "2021-01-11",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 26.534001921691086,
-      "level": 26.268412202738407
+      "close": 26.94,
+      "level": 26.66
     },
     {
       "ticker": "601689",
@@ -3870,8 +3870,8 @@
       "data_date": "2020-12-28",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 5.886938281565146,
-      "level": 5.8773295683743445
+      "close": 5.81,
+      "level": 5.8
     },
     {
       "ticker": "002074",
@@ -3880,8 +3880,8 @@
       "data_date": "2020-12-21",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 38.73544826830338,
-      "level": 37.34066527838667
+      "close": 37.04,
+      "level": 35.78
     },
     {
       "ticker": "603993",
@@ -3890,8 +3890,8 @@
       "data_date": "2020-12-17",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 5.011216022889843,
-      "level": 4.912546494992847
+      "close": 4.14,
+      "level": 4.03
     },
     {
       "ticker": "600580",
@@ -3920,8 +3920,8 @@
       "data_date": "2020-11-16",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 17.239561403508773,
-      "level": 17.161140350877194
+      "close": 14.05,
+      "level": 13.95
     },
     {
       "ticker": "603799",
@@ -3930,8 +3930,8 @@
       "data_date": "2020-11-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 35.61284111045481,
-      "level": 34.524595392793856
+      "close": 35.85,
+      "level": 34.67
     },
     {
       "ticker": "002008",
@@ -3940,8 +3940,8 @@
       "data_date": "2020-11-09",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 44.14542330968959,
-      "level": 43.26773996225678
+      "close": 43.55,
+      "level": 42.61
     },
     {
       "ticker": "002460",
@@ -3950,8 +3950,8 @@
       "data_date": "2020-11-05",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 47.576655780535596,
-      "level": 45.916250816459836
+      "close": 49.04,
+      "level": 47.21
     },
     {
       "ticker": "002050",
@@ -3980,8 +3980,8 @@
       "data_date": "2020-10-26",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 12.824143985952588,
-      "level": 12.720228270412642
+      "close": 12.94,
+      "level": 12.83
     },
     {
       "ticker": "002475",
@@ -4000,8 +4000,8 @@
       "data_date": "2020-09-14",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 26.186665112375266,
-      "level": 25.51759488948988
+      "close": 27.01,
+      "level": 26.29
     },
     {
       "ticker": "600105",
@@ -4020,8 +4020,8 @@
       "data_date": "2020-08-18",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 11.886400000000002,
-      "level": 11.7504
+      "close": 10.95,
+      "level": 10.81
     },
     {
       "ticker": "002472",
@@ -4050,8 +4050,8 @@
       "data_date": "2020-08-03",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 8.228225722332324,
-      "level": 8.218731615729633
+      "close": 7.05,
+      "level": 7.04
     },
     {
       "ticker": "600089",
@@ -4060,8 +4060,8 @@
       "data_date": "2020-07-22",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 5.499117728248191,
-      "level": 5.369605435392383
+      "close": 4.24,
+      "level": 4.1
     },
     {
       "ticker": "600176",
@@ -4070,8 +4070,8 @@
       "data_date": "2020-07-20",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 10.268424170050155,
-      "level": 9.798135180320038
+      "close": 8.09,
+      "level": 7.56
     },
     {
       "ticker": "300604",
@@ -4090,8 +4090,8 @@
       "data_date": "2020-07-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 57.581767829912536,
-      "level": 56.84308625313305
+      "close": 57.79,
+      "level": 57.04
     },
     {
       "ticker": "300115",
@@ -4140,8 +4140,8 @@
       "data_date": "2020-07-09",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 36.50207143074751,
-      "level": 36.47107003950322
+      "close": 36.8,
+      "level": 36.77
     },
     {
       "ticker": "002916",
@@ -4190,8 +4190,8 @@
       "data_date": "2020-07-07",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 42.64732854343566,
-      "level": 42.232227302416725
+      "close": 43.61,
+      "level": 43.16
     },
     {
       "ticker": "603690",
@@ -4200,8 +4200,8 @@
       "data_date": "2020-07-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 39.67556913996628,
-      "level": 37.898811129848234
+      "close": 40.42,
+      "level": 38.57
     },
     {
       "ticker": "601899",
@@ -4210,8 +4210,8 @@
       "data_date": "2020-07-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 5.3497142857142865,
-      "level": 5.272952380952381
+      "close": 2.84,
+      "level": 2.75
     },
     {
       "ticker": "600584",
@@ -4230,8 +4230,8 @@
       "data_date": "2020-07-06",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 10.703713462769363,
-      "level": 10.60812139961596
+      "close": 9.65,
+      "level": 9.55
     },
     {
       "ticker": "300442",
@@ -4240,8 +4240,8 @@
       "data_date": "2020-07-03",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 10.920494066882418,
-      "level": 10.699665587918016
+      "close": 8.78,
+      "level": 8.55
     },
     {
       "ticker": "300274",
@@ -4250,8 +4250,8 @@
       "data_date": "2020-06-30",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 9.86663589007767,
-      "level": 9.786066627156183
+      "close": 9.87855284328598,
+      "level": 9.797886268560656
     },
     {
       "ticker": "002709",
@@ -4280,8 +4280,8 @@
       "data_date": "2020-06-17",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 27.523193343898576,
-      "level": 27.371085182250397
+      "close": 27.37,
+      "level": 27.21
     },
     {
       "ticker": "002475",
@@ -4320,8 +4320,8 @@
       "data_date": "2020-06-01",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 6.410610035738633,
-      "level": 6.03095254818518
+      "close": 6.41,
+      "level": 6.03
     },
     {
       "ticker": "002074",
@@ -4330,8 +4330,8 @@
       "data_date": "2020-05-29",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 30.389996711968436,
-      "level": 30.05757343270496
+      "close": 29.5,
+      "level": 29.2
     },
     {
       "ticker": "002371",
@@ -4350,8 +4350,8 @@
       "data_date": "2020-05-14",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 23.40117923520615,
-      "level": 22.80810083315531
+      "close": 23.11,
+      "level": 22.46
     },
     {
       "ticker": "601869",
@@ -4370,8 +4370,8 @@
       "data_date": "2020-03-05",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 3.980761061946902,
-      "level": 3.926230088495575
+      "close": 3.35,
+      "level": 3.29
     },
     {
       "ticker": "600522",
@@ -4400,8 +4400,8 @@
       "data_date": "2020-02-24",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 31.525272389861964,
-      "level": 29.504484836159346
+      "close": 31.560394607781493,
+      "level": 29.537355700309348
     },
     {
       "ticker": "002405",
@@ -4440,8 +4440,8 @@
       "data_date": "2020-02-20",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 11.953389976958524,
-      "level": 11.816339285714285
+      "close": 11.46,
+      "level": 11.3
     },
     {
       "ticker": "300274",
@@ -4450,8 +4450,8 @@
       "data_date": "2020-02-20",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 9.203488879877726,
-      "level": 9.190060669390812
+      "close": 9.214604882085228,
+      "level": 9.20116045296434
     },
     {
       "ticker": "002015",
@@ -4460,8 +4460,8 @@
       "data_date": "2020-02-19",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 5.669140782573618,
-      "level": 5.649923356192013
+      "close": 5.59,
+      "level": 5.57
     },
     {
       "ticker": "603083",
@@ -4480,8 +4480,8 @@
       "data_date": "2020-02-10",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 26.343299361630635,
-      "level": 25.719202598275277
+      "close": 26.36,
+      "level": 25.71
     },
     {
       "ticker": "600879",
@@ -4500,8 +4500,8 @@
       "data_date": "2020-02-05",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 9.36417907227616,
-      "level": 9.25376483279396
+      "close": 7.14,
+      "level": 7.02
     },
     {
       "ticker": "600118",
@@ -4510,8 +4510,8 @@
       "data_date": "2020-01-20",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 25.75698922547297,
-      "level": 23.969242330384976
+      "close": 26.28,
+      "level": 24.53
     },
     {
       "ticker": "300604",
@@ -4600,8 +4600,8 @@
       "data_date": "2020-01-06",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 18.203110737448952,
-      "level": 17.18615181359596
+      "close": 18.17,
+      "level": 17.1
     },
     {
       "ticker": "002428",
@@ -4620,8 +4620,8 @@
       "data_date": "2020-01-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 14.02686760192898,
-      "level": 14.003621218763701
+      "close": 14.72,
+      "level": 14.7
     },
     {
       "ticker": "000021",
@@ -4630,8 +4630,8 @@
       "data_date": "2020-01-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 14.906844080935088,
-      "level": 14.296013672292244
+      "close": 13.8,
+      "level": 13.13
     },
     {
       "ticker": "000636",
@@ -4640,8 +4640,8 @@
       "data_date": "2020-01-03",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 17.079830229793977,
-      "level": 15.724630348652932
+      "close": 16.35,
+      "level": 14.92
     },
     {
       "ticker": "002384",
@@ -4680,8 +4680,8 @@
       "data_date": "2019-12-24",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 4.057410586552217,
-      "level": 3.9856509298998573
+      "close": 3.08,
+      "level": 3.0
     },
     {
       "ticker": "603799",
@@ -4690,8 +4690,8 @@
       "data_date": "2019-12-24",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 25.262847017129356,
-      "level": 24.594353219137624
+      "close": 24.6,
+      "level": 23.87
     },
     {
       "ticker": "600362",
@@ -4700,8 +4700,8 @@
       "data_date": "2019-12-24",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 16.193947368421053,
-      "level": 16.05017543859649
+      "close": 12.74,
+      "level": 12.56
     },
     {
       "ticker": "002460",
@@ -4710,8 +4710,8 @@
       "data_date": "2019-12-23",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 21.496623122142395,
-      "level": 21.4058197256695
+      "close": 20.32,
+      "level": 20.22
     },
     {
       "ticker": "300308",
@@ -4730,8 +4730,8 @@
       "data_date": "2019-12-16",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 19.41139857315924,
-      "level": 19.193614689650257
+      "close": 16.91,
+      "level": 16.68
     },
     {
       "ticker": "000725",
@@ -4770,8 +4770,8 @@
       "data_date": "2019-12-12",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 22.45468381112985,
-      "level": 22.092900505902193
+      "close": 22.57,
+      "level": 22.19
     },
     {
       "ticker": "601899",
@@ -4780,8 +4780,8 @@
       "data_date": "2019-12-10",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 4.334095238095238,
-      "level": 4.269142857142858
+      "close": 1.69,
+      "level": 1.62
     },
     {
       "ticker": "601689",
@@ -4840,8 +4840,8 @@
       "data_date": "2019-10-14",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 8.99613160733549,
-      "level": 8.933037756202804
+      "close": 6.75,
+      "level": 6.68
     },
     {
       "ticker": "002371",
@@ -4860,8 +4860,8 @@
       "data_date": "2019-09-19",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 15.026916907581832,
-      "level": 14.339261400727407
+      "close": 15.0,
+      "level": 14.26
     },
     {
       "ticker": "002396",
@@ -4870,8 +4870,8 @@
       "data_date": "2019-09-17",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 22.174076312806953,
-      "level": 21.813951643369855
+      "close": 21.95,
+      "level": 21.57
     },
     {
       "ticker": "300115",
@@ -4920,8 +4920,8 @@
       "data_date": "2019-09-04",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 21.409532040472175,
-      "level": 21.13618465430017
+      "close": 21.48,
+      "level": 21.2
     },
     {
       "ticker": "600584",
@@ -5010,8 +5010,8 @@
       "data_date": "2019-08-19",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 7.042651448639157,
-      "level": 6.844266900790166
+      "close": 6.82,
+      "level": 6.61
     },
     {
       "ticker": "002185",
@@ -5030,8 +5030,8 @@
       "data_date": "2019-08-19",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 10.199334696493423,
-      "level": 9.632884304330576
+      "close": 8.64,
+      "level": 8.02
     },
     {
       "ticker": "300136",
@@ -5040,8 +5040,8 @@
       "data_date": "2019-08-15",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 32.475827739119765,
-      "level": 32.111873170560706
+      "close": 32.3,
+      "level": 31.93
     },
     {
       "ticker": "000938",
@@ -5050,8 +5050,8 @@
       "data_date": "2019-08-12",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 24.54537574196438,
-      "level": 24.252283570388617
+      "close": 24.48,
+      "level": 24.18
     },
     {
       "ticker": "603186",
@@ -5080,8 +5080,8 @@
       "data_date": "2019-07-22",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 9.597831221198156,
-      "level": 9.512174539170507
+      "close": 8.71,
+      "level": 8.61
     },
     {
       "ticker": "300346",
@@ -5100,8 +5100,8 @@
       "data_date": "2019-06-25",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 4.210095238095239,
-      "level": 4.156952380952381
+      "close": 1.55,
+      "level": 1.49
     },
     {
       "ticker": "600111",
@@ -5110,8 +5110,8 @@
       "data_date": "2019-06-12",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 14.244775976104119,
-      "level": 13.684731171324945
+      "close": 13.35,
+      "level": 12.77
     },
     {
       "ticker": "002149",
@@ -5120,8 +5120,8 @@
       "data_date": "2019-04-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 10.592258266402418,
-      "level": 10.316929174924375
+      "close": 9.54,
+      "level": 9.25
     },
     {
       "ticker": "300442",
@@ -5130,8 +5130,8 @@
       "data_date": "2019-03-21",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 8.265294498381879,
-      "level": 8.207458468176915
+      "close": 5.98,
+      "level": 5.91
     },
     {
       "ticker": "002384",
@@ -5150,8 +5150,8 @@
       "data_date": "2019-03-12",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 24.541217998842324,
-      "level": 24.326791709402578
+      "close": 25.09,
+      "level": 24.88
     },
     {
       "ticker": "002396",
@@ -5160,8 +5160,8 @@
       "data_date": "2019-03-12",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 19.242661503588973,
-      "level": 19.02658670192671
+      "close": 18.82,
+      "level": 18.59
     },
     {
       "ticker": "002015",
@@ -5170,8 +5170,8 @@
       "data_date": "2019-03-12",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 5.6595320693828155,
-      "level": 5.147067365873336
+      "close": 5.58,
+      "level": 5.06
     },
     {
       "ticker": "300346",
@@ -5210,8 +5210,8 @@
       "data_date": "2019-03-06",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 4.743205271887748,
-      "level": 4.735077778275877
+      "close": 4.41,
+      "level": 4.4
     },
     {
       "ticker": "300604",
@@ -5260,8 +5260,8 @@
       "data_date": "2019-02-27",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 12.543691525423728,
-      "level": 11.845620338983052
+      "close": 12.36,
+      "level": 11.64
     },
     {
       "ticker": "603993",
@@ -5270,8 +5270,8 @@
       "data_date": "2019-02-25",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 4.568698140200286,
-      "level": 4.308569384835479
+      "close": 3.65,
+      "level": 3.36
     },
     {
       "ticker": "601899",
@@ -5280,8 +5280,8 @@
       "data_date": "2019-02-25",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 4.050666666666667,
-      "level": 3.9502857142857146
+      "close": 1.37,
+      "level": 1.26
     },
     {
       "ticker": "601137",
@@ -5290,8 +5290,8 @@
       "data_date": "2019-02-25",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 7.610596198156681,
-      "level": 7.542070852534562
+      "close": 6.39,
+      "level": 6.31
     },
     {
       "ticker": "600879",
@@ -5310,8 +5310,8 @@
       "data_date": "2019-02-25",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 29.629595288591307,
-      "level": 29.27487423974199
+      "close": 29.41,
+      "level": 29.05
     },
     {
       "ticker": "600183",
@@ -5320,8 +5320,8 @@
       "data_date": "2019-02-22",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 12.932053791595703,
-      "level": 12.614712865749805
+      "close": 12.94646135660572,
+      "level": 12.62876688212067
     },
     {
       "ticker": "300308",
@@ -5390,8 +5390,8 @@
       "data_date": "2019-02-18",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 14.370657894736842,
-      "level": 14.292236842105265
+      "close": 10.45,
+      "level": 10.35
     },
     {
       "ticker": "300115",
@@ -5440,8 +5440,8 @@
       "data_date": "2019-02-14",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 13.452681937746604,
-      "level": 12.02535401139851
+      "close": 14.2,
+      "level": 12.91
     },
     {
       "ticker": "600176",
@@ -5450,8 +5450,8 @@
       "data_date": "2019-02-13",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 9.372859565321232,
-      "level": 8.991253642225939
+      "close": 7.08,
+      "level": 6.65
     },
     {
       "ticker": "002600",
@@ -5460,8 +5460,8 @@
       "data_date": "2019-02-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 3.4622827041264266,
-      "level": 3.292238805970149
+      "close": 3.03,
+      "level": 2.85
     },
     {
       "ticker": "000021",
@@ -5470,8 +5470,8 @@
       "data_date": "2019-02-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 7.4800500503555405,
-      "level": 7.187948850978118
+      "close": 5.66,
+      "level": 5.34
     },
     {
       "ticker": "000725",
@@ -5500,8 +5500,8 @@
       "data_date": "2019-01-25",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 9.32123472908701,
-      "level": 9.19113774130374
+      "close": 8.86,
+      "level": 8.72
     },
     {
       "ticker": "603186",
@@ -5530,8 +5530,8 @@
       "data_date": "2019-01-07",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 3.9171415929203532,
-      "level": 3.908053097345132
+      "close": 3.28,
+      "level": 3.27
     },
     {
       "ticker": "600089",
@@ -5540,8 +5540,8 @@
       "data_date": "2019-01-07",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 4.536796288545961,
-      "level": 4.459797686574475
+      "close": 3.19,
+      "level": 3.1
     },
     {
       "ticker": "600105",
@@ -5560,8 +5560,8 @@
       "data_date": "2018-11-22",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 16.4492,
-      "level": 16.0072
+      "close": 15.75,
+      "level": 15.29
     },
     {
       "ticker": "002463",
@@ -5630,8 +5630,8 @@
       "data_date": "2018-04-02",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 28.373072012543393,
-      "level": 27.661485048717655
+      "close": 28.47,
+      "level": 27.73
     },
     {
       "ticker": "000636",
@@ -5640,8 +5640,8 @@
       "data_date": "2018-03-30",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 14.360447702060222,
-      "level": 14.113721077654517
+      "close": 13.48,
+      "level": 13.22
     },
     {
       "ticker": "000977",
@@ -5660,8 +5660,8 @@
       "data_date": "2018-03-05",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 8.285250357653792,
-      "level": 8.195550786838341
+      "close": 7.79,
+      "level": 7.69
     },
     {
       "ticker": "300124",
@@ -5670,8 +5670,8 @@
       "data_date": "2018-02-28",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 20.469949720095332,
-      "level": 20.302056566872274
+      "close": 18.05,
+      "level": 17.87
     },
     {
       "ticker": "600362",
@@ -5680,8 +5680,8 @@
       "data_date": "2018-02-02",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 20.095394736842106,
-      "level": 19.840526315789475
+      "close": 17.63,
+      "level": 17.31
     },
     {
       "ticker": "603799",
@@ -5690,8 +5690,8 @@
       "data_date": "2018-01-29",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 39.674329592439456,
-      "level": 39.25457767277023
+      "close": 40.27,
+      "level": 39.81
     },
     {
       "ticker": "601899",
@@ -5700,8 +5700,8 @@
       "data_date": "2017-12-28",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 4.812380952380953,
-      "level": 4.605714285714286
+      "close": 2.23,
+      "level": 2.0
     },
     {
       "ticker": "000636",
@@ -5710,8 +5710,8 @@
       "data_date": "2017-11-15",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 11.773411251980983,
-      "level": 11.754248019017433
+      "close": 10.75,
+      "level": 10.73
     },
     {
       "ticker": "000021",
@@ -5720,8 +5720,8 @@
       "data_date": "2017-11-13",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 10.819041108432264,
-      "level": 10.454318063905758
+      "close": 9.32,
+      "level": 8.92
     },
     {
       "ticker": "600089",
@@ -5730,8 +5730,8 @@
       "data_date": "2017-11-10",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 6.958386212055103,
-      "level": 6.692434973864882
+      "close": 5.85,
+      "level": 5.56
     },
     {
       "ticker": "002281",
@@ -5770,8 +5770,8 @@
       "data_date": "2017-10-20",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 16.64976388364186,
-      "level": 16.534523989421988
+      "close": 16.04,
+      "level": 15.92
     },
     {
       "ticker": "600584",
@@ -5790,8 +5790,8 @@
       "data_date": "2017-10-09",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 22.511228581028107,
-      "level": 22.283754059805123
+      "close": 22.36,
+      "level": 22.13
     },
     {
       "ticker": "000725",
@@ -5850,8 +5850,8 @@
       "data_date": "2017-09-11",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 24.375234206101364,
-      "level": 23.217535431179435
+      "close": 24.11,
+      "level": 22.92
     },
     {
       "ticker": "002371",
@@ -5900,8 +5900,8 @@
       "data_date": "2017-07-31",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 3.908952380952381,
-      "level": 3.8735238095238094
+      "close": 1.21,
+      "level": 1.17
     },
     {
       "ticker": "002074",
@@ -5910,8 +5910,8 @@
       "data_date": "2017-07-31",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 31.23384042086805,
-      "level": 31.122257781674705
+      "close": 30.22,
+      "level": 30.12
     },
     {
       "ticker": "000426",
@@ -5920,8 +5920,8 @@
       "data_date": "2017-07-24",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 9.50032846489144,
-      "level": 9.350510463362738
+      "close": 9.5,
+      "level": 9.35
     },
     {
       "ticker": "600183",
@@ -5930,8 +5930,8 @@
       "data_date": "2017-07-19",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 10.55446322800417,
-      "level": 10.291382667717418
+      "close": 10.566221926007897,
+      "level": 10.302848268403713
     },
     {
       "ticker": "300115",
@@ -5950,8 +5950,8 @@
       "data_date": "2017-07-07",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 13.282621079581823,
-      "level": 13.196899935993175
+      "close": 12.35,
+      "level": 12.26
     },
     {
       "ticker": "603993",
@@ -5960,8 +5960,8 @@
       "data_date": "2017-07-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 5.334134477825465,
-      "level": 5.115865522174535
+      "close": 4.5,
+      "level": 4.26
     },
     {
       "ticker": "603799",
@@ -5970,8 +5970,8 @@
       "data_date": "2017-07-05",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 24.365044300059065,
-      "level": 24.089096278795036
+      "close": 23.62,
+      "level": 23.32
     },
     {
       "ticker": "601689",
@@ -6020,8 +6020,8 @@
       "data_date": "2017-06-08",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 7.377252253657321,
-      "level": 7.323539411709662
+      "close": 7.386162521644523,
+      "level": 7.332384805160974
     },
     {
       "ticker": "600176",
@@ -6030,8 +6030,8 @@
       "data_date": "2017-05-25",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 6.766114879388583,
-      "level": 6.7069928349653685
+      "close": 4.16,
+      "level": 4.09
     },
     {
       "ticker": "002050",
@@ -6050,8 +6050,8 @@
       "data_date": "2017-04-05",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 6.316504424778761,
-      "level": 6.207442477876106
+      "close": 5.92,
+      "level": 5.8
     },
     {
       "ticker": "002384",
@@ -6130,8 +6130,8 @@
       "data_date": "2017-03-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 14.837503187033326,
-      "level": 14.470047112666578
+      "close": 12.02,
+      "level": 11.62
     },
     {
       "ticker": "002460",
@@ -6140,8 +6140,8 @@
       "data_date": "2017-03-06",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 14.351260613977793,
-      "level": 14.191273677335076
+      "close": 12.45,
+      "level": 12.28
     },
     {
       "ticker": "600879",
@@ -6160,8 +6160,8 @@
       "data_date": "2017-03-03",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 29.61959230890575,
-      "level": 29.07789248593413
+      "close": 29.4,
+      "level": 28.85
     },
     {
       "ticker": "002008",
@@ -6170,8 +6170,8 @@
       "data_date": "2017-03-03",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 23.98517342356999,
-      "level": 23.891257890284376
+      "close": 21.95,
+      "level": 21.85
     },
     {
       "ticker": "603799",
@@ -6180,8 +6180,8 @@
       "data_date": "2017-02-21",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 19.38632014176019,
-      "level": 18.830537507383344
+      "close": 18.2,
+      "level": 17.6
     },
     {
       "ticker": "000636",
@@ -6190,8 +6190,8 @@
       "data_date": "2017-02-20",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 11.422484548335975,
-      "level": 11.147611925515056
+      "close": 10.38,
+      "level": 10.09
     },
     {
       "ticker": "603993",
@@ -6200,8 +6200,8 @@
       "data_date": "2017-02-14",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 4.227839771101574,
-      "level": 4.200929899856939
+      "close": 3.27,
+      "level": 3.24
     },
     {
       "ticker": "002600",
@@ -6210,8 +6210,8 @@
       "data_date": "2017-02-09",
       "health": "正常",
       "signal": "Swing CHoCH",
-      "close": 5.40361720807726,
-      "level": 5.361106233538191
+      "close": 5.09,
+      "level": 5.04
     },
     {
       "ticker": "601137",
@@ -6220,8 +6220,8 @@
       "data_date": "2017-01-11",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 12.981270161290322,
-      "level": 12.835653801843318
+      "close": 12.66,
+      "level": 12.49
     },
     {
       "ticker": "600703",
@@ -6240,8 +6240,8 @@
       "data_date": "2016-11-22",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 5.4491813964256774,
-      "level": 5.4126151147362895
+      "close": 4.18,
+      "level": 4.14
     },
     {
       "ticker": "601179",
@@ -6250,8 +6250,8 @@
       "data_date": "2016-11-14",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 5.753017699115044,
-      "level": 5.634867256637168
+      "close": 5.3,
+      "level": 5.17
     },
     {
       "ticker": "600362",
@@ -6260,8 +6260,8 @@
       "data_date": "2016-11-10",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 16.808245614035087,
-      "level": 16.252763157894737
+      "close": 13.51,
+      "level": 12.81
     },
     {
       "ticker": "000725",
@@ -6290,8 +6290,8 @@
       "data_date": "2016-10-12",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 13.52342473454586,
-      "level": 13.23709532594839
+      "close": 10.61,
+      "level": 10.3
     },
     {
       "ticker": "600584",
@@ -6320,8 +6320,8 @@
       "data_date": "2016-09-05",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 13.269892753893497,
-      "level": 13.038291522894712
+      "close": 13.11,
+      "level": 12.86
     },
     {
       "ticker": "002475",
@@ -6350,8 +6350,8 @@
       "data_date": "2016-07-08",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 6.176238117984237,
-      "level": 5.757009075710532
+      "close": 3.5,
+      "level": 3.03
     },
     {
       "ticker": "601899",
@@ -6360,8 +6360,8 @@
       "data_date": "2016-07-06",
       "health": "正常",
       "signal": "Swing BOS",
-      "close": 3.8085714285714287,
-      "level": 3.7495238095238093
+      "close": 1.1,
+      "level": 1.03
     },
     {
       "ticker": "600879",
