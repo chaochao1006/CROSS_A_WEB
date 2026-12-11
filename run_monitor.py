@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 from super_trend_core import build_snapshot, merge_history
+from history_retention import trim_history
 
 ROOT=Path(__file__).resolve().parent
 DATA_DIR=Path(os.environ.get('SUPER_TREND_DATA_DIR',ROOT/'data'))
@@ -12,6 +13,8 @@ DATA_DIR=Path(os.environ.get('SUPER_TREND_DATA_DIR',ROOT/'data'))
 
 def save_json(path,payload):
     path=Path(path)
+    if path.name == 'history.json':
+        payload = trim_history(payload)
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix('.tmp')
     temp.write_text(json.dumps(payload,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf-8')

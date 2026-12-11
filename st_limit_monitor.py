@@ -259,7 +259,7 @@ def save_results(output, snapshot):
         events[(row['ticker'], row['data_date'])] = row
     history = sorted(events.values(), key=lambda r:(r['data_date'], r['ticker']), reverse=True)
     save_json(history_path, {'module':'st-limit','schema_version':2,
-                            'updated_at':snapshot['generated_at_cn'], 'records':history[:3000]})
+                            'updated_at':snapshot['generated_at_cn'], 'records':history})
     save_json(output / 'latest.json', snapshot)
 
 

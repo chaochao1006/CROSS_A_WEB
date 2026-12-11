@@ -287,5 +287,6 @@ def build_snapshot(tickers=None,names=None,now=None,*,include_smc=False,max_work
 
 
 def merge_history(previous,events):
+    from history_retention import keep_history
     rows={(r['ticker'],r['data_date'],r['signal']):r for r in previous+events}
-    return sorted(rows.values(),key=lambda r:(r['data_date'],r['ticker'],r['signal']),reverse=True)[:1000]
+    return sorted(keep_history(list(rows.values())),key=lambda r:(r['data_date'],r['ticker'],r['signal']),reverse=True)

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+from history_retention import trim_history
 
 ROOT=Path(__file__).resolve().parent
 DATA_DIR=Path(os.environ.get('SUPER_TREND_DATA_DIR',ROOT/'data'))
@@ -14,7 +15,8 @@ DATA_DIR=Path(os.environ.get('SUPER_TREND_DATA_DIR',ROOT/'data'))
 
 def load_json(path):
     try:
-        return json.loads(Path(path).read_text(encoding='utf-8'))
+        payload = json.loads(Path(path).read_text(encoding='utf-8'))
+        return trim_history(payload) if Path(path).name == 'history.json' else payload
     except (OSError,ValueError):
         return {}
 

@@ -67,7 +67,7 @@ GitHub Actions 的 **Supertrend Monitor** 每个工作日北京时间18:17运行
 - 拒绝周/月/季线数据和不合法OHLC；股票数据过期或取数失败时单独显示，不伪装成观望或新触发。
 - 默认东方财富前复权，早期含非正价格时改用后复权并归一至最新报价；网页披露该口径。港股另有经过日线周期校验的Yahoo备用源。
 - 本模块仅计算信号，不训练模型、不调用LLM、不连接券商，也不自动交易。
-- 重复运行按股票、信号日和买卖方向去重；历史最多保存1000条。
+- 重复运行按股票、信号日和买卖方向去重；历史按整年滚动保留：2026年保留2023年1月1日起，2027年保留2024年1月1日起，以后逐年递推。
 - 港股交易时段依据：[港交所证券市场交易时间](https://www.hkex.com.hk/Services/Trading-hours-and-Severe-Weather-Arrangements/Trading-Hours/Securities-Market?sc_lang=en)。
 
 ## 检查
@@ -75,3 +75,5 @@ GitHub Actions 的 **Supertrend Monitor** 每个工作日北京时间18:17运行
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+全部六个模块（Supertrend、SMC、Supertrend-选、SMC-选、短线风险、st-板）采用北京时间当前年减3年的1月1日作为历史触发保留起点。写入、网页读取和日更清理统一执行；范围内记录不再按1000/3000条截断。完整行情、当前信号、st-板涨停档案和策略参数不变。

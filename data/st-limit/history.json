@@ -7780,5 +7780,9 @@
       "daily_bar_count": 2648,
       "pool_price_verified": true
     }
-  ]
+  ],
+  "history_retention": {
+    "calendar_years_back": 3,
+    "start_date": "2023-01-01"
+  }
 }
