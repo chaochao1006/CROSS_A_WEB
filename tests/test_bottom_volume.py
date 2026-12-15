@@ -1,0 +1,119 @@
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import pandas as pd
+from streamlit.testing.v1 import AppTest
+
+from bottom_volume_core import evaluate, is_mainboard, valid_pe, rank_records
+from bottom_volume_monitor import adjusted_daily, dated_valuations
+
+
+class BottomVolumeTests(unittest.TestCase):
+    def bars(self, close=11., volume=300.):
+        dates = pd.bdate_range(end='2026-12-14', periods=270)
+        frame = pd.DataFrame({'Open': 10., 'High': 10.3, 'Low': 9.8,
+                              'Close': 10., 'Volume': 100.}, index=dates)
+        # Earlier high makes the preceding consolidation a relative low.
+        frame.iloc[25, frame.columns.get_loc('High')] = 20.
+        frame.loc[dates[-1]] = [10., max(close, 11.), min(close, 10.), close, volume]
+        return frame
+
+    def test_universe_and_pe_inclusive_boundaries(self):
+        for code in ['600000', '601001', '603001', '605001', '000977', '001339', '002015', '003001']:
+            self.assertTrue(is_mainboard(code))
+        for code in ['688001', '300001', '301001', '920001', '600001.HK', '200001']:
+            self.assertFalse(is_mainboard(code))
+        for pe in [-20, -1, 0, 80]:
+            self.assertTrue(valid_pe(pe))
+        for pe in [-20.01, 80.01, None, float('nan')]:
+            self.assertFalse(valid_pe(pe))
+
+    def test_excludes_today_from_volume_and_consolidation_and_ignores_future(self):
+        frame = self.bars()
+        row, reason = evaluate(frame, '2026-12-14', '2026-12-11')
+        self.assertIsNone(reason)
+        self.assertEqual(row['category'], '放量突破')
+        self.assertEqual(row['volume_multiple20'], 3.)
+        self.assertAlmostEqual(row['box_high'], 10.3)
+        frame.loc[pd.Timestamp('2026-12-15')] = [1, 1000, 1, 500, 1e9]
+        self.assertEqual(evaluate(frame, '2026-12-14', '2026-12-11')[0], row)
+        self.assertEqual(evaluate(self.bars(volume=299.9), '2026-12-14', '2026-12-11')[1], '放量不足3倍')
+
+    def test_resumed_stale_missing_history_and_invalid_ohlc(self):
+        frame = self.bars()
+        self.assertIn('复牌', evaluate(frame.drop(pd.Timestamp('2026-12-11')), '2026-12-14', '2026-12-11')[1])
+        self.assertIn('停牌', evaluate(frame.iloc[:-1], '2026-12-14', '2026-12-11')[1])
+        self.assertIn('历史不足', evaluate(frame.iloc[-250:], '2026-12-14', '2026-12-11')[1])
+        frame.iloc[-5, frame.columns.get_loc('High')] = 1
+        with self.assertRaisesRegex(ValueError, '不一致'):
+            evaluate(frame, '2026-12-14', '2026-12-11')
+
+    def test_consolidation_low_position_and_flat_ma_are_required(self):
+        frame = self.bars()
+        frame.iloc[25, frame.columns.get_loc('High')] = 10.3
+        self.assertIn('不在250日低位', evaluate(frame, '2026-12-14', '2026-12-11')[1])
+        frame = self.bars()
+        frame.iloc[-10, frame.columns.get_loc('High')] = 13
+        self.assertIn('振幅', evaluate(frame, '2026-12-14', '2026-12-11')[1])
+        frame = self.bars()
+        frame.iloc[-11:-1, :4] = [10.9, 11., 10.8, 10.9]
+        self.assertIn('MA20', evaluate(frame, '2026-12-14', '2026-12-11')[1])
+
+    def test_categories_and_display_priority(self):
+        breakout, _ = evaluate(self.bars(), '2026-12-14', '2026-12-11')
+        unusual, _ = evaluate(self.bars(close=10.2, volume=400.), '2026-12-14', '2026-12-11')
+        weak, _ = evaluate(self.bars(close=9.6, volume=600.), '2026-12-14', '2026-12-11')
+        self.assertEqual(unusual['category'], '低位放量异动')
+        self.assertEqual(weak['category'], '放量转弱')
+        self.assertEqual(weak['volume_label'], '极端爆量')
+        ordered = rank_records([{**r, 'ticker': code} for r, code in [(weak, '600001'), (unusual, '600002'), (breakout, '600003')]])
+        self.assertEqual([r['ticker'] for r in ordered], ['600003', '600002', '600001'])
+
+    def test_adjustment_keeps_real_dates_and_volume_and_ignores_future_factor(self):
+        frame = self.bars()
+        with tempfile.TemporaryDirectory() as folder:
+            audit = Path(folder)
+            path = audit/'2026-12-14'/'600001-hfq.json'
+            path.parent.mkdir()
+            path.write_text(json.dumps({'data': [
+                {'d': '1990-01-01', 'f': '1'}, {'d': '2026-11-01', 'f': '2'},
+                {'d': '2026-12-15', 'f': '999'}]}), encoding='utf-8')
+            result = adjusted_daily(frame, '600001', '2026-12-14', audit)
+            self.assertTrue(result.index.equals(frame.index))  # Nov 1 was not a trading bar.
+            self.assertTrue(result.Volume.equals(frame.Volume))
+            self.assertEqual(result.Close.iloc[-1], frame.Close.iloc[-1])
+            self.assertEqual(result.Close.iloc[0], frame.Close.iloc[0]/2)
+
+    def test_dated_pe_rejects_partial_or_wrong_date_source(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with patch('bottom_volume_monitor.request') as request:
+                request.return_value.json.return_value = {'success': True, 'result': {
+                    'pages': 1, 'count': 5582, 'data': []}}
+                with self.assertRaisesRegex(ValueError, '不完整'):
+                    dated_valuations('2026-12-14', Path(folder))
+            path = Path(folder)/'valuations-2026-12-14.json'
+            path.write_text(json.dumps([{'SECURITY_CODE': '600001', 'TRADE_DATE': '2026-12-15'}]), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, '日期不符'):
+                dated_valuations('2026-12-14', Path(folder))
+
+    def test_dashboard_reads_dated_snapshot_without_fetching_market_data(self):
+        row, _ = evaluate(self.bars(), '2026-12-14', '2026-12-11')
+        row = {**row, 'ticker': '600001', 'company_name': '测试', 'pe_ttm': -10, 'rank': 1}
+        snapshot = {'module': 'bottom-volume', 'schema_version': 1, 'data_date': '2026-12-14',
+                    'stock_pool_count': 20, 'failure_count': 1, 'records': [row],
+                    'category_counts': {'放量突破': 1}}
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'SUPER_TREND_DATA_DIR': folder}):
+            target = Path(folder)/'bottom-volume'
+            target.mkdir()
+            (target/'latest.json').write_text(json.dumps(snapshot), encoding='utf-8')
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1]/'streamlit_app.py')).run(timeout=15)
+            app.sidebar.radio[0].set_value('底部爆量').run(timeout=15)
+            self.assertFalse(app.exception)
+            self.assertEqual(app.title[0].value, '底部爆量 股票监控')
+            self.assertIn('2026-12-14', app.caption[1].value)
+            self.assertEqual(app.dataframe[0].value['代码'].tolist(), ['600001'])
+            self.assertIn('获取失败1只', app.warning[0].value)

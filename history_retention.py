@@ -5,7 +5,8 @@ from zoneinfo import ZoneInfo
 import json
 
 HISTORY_FILES = ['history.json','smc/history.json','short-risk/history.json',
-                 'super-trend-selected/history.json','smc-selected/history.json','st-limit/history.json']
+                 'super-trend-selected/history.json','smc-selected/history.json','st-limit/history.json',
+                 'bottom-volume/history.json']
 
 
 def history_cutoff(now=None):

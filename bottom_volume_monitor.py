@@ -1,0 +1,241 @@
+"""Daily full-mainboard scanner. Run with --as-of YYYY-MM-DD for a dated preview."""
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections import Counter
+import argparse
+import inspect
+import json
+import math
+from pathlib import Path
+import threading
+import time
+
+import akshare as ak
+import pandas as pd
+import requests
+
+from bottom_volume_core import RULES, is_mainboard, valid_pe, prepare_bars, volume_ratio, evaluate, rank_records
+from super_trend_core import a_trade_dates, session_context
+from run_monitor import DATA_DIR, save_json
+
+MODULE = 'bottom-volume'
+_decoder = None
+_decode_lock = threading.Lock()
+_local = threading.local()
+
+
+def request(url, **kwargs):
+    if not hasattr(_local, 'session'):
+        _local.session = requests.Session()
+        _local.session.headers['User-Agent'] = 'Mozilla/5.0'
+    for attempt in range(3):
+        try:
+            response = _local.session.get(url, timeout=(10, 25), **kwargs)
+            response.raise_for_status()
+            response.encoding = 'utf-8'
+            return response
+        except requests.RequestException:
+            if attempt == 2:
+                raise
+            time.sleep(attempt+1)
+
+
+def dated_valuations(day, audit):
+    path = audit / f'valuations-{day}.json'
+    if path.exists():
+        rows = json.loads(path.read_text(encoding='utf-8'))
+    else:
+        rows, page, pages, count = [], 1, 1, 0
+        while page <= pages:
+            params = {'reportName': 'RPT_VALUEANALYSIS_DET',
+                      'columns': 'SECURITY_CODE,SECURITY_NAME_ABBR,TRADE_DATE,PE_TTM,CLOSE_PRICE',
+                      'filter': f"(TRADE_DATE='{day}')", 'pageSize': 5000, 'pageNumber': page,
+                      'sortColumns': 'SECURITY_CODE', 'sortTypes': '1', 'source': 'WEB', 'client': 'WEB'}
+            payload = request('https://datacenter-web.eastmoney.com/api/data/v1/get', params=params).json()
+            result = payload.get('result')
+            if not payload.get('success') or not result:
+                raise ValueError(f'{day} PE-TTM数据尚未发布或源不可用')
+            pages, count = int(result['pages']), int(result['count'])
+            rows.extend(result.get('data') or [])
+            page += 1
+        if len(rows) != count or len(rows) < 4000:
+            raise ValueError('PE-TTM全市场分页数据不完整')
+        save_json(path, rows)
+    lookup = {}
+    for row in rows:
+        code = row['SECURITY_CODE']
+        if code in lookup or str(row['TRADE_DATE'])[:10] != day:
+            raise ValueError('PE-TTM出现重复股票或日期不符')
+        lookup[code] = row
+    return lookup
+
+
+def mainboard_master(day, audit):
+    path = audit / f'master-{day}.json'
+    if path.exists():
+        return json.loads(path.read_text(encoding='utf-8'))
+    # Exchange masters include stocks whose dated PE is missing; never silently drop them.
+    sh = ak.stock_info_sh_name_code(symbol='主板A股')
+    sz = ak.stock_info_sz_name_code(symbol='A股列表')
+    pool = {}
+    for df, code_col, name_col, listing_col in [
+        (sh, '证券代码', '证券简称', '上市日期'),
+        (sz, 'A股代码', 'A股简称', 'A股上市日期')]:
+        for row in df.to_dict('records'):
+            code = str(row[code_col]).zfill(6)
+            if is_mainboard(code) and str(row[listing_col])[:10] <= day:
+                pool[code] = str(row[name_col])
+    if len(pool) < 2800:
+        raise ValueError('沪深主板证券名单异常或不完整')
+    save_json(path, pool)
+    return pool
+
+
+def init_decoder():
+    global _decoder
+    if _decoder is None:
+        source = inspect.getmodule(ak.stock_zh_a_daily)
+        _decoder = source.py_mini_racer.MiniRacer()
+        _decoder.eval(source.hk_js_decode)
+
+
+def raw_daily(code, day, audit):
+    path = audit / day / f'{code}.json'
+    if path.exists():
+        rows = json.loads(path.read_text(encoding='utf-8'))
+    else:
+        symbol = ('sh' if code.startswith('6') else 'sz') + code
+        encoded = request(f'https://finance.sina.com.cn/realstock/company/{symbol}/hisdata_klc2/klc_kl.js').text
+        encoded = encoded.split('=', 1)[1].split(';', 1)[0].replace('"', '').strip()
+        with _decode_lock:
+            rows = _decoder.call('d', encoded)
+        if not isinstance(rows, list) or not rows:
+            raise ValueError('新浪日线返回空数据')
+        # Keep enough real trading bars; do not create or forward-fill suspension bars.
+        rows = [{k: r[k] for k in ('date', 'open', 'high', 'low', 'close', 'volume')}
+                for r in rows if str(r['date'])[:10] <= day][-400:]
+        if rows and str(rows[-1]['date'])[:10] == day:
+            save_json(path, rows)
+    df = pd.DataFrame(rows).rename(columns={c: c.title() for c in ('open', 'high', 'low', 'close', 'volume')})
+    if df.empty:
+        raise ValueError('目标日之前无日线')
+    df.index = pd.to_datetime(df.pop('date'), utc=True).dt.tz_convert(None).dt.normalize()
+    return df.astype(float)
+
+
+def adjusted_daily(df, code, day, audit):
+    symbol = ('sh' if code.startswith('6') else 'sz') + code
+    path = audit / day / f'{code}-hfq.json'
+    if path.exists():
+        payload = json.loads(path.read_text(encoding='utf-8'))
+    else:
+        text = request(f'https://finance.sina.com.cn/realstock/company/{symbol}/hfq.js').text
+        payload = json.JSONDecoder().raw_decode(text.split('=', 1)[1].lstrip())[0]
+        save_json(path, payload)
+    rows = payload.get('data', [])
+    factors = pd.Series({pd.Timestamp(r['d']): float(r['f']) for r in rows
+                         if str(r['d']) <= day}, dtype=float).sort_index()
+    if factors.empty or not factors.index.is_unique or (factors <= 0).any() or not all(map(math.isfinite, factors)):
+        raise ValueError('复权因子缺失或无效')
+    dates = df.index.union(factors.index).sort_values()
+    series = factors.reindex(dates).ffill().reindex(df.index)
+    if series.isna().any():
+        raise ValueError('复权因子未覆盖历史日线')
+    result = df.copy()
+    scale = series/series.iloc[-1]
+    for column in ['Open', 'High', 'Low', 'Close']:
+        result[column] *= scale
+    return result
+
+
+def run(as_of=None, output=None, workers=8):
+    day = as_of or session_context('A')[0]
+    calendar = a_trade_dates()
+    stamp = pd.Timestamp(day)
+    if stamp not in calendar or stamp > pd.Timestamp(session_context('A')[0]):
+        raise ValueError('只能扫描已收盘的A股交易日')
+    previous = calendar[calendar.get_loc(stamp)-1].date().isoformat()
+    output = Path(output or DATA_DIR/MODULE)
+    audit = output/'audit'
+    audit.mkdir(parents=True, exist_ok=True)
+    master = mainboard_master(day, audit)
+    valuations = dated_valuations(day, audit)
+    eligible, missing_pe, rejected_pe, st_count = [], [], 0, 0
+    for code, name in sorted(master.items()):
+        row = valuations.get(code)
+        dated_name = str(row.get('SECURITY_NAME_ABBR', name)) if row else name
+        if 'ST' in name.upper() or 'ST' in dated_name.upper():
+            st_count += 1
+            continue
+        if not row or row.get('PE_TTM') is None:
+            missing_pe.append({'ticker': code, 'company_name': name, 'reason': '目标日PE-TTM缺失'})
+        elif not valid_pe(row['PE_TTM']):
+            rejected_pe += 1
+        else:
+            eligible.append({'ticker': code, 'company_name': name, 'pe_ttm': float(row['PE_TTM']),
+                             'pe_date': day, 'valuation_close': row['CLOSE_PRICE']})
+    save_json(output/'universe.json', {'data_date': day, 'source': '沪深交易所证券名单＋东方财富当日PE_TTM',
+                                     'mainboard_count': len(master), 'records': eligible, 'missing_pe': missing_pe})
+    print(f'{day}: 主板{len(master)}，剔除ST{st_count}，PE不符{rejected_pe}，PE缺失{len(missing_pe)}，待扫描{len(eligible)}', flush=True)
+    init_decoder()  # One V8 context, initialized before threads; decoding is serialized.
+    exclusions, errors, signals = Counter(), [], []
+
+    def scan(item):
+        try:
+            raw = raw_daily(item['ticker'], day, audit)
+            df, reason = prepare_bars(raw, day, previous)
+            if reason:
+                return None, reason, None
+            expected_close = float(item['valuation_close'])
+            if not math.isfinite(expected_close) or abs(float(df.Close.iloc[-1])-expected_close) > .011:
+                raise ValueError('新浪收盘价与东方财富同日原始收盘价不一致')
+            if volume_ratio(df) < RULES['volume_min']:
+                return None, '放量不足3倍', None
+            df = adjusted_daily(df, item['ticker'], day, audit)
+            result, reason = evaluate(df, day, previous)
+            return ({**item, **result} if result else None), reason, None
+        except Exception as exc:
+            return None, None, {'ticker': item['ticker'], 'company_name': item['company_name'], 'error': str(exc)[:400]}
+
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        tasks = [executor.submit(scan, item) for item in eligible]
+        for i, task in enumerate(as_completed(tasks), 1):
+            result, reason, error = task.result()
+            if error:
+                errors.append(error)
+            elif result:
+                signals.append(result)
+            else:
+                exclusions[reason] += 1
+            if i % 100 == 0 or i == len(tasks):
+                print(f'进度 {i}/{len(tasks)}：入选{len(signals)}，数据失败{len(errors)}', flush=True)
+    signals = rank_records(signals)
+    snapshot = {'module': MODULE, 'schema_version': 1, 'data_interval': '1d', 'data_date': day,
+                'previous_session': previous, 'run_time_cn': pd.Timestamp.now(tz='Asia/Shanghai').isoformat(),
+                'rules': RULES, 'master_count': len(master), 'excluded_st_count': st_count,
+                'excluded_pe_count': rejected_pe, 'missing_pe_count': len(missing_pe),
+                'stock_pool_count': len(eligible), 'evaluated_count': len(eligible)-len(errors),
+                'failure_count': len(errors), 'exclusion_counts': dict(exclusions),
+                'category_counts': dict(Counter(r['category'] for r in signals)),
+                'records': signals, 'failures': errors,
+                'coverage_note': 'PE使用目标日PE-TTM；ST按证券源名称剔除；不足251根日线及停牌/复牌首日不入选。',
+                'price_note': '新浪真实日线与后复权因子，统一归一至目标日原始报价；成交量不复权。'}
+    old_path = output/'history.json'
+    old = json.loads(old_path.read_text(encoding='utf-8')) if old_path.exists() else {}
+    history = [r for r in old.get('records', []) if r.get('data_date') != day]
+    history.extend(signals)
+    save_json(old_path, {'module': MODULE, 'schema_version': 1, 'records': sorted(history, key=lambda r: (r['data_date'], -r['rank']), reverse=True)})
+    save_json(output/'latest.json', snapshot)
+    print(json.dumps({k: snapshot[k] for k in ['data_date', 'stock_pool_count', 'evaluated_count', 'failure_count', 'category_counts', 'exclusion_counts']}, ensure_ascii=False), flush=True)
+    # Persist truthful partial data, but fail the job when coverage is materially incomplete.
+    if not eligible or len(errors)/len(eligible) > .05 or len(missing_pe)/len(master) > .05:
+        raise RuntimeError('底部爆量扫描覆盖不足95%，结果已标注实际失败，不能视作全市场完整结果')
+    return snapshot
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--as-of')
+    parser.add_argument('--output')
+    parser.add_argument('--workers', type=int, default=8)
+    args = parser.parse_args()
+    run(args.as_of, args.output, args.workers)

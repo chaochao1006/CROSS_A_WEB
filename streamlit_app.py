@@ -218,8 +218,75 @@ def render_st_limit_preview():
     st.info('等待首次 st-板 更新。旧版选股日与计算日不同的试跑结果不再展示，请运行 GitHub Actions 中的 Supertrend Monitor。')
 
 
+def render_bottom_volume():
+    st.title('底部爆量 股票监控')
+    st.caption('沪深主板 · 剔除ST · −20 ≤ PE-TTM ≤ 80 · 当日成交量 ≥ 此前20日均量的3倍')
+    if st.button('刷新数据', help='读取云端已生成的收盘结果；不会在网页内重新扫描。'):
+        st.rerun()
+    folder = DATA_DIR / 'bottom-volume'
+    snapshot = load_json(folder / 'latest.json')
+    if snapshot.get('module') != 'bottom-volume' or snapshot.get('schema_version') != 1:
+        st.info('等待首次底部爆量扫描。')
+        return
+    rows = snapshot.get('records', [])
+    counts = snapshot.get('category_counts', {})
+    st.caption(f"收盘日期：{snapshot.get('data_date')} · 更新于北京时间 {snapshot.get('run_time_cn', '')}")
+    cols = st.columns(5)
+    for col, (label, value) in zip(cols, [
+        ('PE筛选后股票池', snapshot.get('stock_pool_count', 0)), ('入选合计', len(rows)),
+        ('放量突破', counts.get('放量突破', 0)), ('低位放量异动', counts.get('低位放量异动', 0)),
+        ('放量转弱', counts.get('放量转弱', 0))]):
+        col.metric(label, value)
+    st.caption(f"主板{snapshot.get('master_count', 0)}只；剔除ST {snapshot.get('excluded_st_count', 0)}只；"
+               f"PE不符{snapshot.get('excluded_pe_count', 0)}只；PE缺失{snapshot.get('missing_pe_count', 0)}只。")
+    if snapshot.get('failure_count') or snapshot.get('missing_pe_count'):
+        st.warning(f"数据获取失败{snapshot.get('failure_count', 0)}只，PE缺失{snapshot.get('missing_pe_count', 0)}只；"
+                   '这些股票未参与结果，当前结果可能不完整。')
+    labels = {'rank': '优先序', 'ticker': '代码', 'company_name': '名称', 'category': '信号类型',
+              'data_date': '行情日期', 'close': '收盘价', 'change_pct': '当日涨跌幅(%)',
+              'pe_ttm': 'PE-TTM', 'volume_multiple20': '此前20日均量倍数', 'volume_label': '放量等级',
+              'low_position_pct': '此前250日位置(%)', 'box_amplitude_pct': '此前40日振幅(%)',
+              'ma20_change10_pct': 'MA20近10日变化(%)', 'box_high': '横盘上沿', 'box_low': '横盘下沿',
+              'close_position_pct': '当日收盘位置(%)'}
+
+    def show(records):
+        if not records:
+            st.info('该日期没有符合条件的股票。')
+            return
+        frame = pd.DataFrame(records).reindex(columns=list(labels)).rename(columns=labels)
+        numeric = frame.select_dtypes(include='number').columns.difference(['优先序'])
+        frame[numeric] = frame[numeric].round(2)
+        st.dataframe(frame, width='stretch', hide_index=True)
+
+    st.subheader('当日底部爆量记录')
+    show(rows)
+    st.caption('优先显示放量突破，其次为低位放量异动，最后为放量转弱；同类按放量倍数降序。'
+               '优先序仅为展示排序，不代表上涨概率，也不直接产生买入指令。')
+    with st.expander('历史触发记录'):
+        show(load_json(folder / 'history.json').get('records', []))
+    with st.expander('筛选规则与数据状态'):
+        st.write('低位：前一交易日收盘在此前250根日线最高/最低区间的底部35%以内。'
+                 '横盘：此前40根日线最高价/最低价−1不超过20%。'
+                 'MA20走平：前一交易日MA20相对10个交易日前变化在±3%内。以上三项均不包含信号当天。')
+        st.write('放量：当天成交量/此前20根日线均量≥3；3至不足4倍为大幅放量，4至不足5倍为爆量，5倍及以上为极端爆量。')
+        st.write('放量突破：收盘超过此前40日上沿，且收在当日振幅上方30%区域；一字K线收盘位置按100%处理。'
+                 '放量转弱：收盘跌破横盘下沿或当天跌幅达到3%。其余为低位放量异动。')
+        st.write(snapshot.get('coverage_note', ''))
+        st.write(snapshot.get('price_note', ''))
+        st.caption('每天与其他模块共用北京时间19:00的自动任务。历史记录按现有最近三个整年起点规则滚动保留；首次运行不追溯历史信号。')
+        if snapshot.get('exclusion_counts'):
+            st.dataframe(pd.DataFrame([{'未入选原因': key, '数量': value}
+                                       for key, value in snapshot['exclusion_counts'].items()]),
+                         hide_index=True, width='stretch')
+        if snapshot.get('failures'):
+            st.dataframe(pd.DataFrame(snapshot['failures']), hide_index=True, width='stretch')
+
+
 st.set_page_config(page_title='股票监控',page_icon='📈',layout='wide')
-module = st.sidebar.radio('监控模块', ['Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险', 'st-板'])
+module = st.sidebar.radio('监控模块', ['Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险', 'st-板', '底部爆量'])
+if module == '底部爆量':
+    render_bottom_volume()
+    st.stop()
 if module == 'st-板':
     render_st_limit_preview()
     st.stop()

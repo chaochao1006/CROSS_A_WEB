@@ -16,7 +16,7 @@ class RetentionTests(unittest.TestCase):
         self.assertEqual(keep_history(rows,date(2026,12,11)),rows[1:])
         self.assertEqual(keep_history(rows,date(2027,1,1)),rows[-1:])
 
-    def test_all_six_histories_pruned_without_touching_latest_signals(self):
+    def test_all_module_histories_pruned_without_touching_latest_signals(self):
         with tempfile.TemporaryDirectory() as folder:
             for name in HISTORY_FILES:
                 path=Path(folder)/name
@@ -24,7 +24,7 @@ class RetentionTests(unittest.TestCase):
                 path.write_text(json.dumps({'records':[{'data_date':'2023-12-31'},{'data_date':'2024-01-01'}]}),encoding='utf-8')
                 path.with_name('latest.json').write_text('unchanged',encoding='utf-8')
             removed=prune_saved_histories(folder,date(2027,1,1))
-            self.assertEqual(len(removed),6)
+            self.assertEqual(len(removed),len(HISTORY_FILES))
             self.assertTrue(all(n==1 for n in removed.values()))
             for name in HISTORY_FILES:
                 path=Path(folder)/name
