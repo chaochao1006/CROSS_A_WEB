@@ -8,8 +8,8 @@ import pandas as pd
 RULES = {
     'pe_min': -20, 'pe_max': 80, 'volume_min': 3,
     'low_lookback': 250, 'low_position_max': .35,
-    'box_lookback': 40, 'box_amplitude_max': .20,
-    'ma20_change_sessions': 10, 'ma20_change_abs_max': .03,
+    'box_lookback': 40, 'box_amplitude_max': .50,
+    'ma20_change_sessions': 10, 'ma20_change_abs_max': .05,
     'breakout_close_position_min': .70, 'weak_return_max': -.03,
 }
 
@@ -75,9 +75,9 @@ def evaluate(frame, day, previous_session):
     if position > RULES['low_position_max']:
         return None, '不在250日低位区域'
     if amplitude > RULES['box_amplitude_max']:
-        return None, '此前40日振幅超过20%'
+        return None, '此前40日振幅超过50%'
     if abs(slope) > RULES['ma20_change_abs_max']:
-        return None, 'MA20近10日变化超过±3%'
+        return None, 'MA20近10日变化超过±5%'
     change = float(today.Close / prior.Close.iloc[-1] - 1)
     close_position = float((today.Close-today.Low)/(today.High-today.Low)) if today.High > today.Low else 1.0
     if today.Close < box_low or change <= RULES['weak_return_max']:

@@ -57,10 +57,10 @@ class BottomVolumeTests(unittest.TestCase):
         frame.iloc[25, frame.columns.get_loc('High')] = 10.3
         self.assertIn('不在250日低位', evaluate(frame, '2026-12-14', '2026-12-11')[1])
         frame = self.bars()
-        frame.iloc[-10, frame.columns.get_loc('High')] = 13
+        frame.iloc[-10, frame.columns.get_loc('High')] = 16
         self.assertIn('振幅', evaluate(frame, '2026-12-14', '2026-12-11')[1])
         frame = self.bars()
-        frame.iloc[-11:-1, :4] = [10.9, 11., 10.8, 10.9]
+        frame.iloc[-11:-1, :4] = [11.5, 11.6, 11.4, 11.5]
         self.assertIn('MA20', evaluate(frame, '2026-12-14', '2026-12-11')[1])
 
     def test_categories_and_display_priority(self):
@@ -72,6 +72,17 @@ class BottomVolumeTests(unittest.TestCase):
         self.assertEqual(weak['volume_label'], '极端爆量')
         ordered = rank_records([{**r, 'ticker': code} for r, code in [(weak, '600001'), (unusual, '600002'), (breakout, '600003')]])
         self.assertEqual([r['ticker'] for r in ordered], ['600003', '600002', '600001'])
+
+    def test_relaxed_box_and_ma_limits_allow_previous_rejections(self):
+        frame = self.bars()
+        frame.iloc[-11:-1, :4] = [10.9, 11., 10.8, 10.9]
+        frame.iloc[-15, frame.columns.get_loc('High')] = 13.
+        row, reason = evaluate(frame, '2026-12-14', '2026-12-11')
+        self.assertIsNone(reason)
+        self.assertGreater(row['box_amplitude_pct'], 20)
+        self.assertLessEqual(row['box_amplitude_pct'], 50)
+        self.assertGreater(row['ma20_change10_pct'], 3)
+        self.assertLessEqual(row['ma20_change10_pct'], 5)
 
     def test_adjustment_keeps_real_dates_and_volume_and_ignores_future_factor(self):
         frame = self.bars()
