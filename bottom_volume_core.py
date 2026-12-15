@@ -6,12 +6,13 @@ import numpy as np
 import pandas as pd
 
 RULES = {
-    'pe_min': -50, 'pe_max': 100, 'market_cap_max_yuan': 80_000_000_000, 'volume_min': 3,
+    'pe_min': -100, 'pe_max': 100, 'market_cap_max_yuan': 80_000_000_000, 'volume_min': 3,
     'low_lookback': 250, 'low_position_max': .35,
-    'box_lookback': 40, 'box_amplitude_max': .20,
-    'ma20_change_sessions': 10, 'ma20_change_abs_max': .03,
+    'box_lookback': 40, 'box_amplitude_max': .25,
+    'ma20_change_sessions': 10, 'ma20_change_abs_max': .035,
     'breakout_close_position_min': .70, 'weak_return_max': -.03,
 }
+ALLOWED_CATEGORIES = ('放量突破', '低位放量异动')
 
 
 def is_mainboard(code):
@@ -83,13 +84,13 @@ def evaluate(frame, day, previous_session):
     if position > RULES['low_position_max']:
         return None, '不在250日低位区域'
     if amplitude > RULES['box_amplitude_max']:
-        return None, '此前40日振幅超过20%'
+        return None, '此前40日振幅超过25%'
     if abs(slope) > RULES['ma20_change_abs_max']:
-        return None, 'MA20近10日变化超过±3%'
+        return None, 'MA20近10日变化超过±3.5%'
     change = float(today.Close / prior.Close.iloc[-1] - 1)
     close_position = float((today.Close-today.Low)/(today.High-today.Low)) if today.High > today.Low else 1.0
     if today.Close < box_low or change <= RULES['weak_return_max']:
-        category = '放量转弱'
+        return None, '放量转弱，已排除'
     elif today.Close > box_high and close_position >= RULES['breakout_close_position_min']:
         category = '放量突破'
     else:
@@ -106,7 +107,7 @@ def evaluate(frame, day, previous_session):
 
 
 def rank_records(records):
-    priority = {'放量突破': 0, '低位放量异动': 1, '放量转弱': 2}
-    ordered = sorted(records, key=lambda r: (priority[r['category']], -r['volume_multiple20'],
+    priority = {'放量突破': 0, '低位放量异动': 1}
+    ordered = sorted((r for r in records if r.get('category') in ALLOWED_CATEGORIES), key=lambda r: (priority[r['category']], -r['volume_multiple20'],
                                             -r['close_position_pct'], r['ticker']))
     return [{**row, 'rank': i+1} for i, row in enumerate(ordered)]

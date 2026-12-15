@@ -13,7 +13,7 @@ import akshare as ak
 import pandas as pd
 import requests
 
-from bottom_volume_core import RULES, is_mainboard, valid_pe, valid_market_cap, prepare_bars, volume_ratio, evaluate, rank_records
+from bottom_volume_core import RULES, ALLOWED_CATEGORIES, is_mainboard, valid_pe, valid_market_cap, prepare_bars, volume_ratio, evaluate, rank_records
 from super_trend_core import a_trade_dates, session_context
 from run_monitor import DATA_DIR, save_json
 
@@ -236,7 +236,7 @@ def run(as_of=None, output=None, workers=8):
                 'price_note': '新浪真实日线与后复权因子，统一归一至目标日原始报价；成交量不复权。'}
     old_path = output/'history.json'
     old = json.loads(old_path.read_text(encoding='utf-8')) if old_path.exists() else {}
-    history = [r for r in old.get('records', []) if r.get('data_date') != day]
+    history = [r for r in old.get('records', []) if r.get('data_date') != day and r.get('category') in ALLOWED_CATEGORIES]
     history.extend(signals)
     save_json(old_path, {'module': MODULE, 'schema_version': 1, 'records': sorted(history, key=lambda r: (r['data_date'], -r['rank']), reverse=True)})
     save_json(output/'latest.json', snapshot)

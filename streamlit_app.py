@@ -220,7 +220,7 @@ def render_st_limit_preview():
 
 def render_bottom_volume():
     st.title('底部爆量 股票监控')
-    st.caption('沪深主板 · 剔除ST · −50 ≤ PE-TTM ≤ 100 · 总市值＜800亿元 · 当日成交量 ≥ 此前20日均量的3倍')
+    st.caption('沪深主板 · 剔除ST · −100 ≤ PE-TTM ≤ 100 · 总市值＜800亿元 · 当日成交量 ≥ 此前20日均量的3倍')
     if st.button('刷新数据', help='读取云端已生成的收盘结果；不会在网页内重新扫描。'):
         st.rerun()
     folder = DATA_DIR / 'bottom-volume'
@@ -228,14 +228,14 @@ def render_bottom_volume():
     if snapshot.get('module') != 'bottom-volume' or snapshot.get('schema_version') != 1:
         st.info('等待首次底部爆量扫描。')
         return
-    rows = snapshot.get('records', [])
-    counts = snapshot.get('category_counts', {})
+    allowed = ('放量突破', '低位放量异动')
+    rows = [r for r in snapshot.get('records', []) if r.get('category') in allowed]
+    counts = {category: sum(r['category'] == category for r in rows) for category in allowed}
     st.caption(f"收盘日期：{snapshot.get('data_date')} · 更新于北京时间 {snapshot.get('run_time_cn', '')}")
-    cols = st.columns(5)
+    cols = st.columns(4)
     for col, (label, value) in zip(cols, [
         ('PE及市值筛选后股票池', snapshot.get('stock_pool_count', 0)), ('入选合计', len(rows)),
-        ('放量突破', counts.get('放量突破', 0)), ('低位放量异动', counts.get('低位放量异动', 0)),
-        ('放量转弱', counts.get('放量转弱', 0))]):
+        ('放量突破', counts.get('放量突破', 0)), ('低位放量异动', counts.get('低位放量异动', 0))]):
         col.metric(label, value)
     st.caption(f"主板{snapshot.get('master_count', 0)}只；剔除ST {snapshot.get('excluded_st_count', 0)}只；"
                f"PE不符{snapshot.get('excluded_pe_count', 0)}只；PE缺失{snapshot.get('missing_pe_count', 0)}只；"
@@ -252,6 +252,7 @@ def render_bottom_volume():
               'close_position_pct': '当日收盘位置(%)'}
 
     def show(records):
+        records = [r for r in records if r.get('category') in allowed]
         if not records:
             st.info('该日期没有符合条件的股票。')
             return
@@ -262,17 +263,17 @@ def render_bottom_volume():
 
     st.subheader('当日底部爆量记录')
     show(rows)
-    st.caption('优先显示放量突破，其次为低位放量异动，最后为放量转弱；同类按放量倍数降序。'
+    st.caption('仅保留放量突破和低位放量异动；优先显示放量突破，同类按放量倍数降序。'
                '优先序仅为展示排序，不代表上涨概率，也不直接产生买入指令。')
     with st.expander('历史触发记录'):
         show(load_json(folder / 'history.json').get('records', []))
     with st.expander('筛选规则与数据状态'):
         st.write('低位：前一交易日收盘在此前250根日线最高/最低区间的底部35%以内。'
-                 '横盘：此前40根日线最高价/最低价−1不超过20%。'
-                 'MA20走平：前一交易日MA20相对10个交易日前变化在±3%内。以上三项均不包含信号当天。')
+                 '横盘：此前40根日线最高价/最低价−1不超过25%。'
+                 'MA20走平：前一交易日MA20相对10个交易日前变化在±3.5%内。以上三项均不包含信号当天。')
         st.write('放量：当天成交量/此前20根日线均量≥3；3至不足4倍为大幅放量，4至不足5倍为爆量，5倍及以上为极端爆量。')
         st.write('放量突破：收盘超过此前40日上沿，且收在当日振幅上方30%区域；一字K线收盘位置按100%处理。'
-                 '放量转弱：收盘跌破横盘下沿或当天跌幅达到3%。其余为低位放量异动。')
+                 '收盘跌破横盘下沿或当天跌幅达到3%的股票排除；其余未满足突破条件的归为低位放量异动。')
         st.write(snapshot.get('coverage_note', ''))
         st.write(snapshot.get('price_note', ''))
         st.caption('每天与其他模块共用北京时间19:00的自动任务。历史记录按现有最近三个整年起点规则滚动保留；首次运行不追溯历史信号。')

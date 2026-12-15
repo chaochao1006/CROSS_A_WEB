@@ -27,9 +27,9 @@ class BottomVolumeTests(unittest.TestCase):
             self.assertTrue(is_mainboard(code))
         for code in ['688001', '300001', '301001', '920001', '600001.HK', '200001']:
             self.assertFalse(is_mainboard(code))
-        for pe in [-50, -20, -1, 0, 80, 100]:
+        for pe in [-100, -50, -20, -1, 0, 80, 100]:
             self.assertTrue(valid_pe(pe))
-        for pe in [-50.01, 100.01, None, float('nan')]:
+        for pe in [-100.01, 100.01, None, float('nan')]:
             self.assertFalse(valid_pe(pe))
         for cap in [1, 79_999_999_999]:
             self.assertTrue(valid_market_cap(cap))
@@ -70,12 +70,13 @@ class BottomVolumeTests(unittest.TestCase):
     def test_categories_and_display_priority(self):
         breakout, _ = evaluate(self.bars(), '2026-12-14', '2026-12-11')
         unusual, _ = evaluate(self.bars(close=10.2, volume=400.), '2026-12-14', '2026-12-11')
-        weak, _ = evaluate(self.bars(close=9.6, volume=600.), '2026-12-14', '2026-12-11')
+        weak, reason = evaluate(self.bars(close=9.6, volume=600.), '2026-12-14', '2026-12-11')
         self.assertEqual(unusual['category'], '低位放量异动')
-        self.assertEqual(weak['category'], '放量转弱')
-        self.assertEqual(weak['volume_label'], '极端爆量')
+        self.assertIsNone(weak)
+        self.assertEqual(reason, '放量转弱，已排除')
+        weak = {**unusual, 'category': '放量转弱'}
         ordered = rank_records([{**r, 'ticker': code} for r, code in [(weak, '600001'), (unusual, '600002'), (breakout, '600003')]])
-        self.assertEqual([r['ticker'] for r in ordered], ['600003', '600002', '600001'])
+        self.assertEqual([r['ticker'] for r in ordered], ['600003', '600002'])
 
     def test_restored_limits_reject_wide_box_and_sloping_ma(self):
         frame = self.bars()
@@ -83,9 +84,20 @@ class BottomVolumeTests(unittest.TestCase):
         frame.iloc[-15, frame.columns.get_loc('High')] = 13.
         row, reason = evaluate(frame, '2026-12-14', '2026-12-11')
         self.assertIsNone(row)
-        self.assertEqual(reason, '此前40日振幅超过20%')
+        self.assertEqual(reason, '此前40日振幅超过25%')
         frame.iloc[-15, frame.columns.get_loc('High')] = 10.3
-        self.assertEqual(evaluate(frame, '2026-12-14', '2026-12-11')[1], 'MA20近10日变化超过±3%')
+        self.assertEqual(evaluate(frame, '2026-12-14', '2026-12-11')[1], 'MA20近10日变化超过±3.5%')
+
+    def test_new_limits_accept_box_below25_and_ma_below3point5(self):
+        frame = self.bars()
+        frame.iloc[-11:-1, :4] = [10.68, 10.8, 10.6, 10.68]
+        frame.iloc[-15, frame.columns.get_loc('High')] = 12.2
+        row, reason = evaluate(frame, '2026-12-14', '2026-12-11')
+        self.assertIsNone(reason)
+        self.assertGreater(row['box_amplitude_pct'], 20)
+        self.assertLessEqual(row['box_amplitude_pct'], 25)
+        self.assertGreater(row['ma20_change10_pct'], 3)
+        self.assertLessEqual(row['ma20_change10_pct'], 3.5)
 
     def test_adjustment_keeps_real_dates_and_volume_and_ignores_future_factor(self):
         frame = self.bars()
@@ -118,16 +130,20 @@ class BottomVolumeTests(unittest.TestCase):
         row, _ = evaluate(self.bars(), '2026-12-14', '2026-12-11')
         row = {**row, 'ticker': '600001', 'company_name': '测试', 'pe_ttm': -10, 'rank': 1}
         snapshot = {'module': 'bottom-volume', 'schema_version': 1, 'data_date': '2026-12-14',
-                    'stock_pool_count': 20, 'failure_count': 1, 'records': [row],
+                    'stock_pool_count': 20, 'failure_count': 1,
+                    'records': [row, {**row, 'ticker': '600002', 'category': '放量转弱'}],
                     'category_counts': {'放量突破': 1}}
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'SUPER_TREND_DATA_DIR': folder}):
             target = Path(folder)/'bottom-volume'
             target.mkdir()
             (target/'latest.json').write_text(json.dumps(snapshot), encoding='utf-8')
+            (target/'history.json').write_text(json.dumps({'records': snapshot['records']}), encoding='utf-8')
             app = AppTest.from_file(str(Path(__file__).resolve().parents[1]/'streamlit_app.py')).run(timeout=15)
             app.sidebar.radio[0].set_value('底部爆量').run(timeout=15)
             self.assertFalse(app.exception)
             self.assertEqual(app.title[0].value, '底部爆量 股票监控')
             self.assertIn('2026-12-14', app.caption[1].value)
             self.assertEqual(app.dataframe[0].value['代码'].tolist(), ['600001'])
+            self.assertEqual(app.dataframe[1].value['代码'].tolist(), ['600001'])
+            self.assertEqual(len(app.metric), 4)
             self.assertIn('获取失败1只', app.warning[0].value)
