@@ -2,8 +2,8 @@ name: Supertrend Monitor
 
 on:
   schedule:
-    # 10:17 UTC = 18:17 Beijing time, after A-share and HK closes.
-    - cron: "17 10 * * 1-5"
+    # 11:00 UTC = 19:00 Beijing time; the calendar step skips A-share holidays.
+    - cron: "0 11 * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -34,11 +34,32 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Check A-share trading day for scheduled runs
+        id: market_day
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          python - <<'PY'
+          import os
+          import pandas as pd
+          from super_trend_core import a_trade_dates
+
+          today = pd.Timestamp.now(tz='Asia/Shanghai').normalize().tz_localize(None)
+          dates = a_trade_dates()
+          if dates[-1] < today:
+              raise RuntimeError('A-share trading calendar does not cover today')
+          is_open = today in dates
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write(f'is_open={str(is_open).lower()}\n')
+          print(f'Beijing date {today.date()}: trading day={is_open}')
+          PY
+
       - name: Verify monitor calculation
         id: verify
+        if: ${{ github.event_name != 'schedule' || steps.market_day.outputs.is_open == 'true' }}
         run: python -m unittest discover -s tests -v
 
       - name: Run Supertrend and SMC monitors
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
         timeout-minutes: 45
         run: python run_monitor.py
 
@@ -58,11 +79,11 @@ jobs:
         run: python run_smc_selected.py
 
       - name: Prune event histories by calendar year
-        if: ${{ always() && !cancelled() }}
+        if: ${{ always() && !cancelled() && (github.event_name != 'schedule' || steps.market_day.outputs.is_open == 'true') }}
         run: python history_retention.py
 
       - name: Commit updated data
-        if: ${{ always() && !cancelled() }}
+        if: ${{ always() && !cancelled() && (github.event_name != 'schedule' || steps.market_day.outputs.is_open == 'true') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -20,7 +20,7 @@
 
 沿用日线 Wilder ATR(10) × 3，仅监控买入。T 日新买入信号计划在下一交易日开盘执行；当日名单另行检查 T−1、T−2、T−3 的历史买入，不补发指令。离池后继续跟踪5个交易日：退出首日为第1天，第6天移除；再次入池重置计时，周末和休市日不计数。历史期重建使用包含T日的最近6个交易日名单，保证5日跟踪完整。
 
-`python st_limit_monitor.py` 自动选择已完成收盘且预留15分钟数据落地时间的A股交易日。与其他模块同属 `Supertrend Monitor` 工作流，每个工作日北京时间18:17启动。周末和休市日沿用最近交易日；同日重跑按股票和信号日期去重。结果输出 `data/st-limit/latest.json`、`history.json`，云端统一提交，网页展示行情日期及生成时间。正常行情覆盖不足90%会报告失败，异常股票不显示正常买入信号。
+`python st_limit_monitor.py` 自动选择已完成收盘且预留15分钟数据落地时间的A股交易日。与其他模块同属 `Supertrend Monitor` 工作流，每个A股交易日北京时间19:00计划启动（GitHub Actions按工作日触发，休市日通过交易日历检查后跳过；手动运行仍可刷新最近已收盘交易日）。周末和休市日沿用最近交易日；同日重跑按股票和信号日期去重。结果输出 `data/st-limit/latest.json`、`history.json`，云端统一提交，网页展示行情日期及生成时间。正常行情覆盖不足90%会报告失败，异常股票不显示正常买入信号。
 
 `python st_limit_monitor.py --as-of 2026-11-26` 可按相同的新规则历史试跑，输出 `trial-日期.json` 和 `trial.json`，不覆盖每日结果。网页优先读取每日结果，仅在没有有效每日结果时显示新版历史试跑；旧版错位日期结果不再显示。复用2016年起或上市起的日线算法，并截断至指定日期。历史入池逐条与不复权收盘价及最高价核验；原始返回和价格缓存放在被Git忽略的 `data/st-limit/audit-日期/`。
 
@@ -51,7 +51,7 @@ python -m streamlit run streamlit_app.py
 
 ## 自动更新
 
-GitHub Actions 的 **Supertrend Monitor** 每个工作日北京时间18:17运行，A股和港股均已收盘；支持 `Run workflow` 手动刷新。
+GitHub Actions 的 **Supertrend Monitor** 每个A股交易日北京时间19:00计划运行，A股和港股均已收盘；自动运行会跳过A股休市日；支持 `Run workflow` 手动刷新。
 推送代码后，手动运行一次该工作流，网页读取新的 `data/latest.json` 和 `data/history.json`。
 网页的刷新按钮只重新读取快照，不能替代后台行情更新。
 
