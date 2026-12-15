@@ -147,15 +147,17 @@ def adjusted_daily(df, code, day, audit):
     return result
 
 
-def run(as_of=None, output=None, workers=8):
+def run(as_of=None, output=None, workers=8, *, require_low=True):
+    module = MODULE if require_low else 'sideways-volume'
     day = as_of or session_context('A')[0]
     calendar = a_trade_dates()
     stamp = pd.Timestamp(day)
     if stamp not in calendar or stamp > pd.Timestamp(session_context('A')[0]):
         raise ValueError('只能扫描已收盘的A股交易日')
     previous = calendar[calendar.get_loc(stamp)-1].date().isoformat()
-    output = Path(output or DATA_DIR/MODULE)
-    audit = output/'audit'
+    output = Path(output or DATA_DIR/module)
+    # Both modules use the identical universe and dated sources; reuse the same cache.
+    audit = output/'audit' if require_low else DATA_DIR/MODULE/'audit'
     audit.mkdir(parents=True, exist_ok=True)
     master = mainboard_master(day, audit)
     valuations = dated_valuations(day, audit)
@@ -186,7 +188,8 @@ def run(as_of=None, output=None, workers=8):
                              'total_market_cap': float(row['TOTAL_MARKET_CAP']),
                              'market_cap_yi': float(row['TOTAL_MARKET_CAP'])/1e8, 'market_cap_date': day})
     save_json(output/'universe.json', {'data_date': day, 'source': '沪深交易所证券名单＋东方财富当日PE_TTM及TOTAL_MARKET_CAP（元）',
-                                     'rules': RULES, 'mainboard_count': len(master), 'records': eligible,
+                                     'rules': RULES, 'low_filter_enabled': require_low,
+                                     'mainboard_count': len(master), 'records': eligible,
                                      'missing_pe': missing_pe, 'missing_market_cap': missing_cap})
     print(f'{day}: 主板{len(master)}，剔除ST{st_count}，PE不符{rejected_pe}，PE缺失{len(missing_pe)}，'
           f'市值不符{rejected_cap}，市值缺失{len(missing_cap)}，待扫描{len(eligible)}', flush=True)
@@ -205,7 +208,7 @@ def run(as_of=None, output=None, workers=8):
             if volume_ratio(df) < RULES['volume_min']:
                 return None, '放量不足3倍', None
             df = adjusted_daily(df, item['ticker'], day, audit)
-            result, reason = evaluate(df, day, previous)
+            result, reason = evaluate(df, day, previous, require_low=require_low)
             return ({**item, **result} if result else None), reason, None
         except Exception as exc:
             return None, None, {'ticker': item['ticker'], 'company_name': item['company_name'], 'error': str(exc)[:400]}
@@ -223,7 +226,8 @@ def run(as_of=None, output=None, workers=8):
             if i % 100 == 0 or i == len(tasks):
                 print(f'进度 {i}/{len(tasks)}：入选{len(signals)}，数据失败{len(errors)}', flush=True)
     signals = rank_records(signals)
-    snapshot = {'module': MODULE, 'schema_version': 1, 'data_interval': '1d', 'data_date': day,
+    snapshot = {'module': module, 'schema_version': 1, 'data_interval': '1d', 'data_date': day,
+                'low_filter_enabled': require_low,
                 'previous_session': previous, 'run_time_cn': pd.Timestamp.now(tz='Asia/Shanghai').isoformat(),
                 'rules': RULES, 'master_count': len(master), 'excluded_st_count': st_count,
                 'excluded_pe_count': rejected_pe, 'missing_pe_count': len(missing_pe),
@@ -238,12 +242,12 @@ def run(as_of=None, output=None, workers=8):
     old = json.loads(old_path.read_text(encoding='utf-8')) if old_path.exists() else {}
     history = [r for r in old.get('records', []) if r.get('data_date') != day and r.get('category') in ALLOWED_CATEGORIES]
     history.extend(signals)
-    save_json(old_path, {'module': MODULE, 'schema_version': 1, 'records': sorted(history, key=lambda r: (r['data_date'], -r['rank']), reverse=True)})
+    save_json(old_path, {'module': module, 'schema_version': 1, 'records': sorted(history, key=lambda r: (r['data_date'], -r['rank']), reverse=True)})
     save_json(output/'latest.json', snapshot)
     print(json.dumps({k: snapshot[k] for k in ['data_date', 'stock_pool_count', 'evaluated_count', 'failure_count', 'category_counts', 'exclusion_counts']}, ensure_ascii=False), flush=True)
     # Persist truthful partial data, but fail the job when coverage is materially incomplete.
     if not eligible or len(errors)/len(eligible) > .05 or (len(missing_pe)+len(missing_cap))/len(master) > .05:
-        raise RuntimeError('底部爆量扫描覆盖不足95%，结果已标注实际失败，不能视作全市场完整结果')
+        raise RuntimeError(f'{module}扫描覆盖不足95%，结果已标注实际失败，不能视作全市场完整结果')
     return snapshot
 
 

@@ -218,15 +218,15 @@ def render_st_limit_preview():
     st.info('等待首次 st-板 更新。旧版选股日与计算日不同的试跑结果不再展示，请运行 GitHub Actions 中的 Supertrend Monitor。')
 
 
-def render_bottom_volume():
-    st.title('底部爆量 股票监控')
+def render_bottom_volume(module='bottom-volume', title='底部爆量', require_low=True):
+    st.title(f'{title} 股票监控')
     st.caption('沪深主板 · 剔除ST · −200 ≤ PE-TTM ≤ 200 · 总市值＜800亿元 · 当日成交量 ≥ 此前20日均量的3倍')
     if st.button('刷新数据', help='读取云端已生成的收盘结果；不会在网页内重新扫描。'):
         st.rerun()
-    folder = DATA_DIR / 'bottom-volume'
+    folder = DATA_DIR / module
     snapshot = load_json(folder / 'latest.json')
-    if snapshot.get('module') != 'bottom-volume' or snapshot.get('schema_version') != 1:
-        st.info('等待首次底部爆量扫描。')
+    if snapshot.get('module') != module or snapshot.get('schema_version') != 1:
+        st.info(f'等待首次{title}扫描。')
         return
     allowed = ('放量突破', '低位放量异动')
     rows = [r for r in snapshot.get('records', []) if r.get('category') in allowed]
@@ -261,16 +261,19 @@ def render_bottom_volume():
         frame[numeric] = frame[numeric].round(2)
         st.dataframe(frame, width='stretch', hide_index=True)
 
-    st.subheader('当日底部爆量记录')
+    st.subheader(f'当日{title}记录')
     show(rows)
     st.caption('仅保留放量突破和低位放量异动；优先显示放量突破，同类按放量倍数降序。'
                '优先序仅为展示排序，不代表上涨概率，也不直接产生买入指令。')
     with st.expander('历史触发记录'):
         show(load_json(folder / 'history.json').get('records', []))
     with st.expander('筛选规则与数据状态'):
-        st.write('低位：前一交易日收盘在此前250根日线最高/最低区间的底部35%以内。'
-                 '横盘：此前40根日线最高价/最低价−1不超过25%。'
-                 'MA20走平：前一交易日MA20相对10个交易日前变化在±3.5%内。以上三项均不包含信号当天。')
+        if require_low:
+            st.write('低位：前一交易日收盘在此前250根日线最高/最低区间的底部35%以内。')
+        else:
+            st.write('横盘爆量与底部爆量的唯一区别是取消低位35%筛选；此前250日位置仅供参考，不参与筛选。分类名称沿用底部爆量。')
+        st.write('横盘：此前40根日线最高价/最低价−1不超过25%。'
+                 'MA20走平：前一交易日MA20相对10个交易日前变化在±3.5%内。计算基线不包含信号当天。')
         st.write('放量：当天成交量/此前20根日线均量≥3；3至不足4倍为大幅放量，4至不足5倍为爆量，5倍及以上为极端爆量。')
         st.write('放量突破：收盘超过此前40日上沿，且收在当日振幅上方30%区域；一字K线收盘位置按100%处理。'
                  '收盘跌破横盘下沿或当天跌幅达到3%的股票排除；其余未满足突破条件的归为低位放量异动。')
@@ -286,7 +289,10 @@ def render_bottom_volume():
 
 
 st.set_page_config(page_title='股票监控',page_icon='📈',layout='wide')
-module = st.sidebar.radio('监控模块', ['Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险', 'st-板', '底部爆量'])
+module = st.sidebar.radio('监控模块', ['Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险', 'st-板', '底部爆量', '横盘爆量'])
+if module == '横盘爆量':
+    render_bottom_volume('sideways-volume', '横盘爆量', require_low=False)
+    st.stop()
 if module == '底部爆量':
     render_bottom_volume()
     st.stop()

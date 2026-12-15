@@ -1,4 +1,6 @@
 import json
+import contextlib
+import io
 import os
 from pathlib import Path
 import tempfile
@@ -8,8 +10,9 @@ from unittest.mock import patch
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
-from bottom_volume_core import evaluate, is_mainboard, valid_pe, valid_market_cap, rank_records
+from bottom_volume_core import RULES, evaluate, is_mainboard, valid_pe, valid_market_cap, rank_records
 from bottom_volume_monitor import adjusted_daily, dated_valuations
+import bottom_volume_monitor as monitor
 
 
 class BottomVolumeTests(unittest.TestCase):
@@ -98,6 +101,67 @@ class BottomVolumeTests(unittest.TestCase):
         self.assertLessEqual(row['box_amplitude_pct'], 25)
         self.assertGreater(row['ma20_change10_pct'], 3)
         self.assertLessEqual(row['ma20_change10_pct'], 3.5)
+
+    def test_sideways_disables_only_low_filter_without_mutating_parameters(self):
+        frame = self.bars()
+        frame.iloc[25, frame.columns.get_loc('High')] = 10.3
+        before = dict(RULES)
+        self.assertEqual(evaluate(frame, '2026-12-14', '2026-12-11')[1], '不在250日低位区域')
+        row, reason = evaluate(frame, '2026-12-14', '2026-12-11', require_low=False)
+        self.assertIsNone(reason)
+        self.assertEqual(row['category'], '放量突破')
+        frame.iloc[-1, frame.columns.get_loc('Volume')] = 299
+        self.assertEqual(evaluate(frame, '2026-12-14', '2026-12-11', require_low=False)[1], '放量不足3倍')
+        self.assertEqual(RULES, before)
+        low = self.bars()
+        self.assertEqual(evaluate(low, '2026-12-14', '2026-12-11'),
+                         evaluate(low, '2026-12-14', '2026-12-11', require_low=False))
+
+    def test_module_runs_save_separate_snapshots_and_histories(self):
+        frame = self.bars()
+        frame.iloc[25, frame.columns.get_loc('High')] = 10.3
+        values = {'600001': {'SECURITY_NAME_ABBR': '测试', 'PE_TTM': 20,
+                            'TOTAL_MARKET_CAP': 1e9, 'CLOSE_PRICE': 11.}}
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(monitor, 'DATA_DIR', Path(folder)), \
+                patch.object(monitor, 'mainboard_master', return_value={'600001': '测试'}), \
+                patch.object(monitor, 'dated_valuations', return_value=values), \
+                patch.object(monitor, 'session_context', return_value=('2026-12-14', '2026-12-15')), \
+                patch.object(monitor, 'a_trade_dates', return_value=frame.index), \
+                patch.object(monitor, 'init_decoder'), \
+                patch.object(monitor, 'raw_daily', return_value=frame), \
+                patch.object(monitor, 'adjusted_daily', return_value=frame):
+            bottom = monitor.run('2026-12-14')
+            baseline = (Path(folder)/'bottom-volume/latest.json').read_bytes()
+            sideways = monitor.run('2026-12-14', require_low=False)
+            monitor.run('2026-12-14', require_low=False)
+            self.assertEqual(bottom['records'], [])
+            self.assertEqual(len(sideways['records']), 1)
+            self.assertEqual(sideways['module'], 'sideways-volume')
+            self.assertFalse(sideways['low_filter_enabled'])
+            self.assertEqual(sideways['rules'], bottom['rules'])
+            self.assertEqual((Path(folder)/'bottom-volume/latest.json').read_bytes(), baseline)
+            history = json.loads((Path(folder)/'sideways-volume/history.json').read_text(encoding='utf-8'))
+            self.assertEqual(history['module'], 'sideways-volume')
+            self.assertEqual(len(history['records']), 1)
+
+    def test_sideways_dashboard_has_own_data_and_no_low_requirement(self):
+        row, _ = evaluate(self.bars(), '2026-12-14', '2026-12-11')
+        row = {**row, 'ticker': '600001', 'company_name': '横盘测试', 'rank': 1}
+        snapshot = {'module': 'sideways-volume', 'schema_version': 1, 'data_date': '2026-12-14',
+                    'low_filter_enabled': False, 'records': [row]}
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'SUPER_TREND_DATA_DIR': folder}):
+            target = Path(folder)/'sideways-volume'
+            target.mkdir()
+            (target/'latest.json').write_text(json.dumps(snapshot), encoding='utf-8')
+            app = AppTest.from_file(str(Path(__file__).resolve().parents[1]/'streamlit_app.py')).run(timeout=15)
+            app.sidebar.radio[0].set_value('横盘爆量').run(timeout=15)
+            self.assertFalse(app.exception)
+            self.assertEqual(app.title[0].value, '横盘爆量 股票监控')
+            self.assertEqual(app.dataframe[0].value['名称'].tolist(), ['横盘测试'])
+            self.assertTrue(any('取消低位35%筛选' in x.value for x in app.markdown))
+            app.sidebar.radio[0].set_value('底部爆量').run(timeout=15)
+            self.assertIn('等待首次底部爆量扫描', app.info[0].value)
 
     def test_adjustment_keeps_real_dates_and_volume_and_ignores_future_factor(self):
         frame = self.bars()

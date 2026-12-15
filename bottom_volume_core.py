@@ -65,7 +65,7 @@ def volume_ratio(frame):
     return float(frame.Volume.iloc[-1] / frame.Volume.iloc[-21:-1].mean())
 
 
-def evaluate(frame, day, previous_session):
+def evaluate(frame, day, previous_session, *, require_low=True):
     df, reason = prepare_bars(frame, day, previous_session)
     if reason:
         return None, reason
@@ -81,7 +81,7 @@ def evaluate(frame, day, previous_session):
     amplitude = box_high / box_low - 1
     ma = prior.Close.rolling(20).mean()
     slope = float(ma.iloc[-1] / ma.iloc[-11] - 1)
-    if position > RULES['low_position_max']:
+    if require_low and position > RULES['low_position_max']:
         return None, '不在250日低位区域'
     if amplitude > RULES['box_amplitude_max']:
         return None, '此前40日振幅超过25%'

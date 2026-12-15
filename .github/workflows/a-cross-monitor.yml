@@ -16,7 +16,7 @@ concurrency:
 jobs:
   run-monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 285
 
     steps:
       - name: Checkout
@@ -78,6 +78,11 @@ jobs:
         timeout-minutes: 40
         run: python bottom_volume_monitor.py
 
+      - name: Run sideways-volume mainboard monitor
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        timeout-minutes: 40
+        run: python sideways_volume_monitor.py
+
       - name: Run Supertrend and SMC for the selected watchlist
         if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
         timeout-minutes: 100
@@ -95,6 +100,9 @@ jobs:
           git add data/latest.json data/history.json
           if [ -f data/bottom-volume/latest.json ] && [ -f data/bottom-volume/history.json ]; then
             git add data/bottom-volume/latest.json data/bottom-volume/history.json data/bottom-volume/universe.json
+          fi
+          if [ -f data/sideways-volume/latest.json ] && [ -f data/sideways-volume/history.json ]; then
+            git add data/sideways-volume/latest.json data/sideways-volume/history.json data/sideways-volume/universe.json
           fi
           if [ -f data/st-limit/latest.json ] && [ -f data/st-limit/history.json ]; then
             git add data/st-limit/latest.json data/st-limit/history.json
