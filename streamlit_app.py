@@ -220,7 +220,7 @@ def render_st_limit_preview():
 
 def render_bottom_volume():
     st.title('底部爆量 股票监控')
-    st.caption('沪深主板 · 剔除ST · −20 ≤ PE-TTM ≤ 80 · 当日成交量 ≥ 此前20日均量的3倍')
+    st.caption('沪深主板 · 剔除ST · −50 ≤ PE-TTM ≤ 100 · 总市值＜800亿元 · 当日成交量 ≥ 此前20日均量的3倍')
     if st.button('刷新数据', help='读取云端已生成的收盘结果；不会在网页内重新扫描。'):
         st.rerun()
     folder = DATA_DIR / 'bottom-volume'
@@ -233,18 +233,20 @@ def render_bottom_volume():
     st.caption(f"收盘日期：{snapshot.get('data_date')} · 更新于北京时间 {snapshot.get('run_time_cn', '')}")
     cols = st.columns(5)
     for col, (label, value) in zip(cols, [
-        ('PE筛选后股票池', snapshot.get('stock_pool_count', 0)), ('入选合计', len(rows)),
+        ('PE及市值筛选后股票池', snapshot.get('stock_pool_count', 0)), ('入选合计', len(rows)),
         ('放量突破', counts.get('放量突破', 0)), ('低位放量异动', counts.get('低位放量异动', 0)),
         ('放量转弱', counts.get('放量转弱', 0))]):
         col.metric(label, value)
     st.caption(f"主板{snapshot.get('master_count', 0)}只；剔除ST {snapshot.get('excluded_st_count', 0)}只；"
-               f"PE不符{snapshot.get('excluded_pe_count', 0)}只；PE缺失{snapshot.get('missing_pe_count', 0)}只。")
-    if snapshot.get('failure_count') or snapshot.get('missing_pe_count'):
+               f"PE不符{snapshot.get('excluded_pe_count', 0)}只；PE缺失{snapshot.get('missing_pe_count', 0)}只；"
+               f"总市值不符{snapshot.get('excluded_market_cap_count', 0)}只；市值缺失{snapshot.get('missing_market_cap_count', 0)}只。")
+    if snapshot.get('failure_count') or snapshot.get('missing_pe_count') or snapshot.get('missing_market_cap_count'):
         st.warning(f"数据获取失败{snapshot.get('failure_count', 0)}只，PE缺失{snapshot.get('missing_pe_count', 0)}只；"
-                   '这些股票未参与结果，当前结果可能不完整。')
+                   f"市值缺失{snapshot.get('missing_market_cap_count', 0)}只；这些股票未参与结果，当前结果可能不完整。")
     labels = {'rank': '优先序', 'ticker': '代码', 'company_name': '名称', 'category': '信号类型',
               'data_date': '行情日期', 'close': '收盘价', 'change_pct': '当日涨跌幅(%)',
-              'pe_ttm': 'PE-TTM', 'volume_multiple20': '此前20日均量倍数', 'volume_label': '放量等级',
+              'pe_ttm': 'PE-TTM', 'market_cap_yi': '总市值(亿元)',
+              'volume_multiple20': '此前20日均量倍数', 'volume_label': '放量等级',
               'low_position_pct': '此前250日位置(%)', 'box_amplitude_pct': '此前40日振幅(%)',
               'ma20_change10_pct': 'MA20近10日变化(%)', 'box_high': '横盘上沿', 'box_low': '横盘下沿',
               'close_position_pct': '当日收盘位置(%)'}
@@ -266,8 +268,8 @@ def render_bottom_volume():
         show(load_json(folder / 'history.json').get('records', []))
     with st.expander('筛选规则与数据状态'):
         st.write('低位：前一交易日收盘在此前250根日线最高/最低区间的底部35%以内。'
-                 '横盘：此前40根日线最高价/最低价−1不超过50%。'
-                 'MA20走平：前一交易日MA20相对10个交易日前变化在±5%内。以上三项均不包含信号当天。')
+                 '横盘：此前40根日线最高价/最低价−1不超过20%。'
+                 'MA20走平：前一交易日MA20相对10个交易日前变化在±3%内。以上三项均不包含信号当天。')
         st.write('放量：当天成交量/此前20根日线均量≥3；3至不足4倍为大幅放量，4至不足5倍为爆量，5倍及以上为极端爆量。')
         st.write('放量突破：收盘超过此前40日上沿，且收在当日振幅上方30%区域；一字K线收盘位置按100%处理。'
                  '放量转弱：收盘跌破横盘下沿或当天跌幅达到3%。其余为低位放量异动。')

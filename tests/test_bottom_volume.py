@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pandas as pd
 from streamlit.testing.v1 import AppTest
 
-from bottom_volume_core import evaluate, is_mainboard, valid_pe, rank_records
+from bottom_volume_core import evaluate, is_mainboard, valid_pe, valid_market_cap, rank_records
 from bottom_volume_monitor import adjusted_daily, dated_valuations
 
 
@@ -27,10 +27,14 @@ class BottomVolumeTests(unittest.TestCase):
             self.assertTrue(is_mainboard(code))
         for code in ['688001', '300001', '301001', '920001', '600001.HK', '200001']:
             self.assertFalse(is_mainboard(code))
-        for pe in [-20, -1, 0, 80]:
+        for pe in [-50, -20, -1, 0, 80, 100]:
             self.assertTrue(valid_pe(pe))
-        for pe in [-20.01, 80.01, None, float('nan')]:
+        for pe in [-50.01, 100.01, None, float('nan')]:
             self.assertFalse(valid_pe(pe))
+        for cap in [1, 79_999_999_999]:
+            self.assertTrue(valid_market_cap(cap))
+        for cap in [80_000_000_000, 80_000_000_001, 0, -1, None, float('nan')]:
+            self.assertFalse(valid_market_cap(cap))
 
     def test_excludes_today_from_volume_and_consolidation_and_ignores_future(self):
         frame = self.bars()
@@ -73,16 +77,15 @@ class BottomVolumeTests(unittest.TestCase):
         ordered = rank_records([{**r, 'ticker': code} for r, code in [(weak, '600001'), (unusual, '600002'), (breakout, '600003')]])
         self.assertEqual([r['ticker'] for r in ordered], ['600003', '600002', '600001'])
 
-    def test_relaxed_box_and_ma_limits_allow_previous_rejections(self):
+    def test_restored_limits_reject_wide_box_and_sloping_ma(self):
         frame = self.bars()
         frame.iloc[-11:-1, :4] = [10.9, 11., 10.8, 10.9]
         frame.iloc[-15, frame.columns.get_loc('High')] = 13.
         row, reason = evaluate(frame, '2026-12-14', '2026-12-11')
-        self.assertIsNone(reason)
-        self.assertGreater(row['box_amplitude_pct'], 20)
-        self.assertLessEqual(row['box_amplitude_pct'], 50)
-        self.assertGreater(row['ma20_change10_pct'], 3)
-        self.assertLessEqual(row['ma20_change10_pct'], 5)
+        self.assertIsNone(row)
+        self.assertEqual(reason, '此前40日振幅超过20%')
+        frame.iloc[-15, frame.columns.get_loc('High')] = 10.3
+        self.assertEqual(evaluate(frame, '2026-12-14', '2026-12-11')[1], 'MA20近10日变化超过±3%')
 
     def test_adjustment_keeps_real_dates_and_volume_and_ignores_future_factor(self):
         frame = self.bars()
@@ -106,7 +109,7 @@ class BottomVolumeTests(unittest.TestCase):
                     'pages': 1, 'count': 5582, 'data': []}}
                 with self.assertRaisesRegex(ValueError, '不完整'):
                     dated_valuations('2026-12-14', Path(folder))
-            path = Path(folder)/'valuations-2026-12-14.json'
+            path = Path(folder)/'valuations-cap-2026-12-14.json'
             path.write_text(json.dumps([{'SECURITY_CODE': '600001', 'TRADE_DATE': '2026-12-15'}]), encoding='utf-8')
             with self.assertRaisesRegex(ValueError, '日期不符'):
                 dated_valuations('2026-12-14', Path(folder))

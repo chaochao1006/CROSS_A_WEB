@@ -13,7 +13,7 @@ import akshare as ak
 import pandas as pd
 import requests
 
-from bottom_volume_core import RULES, is_mainboard, valid_pe, prepare_bars, volume_ratio, evaluate, rank_records
+from bottom_volume_core import RULES, is_mainboard, valid_pe, valid_market_cap, prepare_bars, volume_ratio, evaluate, rank_records
 from super_trend_core import a_trade_dates, session_context
 from run_monitor import DATA_DIR, save_json
 
@@ -40,14 +40,14 @@ def request(url, **kwargs):
 
 
 def dated_valuations(day, audit):
-    path = audit / f'valuations-{day}.json'
+    path = audit / f'valuations-cap-{day}.json'
     if path.exists():
         rows = json.loads(path.read_text(encoding='utf-8'))
     else:
         rows, page, pages, count = [], 1, 1, 0
         while page <= pages:
             params = {'reportName': 'RPT_VALUEANALYSIS_DET',
-                      'columns': 'SECURITY_CODE,SECURITY_NAME_ABBR,TRADE_DATE,PE_TTM,CLOSE_PRICE',
+                      'columns': 'SECURITY_CODE,SECURITY_NAME_ABBR,TRADE_DATE,PE_TTM,CLOSE_PRICE,TOTAL_MARKET_CAP',
                       'filter': f"(TRADE_DATE='{day}')", 'pageSize': 5000, 'pageNumber': page,
                       'sortColumns': 'SECURITY_CODE', 'sortTypes': '1', 'source': 'WEB', 'client': 'WEB'}
             payload = request('https://datacenter-web.eastmoney.com/api/data/v1/get', params=params).json()
@@ -159,7 +159,7 @@ def run(as_of=None, output=None, workers=8):
     audit.mkdir(parents=True, exist_ok=True)
     master = mainboard_master(day, audit)
     valuations = dated_valuations(day, audit)
-    eligible, missing_pe, rejected_pe, st_count = [], [], 0, 0
+    eligible, missing_pe, missing_cap, rejected_pe, rejected_cap, st_count = [], [], [], 0, 0, 0
     for code, name in sorted(master.items()):
         row = valuations.get(code)
         dated_name = str(row.get('SECURITY_NAME_ABBR', name)) if row else name
@@ -170,12 +170,26 @@ def run(as_of=None, output=None, workers=8):
             missing_pe.append({'ticker': code, 'company_name': name, 'reason': '目标日PE-TTM缺失'})
         elif not valid_pe(row['PE_TTM']):
             rejected_pe += 1
+        elif not valid_market_cap(row.get('TOTAL_MARKET_CAP')):
+            try:
+                cap = float(row['TOTAL_MARKET_CAP'])
+                available = math.isfinite(cap) and cap > 0
+            except (KeyError, TypeError, ValueError):
+                available = False
+            if available:
+                rejected_cap += 1
+            else:
+                missing_cap.append({'ticker': code, 'company_name': name, 'reason': '目标日总市值缺失/无效'})
         else:
             eligible.append({'ticker': code, 'company_name': name, 'pe_ttm': float(row['PE_TTM']),
-                             'pe_date': day, 'valuation_close': row['CLOSE_PRICE']})
-    save_json(output/'universe.json', {'data_date': day, 'source': '沪深交易所证券名单＋东方财富当日PE_TTM',
-                                     'mainboard_count': len(master), 'records': eligible, 'missing_pe': missing_pe})
-    print(f'{day}: 主板{len(master)}，剔除ST{st_count}，PE不符{rejected_pe}，PE缺失{len(missing_pe)}，待扫描{len(eligible)}', flush=True)
+                             'pe_date': day, 'valuation_close': row['CLOSE_PRICE'],
+                             'total_market_cap': float(row['TOTAL_MARKET_CAP']),
+                             'market_cap_yi': float(row['TOTAL_MARKET_CAP'])/1e8, 'market_cap_date': day})
+    save_json(output/'universe.json', {'data_date': day, 'source': '沪深交易所证券名单＋东方财富当日PE_TTM及TOTAL_MARKET_CAP（元）',
+                                     'rules': RULES, 'mainboard_count': len(master), 'records': eligible,
+                                     'missing_pe': missing_pe, 'missing_market_cap': missing_cap})
+    print(f'{day}: 主板{len(master)}，剔除ST{st_count}，PE不符{rejected_pe}，PE缺失{len(missing_pe)}，'
+          f'市值不符{rejected_cap}，市值缺失{len(missing_cap)}，待扫描{len(eligible)}', flush=True)
     init_decoder()  # One V8 context, initialized before threads; decoding is serialized.
     exclusions, errors, signals = Counter(), [], []
 
@@ -213,11 +227,12 @@ def run(as_of=None, output=None, workers=8):
                 'previous_session': previous, 'run_time_cn': pd.Timestamp.now(tz='Asia/Shanghai').isoformat(),
                 'rules': RULES, 'master_count': len(master), 'excluded_st_count': st_count,
                 'excluded_pe_count': rejected_pe, 'missing_pe_count': len(missing_pe),
+                'excluded_market_cap_count': rejected_cap, 'missing_market_cap_count': len(missing_cap),
                 'stock_pool_count': len(eligible), 'evaluated_count': len(eligible)-len(errors),
                 'failure_count': len(errors), 'exclusion_counts': dict(exclusions),
                 'category_counts': dict(Counter(r['category'] for r in signals)),
                 'records': signals, 'failures': errors,
-                'coverage_note': 'PE使用目标日PE-TTM；ST按证券源名称剔除；不足251根日线及停牌/复牌首日不入选。',
+                'coverage_note': 'PE-TTM与总市值均使用目标日数据；总市值以元计，严格小于800亿元；ST按证券源名称剔除；不足251根日线及停牌/复牌首日不入选。',
                 'price_note': '新浪真实日线与后复权因子，统一归一至目标日原始报价；成交量不复权。'}
     old_path = output/'history.json'
     old = json.loads(old_path.read_text(encoding='utf-8')) if old_path.exists() else {}
@@ -227,7 +242,7 @@ def run(as_of=None, output=None, workers=8):
     save_json(output/'latest.json', snapshot)
     print(json.dumps({k: snapshot[k] for k in ['data_date', 'stock_pool_count', 'evaluated_count', 'failure_count', 'category_counts', 'exclusion_counts']}, ensure_ascii=False), flush=True)
     # Persist truthful partial data, but fail the job when coverage is materially incomplete.
-    if not eligible or len(errors)/len(eligible) > .05 or len(missing_pe)/len(master) > .05:
+    if not eligible or len(errors)/len(eligible) > .05 or (len(missing_pe)+len(missing_cap))/len(master) > .05:
         raise RuntimeError('底部爆量扫描覆盖不足95%，结果已标注实际失败，不能视作全市场完整结果')
     return snapshot
 
