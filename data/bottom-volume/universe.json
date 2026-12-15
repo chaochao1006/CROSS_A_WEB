@@ -2,8 +2,8 @@
   "data_date": "2026-12-14",
   "source": "沪深交易所证券名单＋东方财富当日PE_TTM及TOTAL_MARKET_CAP（元）",
   "rules": {
-    "pe_min": -100,
-    "pe_max": 100,
+    "pe_min": -200,
+    "pe_max": 200,
     "market_cap_max_yuan": 80000000000,
     "volume_min": 3,
     "low_lookback": 250,
@@ -48,6 +48,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000009",
+      "company_name": "中国宝安",
+      "pe_ttm": -101.46950502,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.12,
+      "total_market_cap": 15784789465.8,
+      "market_cap_yi": 157.847894658,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000011",
       "company_name": "深物业A",
       "pe_ttm": -35.43637707,
@@ -78,6 +88,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000017",
+      "company_name": "深中华A",
+      "pe_ttm": 180.54106583,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.56,
+      "total_market_cap": 3831868227.48,
+      "market_cap_yi": 38.3186822748,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000019",
       "company_name": "深粮控股",
       "pe_ttm": 41.61703175,
@@ -85,6 +105,16 @@
       "valuation_close": 5.92,
       "total_market_cap": 6823008703.68,
       "market_cap_yi": 68.2300870368,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000020",
+      "company_name": "深华发Ａ",
+      "pe_ttm": 108.02904,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.72,
+      "total_market_cap": 2752327126.44,
+      "market_cap_yi": 27.5232712644,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -105,6 +135,16 @@
       "valuation_close": 13.39,
       "total_market_cap": 5771870904.8,
       "market_cap_yi": 57.718709048,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000026",
+      "company_name": "飞亚达",
+      "pe_ttm": 122.49794347,
+      "pe_date": "2026-12-14",
+      "valuation_close": 25.92,
+      "total_market_cap": 10517403061.44,
+      "market_cap_yi": 105.17403061440001,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -148,6 +188,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000032",
+      "company_name": "深桑达Ａ",
+      "pe_ttm": -134.66634808,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.89,
+      "total_market_cap": 13233302696.79,
+      "market_cap_yi": 132.3330269679,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000034",
       "company_name": "神州数码",
       "pe_ttm": 40.081873,
@@ -185,6 +235,16 @@
       "valuation_close": 7.99,
       "total_market_cap": 4816073142.04,
       "market_cap_yi": 48.1607314204,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000042",
+      "company_name": "中洲控股",
+      "pe_ttm": -159.26100416,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.57,
+      "total_market_cap": 4367940583.23,
+      "market_cap_yi": 43.6794058323,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -235,6 +295,16 @@
       "valuation_close": 3.25,
       "total_market_cap": 3490091237.75,
       "market_cap_yi": 34.9009123775,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000058",
+      "company_name": "深 赛 格",
+      "pe_ttm": 183.99409724,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.74,
+      "total_market_cap": 7067091857.28,
+      "market_cap_yi": 70.67091857279999,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -488,6 +558,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000409",
+      "company_name": "云鼎科技",
+      "pe_ttm": 101.06991408,
+      "pe_date": "2026-12-14",
+      "valuation_close": 11.13,
+      "total_market_cap": 7539014629.65,
+      "market_cap_yi": 75.39014629649999,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000411",
       "company_name": "英特集团",
       "pe_ttm": 11.11550346,
@@ -628,6 +708,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000504",
+      "company_name": "南华生物",
+      "pe_ttm": 109.92299318,
+      "pe_date": "2026-12-14",
+      "valuation_close": 7.11,
+      "total_market_cap": 2346464226.78,
+      "market_cap_yi": 23.464642267800002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000505",
       "company_name": "京粮控股",
       "pe_ttm": -17.19492599,
@@ -655,6 +745,16 @@
       "valuation_close": 4.51,
       "total_market_cap": 4084278076.45,
       "market_cap_yi": 40.8427807645,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000509",
+      "company_name": "华塑控股",
+      "pe_ttm": -104.25871598,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.73,
+      "total_market_cap": 2929639581.96,
+      "market_cap_yi": 29.2963958196,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -688,6 +788,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000516",
+      "company_name": "国际医学",
+      "pe_ttm": -107.45219069,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.31,
+      "total_market_cap": 9649645005.43,
+      "market_cap_yi": 96.4964500543,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000517",
       "company_name": "荣安地产",
       "pe_ttm": -4.0910416,
@@ -705,6 +815,16 @@
       "valuation_close": 2.75,
       "total_market_cap": 2831279610.5,
       "market_cap_yi": 28.312796105,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000519",
+      "company_name": "中兵红箭",
+      "pe_ttm": 115.5732782,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.38,
+      "total_market_cap": 17239880197.16,
+      "market_cap_yi": 172.3988019716,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -745,6 +865,16 @@
       "valuation_close": 8.67,
       "total_market_cap": 5810708535.99,
       "market_cap_yi": 58.1070853599,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000525",
+      "company_name": "红太阳",
+      "pe_ttm": -170.78589977,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.99,
+      "total_market_cap": 7804602459.59,
+      "market_cap_yi": 78.04602459590001,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -968,6 +1098,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000555",
+      "company_name": "神州信息",
+      "pe_ttm": -108.41095441,
+      "pe_date": "2026-12-14",
+      "valuation_close": 15,
+      "total_market_cap": 14636616555.0,
+      "market_cap_yi": 146.36616555,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000557",
       "company_name": "西部创业",
       "pe_ttm": 44.62873685,
@@ -975,6 +1115,16 @@
       "valuation_close": 3.28,
       "total_market_cap": 4783469130.8,
       "market_cap_yi": 47.834691308000004,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000558",
+      "company_name": "天府文旅",
+      "pe_ttm": -132.51964254,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.21,
+      "total_market_cap": 4138408876.29,
+      "market_cap_yi": 41.3840887629,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -1228,6 +1378,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000605",
+      "company_name": "渤海股份",
+      "pe_ttm": 178.14041719,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.11,
+      "total_market_cap": 1802085446.0,
+      "market_cap_yi": 18.02085446,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000607",
       "company_name": "华媒控股",
       "pe_ttm": -10.43931209,
@@ -1315,6 +1475,16 @@
       "valuation_close": 6.73,
       "total_market_cap": 3409598794.72,
       "market_cap_yi": 34.0959879472,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000628",
+      "company_name": "高新发展",
+      "pe_ttm": 111.89931718,
+      "pe_date": "2026-12-14",
+      "valuation_close": 47.64,
+      "total_market_cap": 16782619200.0,
+      "market_cap_yi": 167.826192,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -1448,6 +1618,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000668",
+      "company_name": "荣丰控股",
+      "pe_ttm": 114.05908695,
+      "pe_date": "2026-12-14",
+      "valuation_close": 15.14,
+      "total_market_cap": 2275399214.66,
+      "market_cap_yi": 22.753992146599998,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000670",
+      "company_name": "盈方微",
+      "pe_ttm": -119.21381867,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.19,
+      "total_market_cap": 5205445588.4,
+      "market_cap_yi": 52.054455884,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000672",
       "company_name": "上峰材料",
       "pe_ttm": 3.53593169,
@@ -1468,6 +1658,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000678",
+      "company_name": "襄阳轴承",
+      "pe_ttm": -163.66947449,
+      "pe_date": "2026-12-14",
+      "valuation_close": 17.25,
+      "total_market_cap": 7928303498.25,
+      "market_cap_yi": 79.2830349825,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000679",
       "company_name": "大连友谊",
       "pe_ttm": -26.18595218,
@@ -1485,6 +1685,16 @@
       "valuation_close": 8.26,
       "total_market_cap": 12391177975.12,
       "market_cap_yi": 123.91177975120002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000681",
+      "company_name": "视觉中国",
+      "pe_ttm": 127.62221494,
+      "pe_date": "2026-12-14",
+      "valuation_close": 14.3,
+      "total_market_cap": 10018257334.8,
+      "market_cap_yi": 100.18257334799999,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -1838,6 +2048,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000736",
+      "company_name": "中交发展",
+      "pe_ttm": -140.75191471,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.75,
+      "total_market_cap": 2801619003.75,
+      "market_cap_yi": 28.0161900375,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000737",
       "company_name": "北方铜业",
       "pe_ttm": 10.35029448,
@@ -1845,6 +2065,16 @@
       "valuation_close": 9.65,
       "total_market_cap": 18380513597.75,
       "market_cap_yi": 183.8051359775,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000738",
+      "company_name": "航发控制",
+      "pe_ttm": 119.2950556,
+      "pe_date": "2026-12-14",
+      "valuation_close": 15.2,
+      "total_market_cap": 19990796815.2,
+      "market_cap_yi": 199.907968152,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -1948,6 +2178,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000762",
+      "company_name": "西藏矿业",
+      "pe_ttm": 133.28079615,
+      "pe_date": "2026-12-14",
+      "valuation_close": 16.58,
+      "total_market_cap": 8635182999.2,
+      "market_cap_yi": 86.351829992,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000767",
+      "company_name": "晋控电力",
+      "pe_ttm": -101.94870779,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.82,
+      "total_market_cap": 8676977057.58,
+      "market_cap_yi": 86.7697705758,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000768",
       "company_name": "中航西飞",
       "pe_ttm": 67.68398971,
@@ -2028,6 +2278,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000788",
+      "company_name": "北大医药",
+      "pe_ttm": 162.53962085,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.65,
+      "total_market_cap": 3367328951.25,
+      "market_cap_yi": 33.6732895125,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000789",
       "company_name": "万年青",
       "pe_ttm": -26.32314004,
@@ -2065,6 +2325,16 @@
       "valuation_close": 7.86,
       "total_market_cap": 8773730612.04,
       "market_cap_yi": 87.7373061204,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000796",
+      "company_name": "凯撒旅业",
+      "pe_ttm": 151.26037787,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.27,
+      "total_market_cap": 5244389755.32,
+      "market_cap_yi": 52.443897553199996,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -2178,6 +2448,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000815",
+      "company_name": "美利云",
+      "pe_ttm": 112.41294568,
+      "pe_date": "2026-12-14",
+      "valuation_close": 13.94,
+      "total_market_cap": 9691966707.9,
+      "market_cap_yi": 96.91966707899999,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000816",
       "company_name": "智慧农业",
       "pe_ttm": -72.85417211,
@@ -2238,6 +2518,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000829",
+      "company_name": "天音控股",
+      "pe_ttm": 146.24722328,
+      "pe_date": "2026-12-14",
+      "valuation_close": 7.63,
+      "total_market_cap": 9490151424.6,
+      "market_cap_yi": 94.901514246,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000830",
       "company_name": "鲁西化工",
       "pe_ttm": 18.97640855,
@@ -2248,6 +2538,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000831",
+      "company_name": "中国稀土",
+      "pe_ttm": 117.28429832,
+      "pe_date": "2026-12-14",
+      "valuation_close": 42.94,
+      "total_market_cap": 45568821452.58,
+      "market_cap_yi": 455.6882145258,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000833",
       "company_name": "粤桂股份",
       "pe_ttm": 10.83809409,
@@ -2255,6 +2555,26 @@
       "valuation_close": 15.17,
       "total_market_cap": 12972124707.96,
       "market_cap_yi": 129.7212470796,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000837",
+      "company_name": "秦川机床",
+      "pe_ttm": 138.65098521,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.12,
+      "total_market_cap": 10354235870.44,
+      "market_cap_yi": 103.5423587044,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000839",
+      "company_name": "国安股份",
+      "pe_ttm": -183.74254781,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.42,
+      "total_market_cap": 9485979771.84,
+      "market_cap_yi": 94.8597977184,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -2315,6 +2635,16 @@
       "valuation_close": 3.09,
       "total_market_cap": 2903100531.15,
       "market_cap_yi": 29.0310053115,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000875",
+      "company_name": "电投绿能",
+      "pe_ttm": 118.18767297,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.76,
+      "total_market_cap": 13638537553.76,
+      "market_cap_yi": 136.3853755376,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -2828,6 +3158,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000965",
+      "company_name": "天保基建",
+      "pe_ttm": -116.5569845,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.73,
+      "total_market_cap": 3029838343.35,
+      "market_cap_yi": 30.2983834335,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000966",
       "company_name": "长源电力",
       "pe_ttm": -46.78557658,
@@ -2865,6 +3205,16 @@
       "valuation_close": 15.31,
       "total_market_cap": 16083451968.07,
       "market_cap_yi": 160.8345196807,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000970",
+      "company_name": "中科三环",
+      "pe_ttm": 142.72804437,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.05,
+      "total_market_cap": 11002318245.65,
+      "market_cap_yi": 110.0231824565,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -2928,6 +3278,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "000985",
+      "company_name": "大庆华科",
+      "pe_ttm": 191.74761155,
+      "pe_date": "2026-12-14",
+      "valuation_close": 14.84,
+      "total_market_cap": 1923850180.0,
+      "market_cap_yi": 19.2385018,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "000987",
       "company_name": "越秀资本",
       "pe_ttm": 8.34555392,
@@ -2955,6 +3315,16 @@
       "valuation_close": 8.33,
       "total_market_cap": 7129996959.96,
       "market_cap_yi": 71.2999695996,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "000990",
+      "company_name": "诚志股份",
+      "pe_ttm": 102.46414353,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.64,
+      "total_market_cap": 7894183027.36,
+      "market_cap_yi": 78.94183027359999,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -3078,6 +3448,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "001211",
+      "company_name": "双枪科技",
+      "pe_ttm": -196.41036626,
+      "pe_date": "2026-12-14",
+      "valuation_close": 27.68,
+      "total_market_cap": 2768000000.0,
+      "market_cap_yi": 27.68,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "001212",
+      "company_name": "中旗新材",
+      "pe_ttm": -122.50501633,
+      "pe_date": "2026-12-14",
+      "valuation_close": 27.01,
+      "total_market_cap": 5427919444.24,
+      "market_cap_yi": 54.2791944424,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "001213",
       "company_name": "中铁特货",
       "pe_ttm": 55.12456908,
@@ -3178,6 +3568,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "001225",
+      "company_name": "和泰机电",
+      "pe_ttm": 116.90857544,
+      "pe_date": "2026-12-14",
+      "valuation_close": 29.18,
+      "total_market_cap": 2678698321.6,
+      "market_cap_yi": 26.786983216,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "001226",
+      "company_name": "拓山重工",
+      "pe_ttm": 141.08575123,
+      "pe_date": "2026-12-14",
+      "valuation_close": 42.82,
+      "total_market_cap": 3197228094.0,
+      "market_cap_yi": 31.97228094,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "001227",
       "company_name": "兰州银行",
       "pe_ttm": 6.91214707,
@@ -3195,6 +3605,16 @@
       "valuation_close": 32.04,
       "total_market_cap": 3670862753.88,
       "market_cap_yi": 36.7086275388,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "001229",
+      "company_name": "魅视科技",
+      "pe_ttm": 138.71174466,
+      "pe_date": "2026-12-14",
+      "valuation_close": 29.15,
+      "total_market_cap": 4181045715.0,
+      "market_cap_yi": 41.81045715,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -3308,6 +3728,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "001260",
+      "company_name": "坤泰股份",
+      "pe_ttm": 148.98675714,
+      "pe_date": "2026-12-14",
+      "valuation_close": 16.42,
+      "total_market_cap": 1888300000.0,
+      "market_cap_yi": 18.883,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "001266",
       "company_name": "宏英智能",
       "pe_ttm": 63.33127939,
@@ -3315,6 +3745,16 @@
       "valuation_close": 29.92,
       "total_market_cap": 3101257727.04,
       "market_cap_yi": 31.0125772704,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "001267",
+      "company_name": "汇绿生态",
+      "pe_ttm": 159.22662477,
+      "pe_date": "2026-12-14",
+      "valuation_close": 19.56,
+      "total_market_cap": 15354535021.68,
+      "market_cap_yi": 153.54535021680002,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -3338,6 +3778,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "001270",
+      "company_name": "铖昌科技",
+      "pe_ttm": 152.85168736,
+      "pe_date": "2026-12-14",
+      "valuation_close": 90.32,
+      "total_market_cap": 18615593362.32,
+      "market_cap_yi": 186.15593362319999,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "001277",
       "company_name": "速达股份",
       "pe_ttm": 22.959154,
@@ -3355,6 +3805,16 @@
       "valuation_close": 13.36,
       "total_market_cap": 1653078224.0,
       "market_cap_yi": 16.53078224,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "001279",
+      "company_name": "强邦新材",
+      "pe_ttm": 146.34969263,
+      "pe_date": "2026-12-14",
+      "valuation_close": 24,
+      "total_market_cap": 3840000000.0,
+      "market_cap_yi": 38.4,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -3608,6 +4068,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "001326",
+      "company_name": "联域股份",
+      "pe_ttm": 139.65835612,
+      "pe_date": "2026-12-14",
+      "valuation_close": 55.65,
+      "total_market_cap": 4073580000.0,
+      "market_cap_yi": 40.7358,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "001328",
       "company_name": "登康口腔",
       "pe_ttm": 32.34149779,
@@ -3678,6 +4148,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "001338",
+      "company_name": "永顺泰",
+      "pe_ttm": 113.19415545,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.11,
+      "total_market_cap": 4570767897.74,
+      "market_cap_yi": 45.7076789774,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "001339",
       "company_name": "智微智能",
       "pe_ttm": 25.94121683,
@@ -3715,6 +4195,16 @@
       "valuation_close": 61.02,
       "total_market_cap": 14864881688.28,
       "market_cap_yi": 148.64881688280002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "001360",
+      "company_name": "南矿集团",
+      "pe_ttm": 104.24911159,
+      "pe_date": "2026-12-14",
+      "valuation_close": 17.08,
+      "total_market_cap": 3484320000.0,
+      "market_cap_yi": 34.8432,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -4058,6 +4548,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002009",
+      "company_name": "天奇股份",
+      "pe_ttm": 143.78865032,
+      "pe_date": "2026-12-14",
+      "valuation_close": 15.58,
+      "total_market_cap": 6266793365.06,
+      "market_cap_yi": 62.667933650600006,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002010",
       "company_name": "传化智联",
       "pe_ttm": 24.7856067,
@@ -4075,6 +4575,16 @@
       "valuation_close": 12.82,
       "total_market_cap": 13768485905.2,
       "market_cap_yi": 137.684859052,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002012",
+      "company_name": "凯恩股份",
+      "pe_ttm": 101.33832931,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.77,
+      "total_market_cap": 2698198961.9,
+      "market_cap_yi": 26.981989619,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -4155,6 +4665,16 @@
       "valuation_close": 7.86,
       "total_market_cap": 5823161447.1,
       "market_cap_yi": 58.231614471,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002025",
+      "company_name": "航天电器",
+      "pe_ttm": 106.85222217,
+      "pe_date": "2026-12-14",
+      "valuation_close": 54.29,
+      "total_market_cap": 24648733421.88,
+      "market_cap_yi": 246.48733421880002,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -4348,6 +4868,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002046",
+      "company_name": "国机精工",
+      "pe_ttm": 141.15224793,
+      "pe_date": "2026-12-14",
+      "valuation_close": 36.44,
+      "total_market_cap": 19538794719.76,
+      "market_cap_yi": 195.38794719759997,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002047",
       "company_name": "宝鹰股份",
       "pe_ttm": 57.48460437,
@@ -4388,6 +4918,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002052",
+      "company_name": "同洲电子",
+      "pe_ttm": -194.43650156,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.28,
+      "total_market_cap": 4725321278.32,
+      "market_cap_yi": 47.2532127832,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002053",
       "company_name": "云南能投",
       "pe_ttm": 32.14062692,
@@ -4425,6 +4965,16 @@
       "valuation_close": 7.21,
       "total_market_cap": 5435501520.26,
       "market_cap_yi": 54.3550152026,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002058",
+      "company_name": "紫竹高科",
+      "pe_ttm": 101.46724859,
+      "pe_date": "2026-12-14",
+      "valuation_close": 19.55,
+      "total_market_cap": 2804414890.6,
+      "market_cap_yi": 28.044148906,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -4538,6 +5088,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002072",
+      "company_name": "凯瑞德",
+      "pe_ttm": -170.52663624,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.19,
+      "total_market_cap": 1908259200.0,
+      "market_cap_yi": 19.082592,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002073",
       "company_name": "软控股份",
       "pe_ttm": 13.37556597,
@@ -4565,6 +5125,26 @@
       "valuation_close": 3.07,
       "total_market_cap": 6735044116.15,
       "market_cap_yi": 67.3504411615,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002076",
+      "company_name": "星光股份",
+      "pe_ttm": -103.52614105,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.32,
+      "total_market_cap": 2573168819.12,
+      "market_cap_yi": 25.7316881912,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002077",
+      "company_name": "大港股份",
+      "pe_ttm": 124.08154829,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.79,
+      "total_market_cap": 7422657481.27,
+      "market_cap_yi": 74.22657481270001,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -4638,6 +5218,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002086",
+      "company_name": "东方海洋",
+      "pe_ttm": -111.88285571,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.58,
+      "total_market_cap": 12889867970.0,
+      "market_cap_yi": 128.8986797,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002088",
       "company_name": "鲁阳节能",
       "pe_ttm": -45.26650357,
@@ -4665,6 +5255,16 @@
       "valuation_close": 7.64,
       "total_market_cap": 12435874183.72,
       "market_cap_yi": 124.3587418372,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002094",
+      "company_name": "青岛金王",
+      "pe_ttm": -101.46544711,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.19,
+      "total_market_cap": 2894860730.31,
+      "market_cap_yi": 28.9486073031,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -4735,6 +5335,16 @@
       "valuation_close": 5.97,
       "total_market_cap": 3189609529.41,
       "market_cap_yi": 31.8960952941,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002104",
+      "company_name": "恒宝股份",
+      "pe_ttm": -145.51599299,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.34,
+      "total_market_cap": 7324340592.36,
+      "market_cap_yi": 73.2434059236,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -4938,6 +5548,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002132",
+      "company_name": "恒星科技",
+      "pe_ttm": 107.90128012,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.99,
+      "total_market_cap": 4190618647.02,
+      "market_cap_yi": 41.9061864702,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002133",
       "company_name": "广宇集团",
       "pe_ttm": -17.32632066,
@@ -4955,6 +5575,16 @@
       "valuation_close": 16.29,
       "total_market_cap": 4047725679.3,
       "market_cap_yi": 40.477256793,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002135",
+      "company_name": "东南网架",
+      "pe_ttm": 147.56796375,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.96,
+      "total_market_cap": 4417476152.76,
+      "market_cap_yi": 44.174761527600005,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -5018,6 +5648,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002144",
+      "company_name": "宏达高科",
+      "pe_ttm": 173.62784947,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.11,
+      "total_market_cap": 1610306630.08,
+      "market_cap_yi": 16.1030663008,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002145",
       "company_name": "钛能化学",
       "pe_ttm": 24.01818336,
@@ -5035,6 +5675,16 @@
       "valuation_close": 0.89,
       "total_market_cap": 3869865827.39,
       "market_cap_yi": 38.6986582739,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002149",
+      "company_name": "西部材料",
+      "pe_ttm": 168.29509935,
+      "pe_date": "2026-12-14",
+      "valuation_close": 30.87,
+      "total_market_cap": 15071174638.38,
+      "market_cap_yi": 150.7117463838,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -5065,6 +5715,16 @@
       "valuation_close": 8.92,
       "total_market_cap": 22151775450.16,
       "market_cap_yi": 221.5177545016,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002153",
+      "company_name": "石基信息",
+      "pe_ttm": -112.67310125,
+      "pe_date": "2026-12-14",
+      "valuation_close": 7.02,
+      "total_market_cap": 19391587221.24,
+      "market_cap_yi": 193.91587221240002,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -5498,6 +6158,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002210",
+      "company_name": "飞马国际",
+      "pe_ttm": 167.97179822,
+      "pe_date": "2026-12-14",
+      "valuation_close": 1.69,
+      "total_market_cap": 4497483388.06,
+      "market_cap_yi": 44.9748338806,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002212",
       "company_name": "天融信",
       "pe_ttm": -44.2476151,
@@ -5595,6 +6265,16 @@
       "valuation_close": 3.15,
       "total_market_cap": 2841666420.6,
       "market_cap_yi": 28.416664206,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002225",
+      "company_name": "濮耐股份",
+      "pe_ttm": 151.54345449,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.86,
+      "total_market_cap": 3315423960.42,
+      "market_cap_yi": 33.1542396042,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -5758,6 +6438,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002248",
+      "company_name": "华东数控",
+      "pe_ttm": 118.42581668,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.26,
+      "total_market_cap": 3154904856.0,
+      "market_cap_yi": 31.54904856,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002249",
       "company_name": "大洋电机",
       "pe_ttm": 21.93068848,
@@ -5798,6 +6488,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002254",
+      "company_name": "泰和新材",
+      "pe_ttm": 111.78995946,
+      "pe_date": "2026-12-14",
+      "valuation_close": 8.99,
+      "total_market_cap": 7655238365.17,
+      "market_cap_yi": 76.5523836517,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002255",
       "company_name": "海陆重工",
       "pe_ttm": 16.22924462,
@@ -5835,6 +6535,16 @@
       "valuation_close": 23.99,
       "total_market_cap": 24301184437.77,
       "market_cap_yi": 243.01184437770002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002263",
+      "company_name": "大东南",
+      "pe_ttm": 194.52242289,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.69,
+      "total_market_cap": 5052788669.0,
+      "market_cap_yi": 50.52788669,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -5965,6 +6675,16 @@
       "valuation_close": 6.54,
       "total_market_cap": 2541561157.56,
       "market_cap_yi": 25.4156115756,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002279",
+      "company_name": "久其软件",
+      "pe_ttm": 139.47474272,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.71,
+      "total_market_cap": 4923201233.41,
+      "market_cap_yi": 49.2320123341,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -6328,6 +7048,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002330",
+      "company_name": "得利斯",
+      "pe_ttm": -184.03855267,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.66,
+      "total_market_cap": 2325253961.4,
+      "market_cap_yi": 23.252539614,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002331",
       "company_name": "皖通科技",
       "pe_ttm": -9.57966262,
@@ -6395,6 +7125,16 @@
       "valuation_close": 39.83,
       "total_market_cap": 9559200000.0,
       "market_cap_yi": 95.592,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002339",
+      "company_name": "积成电子",
+      "pe_ttm": -188.87688297,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.97,
+      "total_market_cap": 3513523149.78,
+      "market_cap_yi": 35.1352314978,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -6538,6 +7278,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002361",
+      "company_name": "神剑股份",
+      "pe_ttm": -124.77058454,
+      "pe_date": "2026-12-14",
+      "valuation_close": 7.7,
+      "total_market_cap": 7322969261.3,
+      "market_cap_yi": 73.229692613,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002362",
       "company_name": "汉王科技",
       "pe_ttm": -15.16370265,
@@ -6575,6 +7325,16 @@
       "valuation_close": 12.45,
       "total_market_cap": 3668797125.0,
       "market_cap_yi": 36.68797125,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002366",
+      "company_name": "融发核电",
+      "pe_ttm": -132.35978374,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.94,
+      "total_market_cap": 10279831941.6,
+      "market_cap_yi": 102.798319416,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -7048,6 +7808,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002427",
+      "company_name": "尤夫股份",
+      "pe_ttm": 100.73305412,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.75,
+      "total_market_cap": 3695372913.75,
+      "market_cap_yi": 36.9537291375,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002429",
       "company_name": "兆驰股份",
       "pe_ttm": 27.69969008,
@@ -7085,6 +7855,16 @@
       "valuation_close": 5.65,
       "total_market_cap": 7416190000.0,
       "market_cap_yi": 74.1619,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002436",
+      "company_name": "兴森科技",
+      "pe_ttm": 118.75956781,
+      "pe_date": "2026-12-14",
+      "valuation_close": 30.9,
+      "total_market_cap": 52519913096.7,
+      "market_cap_yi": 525.199130967,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -7288,6 +8068,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002462",
+      "company_name": "嘉事堂",
+      "pe_ttm": 196.00703661,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.05,
+      "total_market_cap": 2931656556.0,
+      "market_cap_yi": 29.31656556,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002465",
       "company_name": "海格通信",
       "pe_ttm": -30.70608149,
@@ -7398,6 +8188,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002481",
+      "company_name": "双塔食品",
+      "pe_ttm": 130.07140867,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.07,
+      "total_market_cap": 5021144755.0,
+      "market_cap_yi": 50.21144755,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002482",
       "company_name": "广田集团",
       "pe_ttm": -32.48557306,
@@ -7448,6 +8248,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002488",
+      "company_name": "金固股份",
+      "pe_ttm": 121.77169323,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.08,
+      "total_market_cap": 6052269515.2,
+      "market_cap_yi": 60.522695152,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002489",
       "company_name": "浙江永强",
       "pe_ttm": -13.53854747,
@@ -7495,6 +8305,16 @@
       "valuation_close": 4.04,
       "total_market_cap": 1524335300.72,
       "market_cap_yi": 15.2433530072,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002495",
+      "company_name": "佳隆股份",
+      "pe_ttm": 113.67190391,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.01,
+      "total_market_cap": 1880607456.0,
+      "market_cap_yi": 18.80607456,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -7668,6 +8488,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002526",
+      "company_name": "山东矿机",
+      "pe_ttm": 127.62332763,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.62,
+      "total_market_cap": 4670919850.32,
+      "market_cap_yi": 46.7091985032,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002527",
+      "company_name": "新时达",
+      "pe_ttm": -175.45525867,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.57,
+      "total_market_cap": 7008557845.87,
+      "market_cap_yi": 70.0855784587,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002529",
       "company_name": "海源复材",
       "pe_ttm": -8.17619825,
@@ -7685,6 +8525,16 @@
       "valuation_close": 6.63,
       "total_market_cap": 5166083900.25,
       "market_cap_yi": 51.6608390025,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002531",
+      "company_name": "天顺风能",
+      "pe_ttm": -104.63413369,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.88,
+      "total_market_cap": 10565646509.04,
+      "market_cap_yi": 105.6564650904,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -7725,6 +8575,16 @@
       "valuation_close": 2.23,
       "total_market_cap": 1787753255.02,
       "market_cap_yi": 17.8775325502,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002536",
+      "company_name": "飞龙股份",
+      "pe_ttm": 112.27504913,
+      "pe_date": "2026-12-14",
+      "valuation_close": 26.71,
+      "total_market_cap": 15352531068.48,
+      "market_cap_yi": 153.5253106848,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -8128,6 +8988,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002587",
+      "company_name": "奥拓电子",
+      "pe_ttm": 154.10582141,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.02,
+      "total_market_cap": 3285610863.12,
+      "market_cap_yi": 32.8561086312,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002588",
       "company_name": "史丹利",
       "pe_ttm": 10.86576727,
@@ -8398,6 +9268,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002629",
+      "company_name": "仁智股份",
+      "pe_ttm": 106.81183118,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.27,
+      "total_market_cap": 1393340460.0,
+      "market_cap_yi": 13.9334046,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002631",
       "company_name": "德尔未来",
       "pe_ttm": -40.23433456,
@@ -8415,6 +9295,16 @@
       "valuation_close": 7.16,
       "total_market_cap": 4472129484.4,
       "market_cap_yi": 44.721294844,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002633",
+      "company_name": "申科股份",
+      "pe_ttm": 185.56347503,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.79,
+      "total_market_cap": 1918500000.0,
+      "market_cap_yi": 19.185,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -8508,6 +9398,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002647",
+      "company_name": "仁东控股",
+      "pe_ttm": 133.42137339,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.05,
+      "total_market_cap": 6883252324.85,
+      "market_cap_yi": 68.83252324850001,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002649",
+      "company_name": "博彦科技",
+      "pe_ttm": 140.31896749,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.35,
+      "total_market_cap": 5529912874.2,
+      "market_cap_yi": 55.299128742,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002652",
       "company_name": "扬子新材",
       "pe_ttm": -93.89812895,
@@ -8555,6 +9465,16 @@
       "valuation_close": 6.43,
       "total_market_cap": 4087942741.32,
       "market_cap_yi": 40.8794274132,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002659",
+      "company_name": "凯文教育",
+      "pe_ttm": -145.70774589,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.93,
+      "total_market_cap": 2351241909.12,
+      "market_cap_yi": 23.512419091199998,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -8748,6 +9668,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002685",
+      "company_name": "华东重机",
+      "pe_ttm": 115.24502852,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.29,
+      "total_market_cap": 10369136695.89,
+      "market_cap_yi": 103.69136695889999,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002687",
       "company_name": "乔治白",
       "pe_ttm": 46.64905494,
@@ -8755,6 +9685,16 @@
       "valuation_close": 6.9,
       "total_market_cap": 3482978487.9,
       "market_cap_yi": 34.829784879,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002688",
+      "company_name": "金河生物",
+      "pe_ttm": 165.35311614,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.27,
+      "total_market_cap": 3570073133.27,
+      "market_cap_yi": 35.7007313327,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -8888,6 +9828,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002708",
+      "company_name": "光洋股份",
+      "pe_ttm": 178.91432368,
+      "pe_date": "2026-12-14",
+      "valuation_close": 30.45,
+      "total_market_cap": 17115883095.15,
+      "market_cap_yi": 171.1588309515,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002709",
       "company_name": "天赐材料",
       "pe_ttm": 10.20692787,
@@ -8905,6 +9855,16 @@
       "valuation_close": 4.35,
       "total_market_cap": 2367601461.3,
       "market_cap_yi": 23.676014613000003,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002713",
+      "company_name": "东易日盛",
+      "pe_ttm": 143.19256279,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.73,
+      "total_market_cap": 6402956888.32,
+      "market_cap_yi": 64.0295688832,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -8958,6 +9918,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002725",
+      "company_name": "跃岭股份",
+      "pe_ttm": -116.33330092,
+      "pe_date": "2026-12-14",
+      "valuation_close": 8.94,
+      "total_market_cap": 2288640000.0,
+      "market_cap_yi": 22.8864,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002727",
       "company_name": "一心堂",
       "pe_ttm": 21.95281636,
@@ -8985,6 +9955,16 @@
       "valuation_close": 12.82,
       "total_market_cap": 2345674374.4,
       "market_cap_yi": 23.456743744,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002730",
+      "company_name": "电光科技",
+      "pe_ttm": 106.94934077,
+      "pe_date": "2026-12-14",
+      "valuation_close": 14.39,
+      "total_market_cap": 5210329473.2,
+      "market_cap_yi": 52.103294731999995,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -9048,6 +10028,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002739",
+      "company_name": "儒意电影",
+      "pe_ttm": -114.93963719,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.27,
+      "total_market_cap": 21687967331.16,
+      "market_cap_yi": 216.8796733116,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002741",
       "company_name": "光华科技",
       "pe_ttm": 58.19017911,
@@ -9085,6 +10075,16 @@
       "valuation_close": 6.45,
       "total_market_cap": 5550474789.15,
       "market_cap_yi": 55.504747891499996,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002747",
+      "company_name": "埃斯顿",
+      "pe_ttm": 128.68329811,
+      "pe_date": "2026-12-14",
+      "valuation_close": 27.58,
+      "total_market_cap": 26706920707.74,
+      "market_cap_yi": 267.0692070774,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -9268,6 +10268,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002774",
+      "company_name": "快意电梯",
+      "pe_ttm": 135.98901578,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.55,
+      "total_market_cap": 4225433145.0,
+      "market_cap_yi": 42.25433145,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002775",
       "company_name": "文科股份",
       "pe_ttm": -3.48748964,
@@ -9285,6 +10295,16 @@
       "valuation_close": 11.68,
       "total_market_cap": 4768138523.84,
       "market_cap_yi": 47.681385238400004,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002779",
+      "company_name": "中坚科技",
+      "pe_ttm": 194.50812961,
+      "pe_date": "2026-12-14",
+      "valuation_close": 73.52,
+      "total_market_cap": 13645606080.0,
+      "market_cap_yi": 136.4560608,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -9315,6 +10335,16 @@
       "valuation_close": 6.88,
       "total_market_cap": 3435304035.36,
       "market_cap_yi": 34.3530403536,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002785",
+      "company_name": "万里石",
+      "pe_ttm": -125.85663584,
+      "pe_date": "2026-12-14",
+      "valuation_close": 27.23,
+      "total_market_cap": 6148934144.85,
+      "market_cap_yi": 61.48934144850001,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -9378,6 +10408,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002795",
+      "company_name": "永和智控",
+      "pe_ttm": -144.96189696,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.65,
+      "total_market_cap": 2495533962.55,
+      "market_cap_yi": 24.955339625500002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002796",
       "company_name": "世嘉科技",
       "pe_ttm": -61.3489971,
@@ -9405,6 +10445,16 @@
       "valuation_close": 5.2,
       "total_market_cap": 3056189905.6,
       "market_cap_yi": 30.561899055999998,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002799",
+      "company_name": "环球印务",
+      "pe_ttm": 156.79641635,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.89,
+      "total_market_cap": 1885035600.0,
+      "market_cap_yi": 18.850356,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -9778,6 +10828,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002843",
+      "company_name": "泰嘉股份",
+      "pe_ttm": -107.21285029,
+      "pe_date": "2026-12-14",
+      "valuation_close": 15.73,
+      "total_market_cap": 4023774300.26,
+      "market_cap_yi": 40.237743002600006,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002845",
       "company_name": "同兴达",
       "pe_ttm": 46.54607477,
@@ -9838,6 +10898,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002852",
+      "company_name": "道道全",
+      "pe_ttm": -105.70031195,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.9,
+      "total_market_cap": 2373381304.5,
+      "market_cap_yi": 23.733813045,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002853",
+      "company_name": "皮阿诺",
+      "pe_ttm": -123.66882812,
+      "pe_date": "2026-12-14",
+      "valuation_close": 19.45,
+      "total_market_cap": 3557715188.6,
+      "market_cap_yi": 35.577151885999996,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002855",
       "company_name": "捷荣技术",
       "pe_ttm": -10.54910998,
@@ -9855,6 +10935,16 @@
       "valuation_close": 14.94,
       "total_market_cap": 1999196100.0,
       "market_cap_yi": 19.991961,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002858",
+      "company_name": "力盛体育",
+      "pe_ttm": -191.55610843,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.14,
+      "total_market_cap": 1892919564.12,
+      "market_cap_yi": 18.9291956412,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -9988,6 +11078,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002873",
+      "company_name": "新天药业",
+      "pe_ttm": 176.56325651,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.97,
+      "total_market_cap": 1701403527.82,
+      "market_cap_yi": 17.014035278199998,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002875",
       "company_name": "安奈儿",
       "pe_ttm": -59.11458285,
@@ -10058,6 +11158,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002882",
+      "company_name": "金龙羽",
+      "pe_ttm": 156.85289015,
+      "pe_date": "2026-12-14",
+      "valuation_close": 19.47,
+      "total_market_cap": 8428563000.0,
+      "market_cap_yi": 84.28563,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002884",
       "company_name": "凌霄泵业",
       "pe_ttm": 15.00391184,
@@ -10098,6 +11208,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002888",
+      "company_name": "惠威科技",
+      "pe_ttm": 109.71533453,
+      "pe_date": "2026-12-14",
+      "valuation_close": 15.34,
+      "total_market_cap": 2264849940.08,
+      "market_cap_yi": 22.6484994008,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002889",
       "company_name": "东方嘉盛",
       "pe_ttm": 64.34755512,
@@ -10105,6 +11225,16 @@
       "valuation_close": 15.04,
       "total_market_cap": 5680118778.88,
       "market_cap_yi": 56.8011877888,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002890",
+      "company_name": "弘宇股份",
+      "pe_ttm": 190.98479901,
+      "pe_date": "2026-12-14",
+      "valuation_close": 11.95,
+      "total_market_cap": 2030008162.0,
+      "market_cap_yi": 20.30008162,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -10135,6 +11265,16 @@
       "valuation_close": 33.38,
       "total_market_cap": 20223886624.54,
       "market_cap_yi": 202.2388662454,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002896",
+      "company_name": "中大力德",
+      "pe_ttm": 189.76276671,
+      "pe_date": "2026-12-14",
+      "valuation_close": 55.43,
+      "total_market_cap": 10893251598.1,
+      "market_cap_yi": 108.93251598100001,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -10378,6 +11518,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002929",
+      "company_name": "润建股份",
+      "pe_ttm": 181.58112089,
+      "pe_date": "2026-12-14",
+      "valuation_close": 48.7,
+      "total_market_cap": 13945449978.3,
+      "market_cap_yi": 139.454499783,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002930",
       "company_name": "宏川智慧",
       "pe_ttm": -9.4193107,
@@ -10548,6 +11698,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002952",
+      "company_name": "亚世光电",
+      "pe_ttm": 115.1373745,
+      "pe_date": "2026-12-14",
+      "valuation_close": 16,
+      "total_market_cap": 2629440000.0,
+      "market_cap_yi": 26.2944,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002953",
       "company_name": "日丰股份",
       "pe_ttm": 32.62364526,
@@ -10688,6 +11848,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "002971",
+      "company_name": "和远气体",
+      "pe_ttm": 164.03360388,
+      "pe_date": "2026-12-14",
+      "valuation_close": 34.6,
+      "total_market_cap": 7286292900.0,
+      "market_cap_yi": 72.862929,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "002972",
       "company_name": "科安达",
       "pe_ttm": 34.82903357,
@@ -10815,6 +11985,16 @@
       "valuation_close": 10.84,
       "total_market_cap": 11278554812.24,
       "market_cap_yi": 112.7855481224,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "002988",
+      "company_name": "豪美新材",
+      "pe_ttm": 146.5099382,
+      "pe_date": "2026-12-14",
+      "valuation_close": 29.5,
+      "total_market_cap": 7369256586.0,
+      "market_cap_yi": 73.69256586,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -10948,6 +12128,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "003004",
+      "company_name": "声迅股份",
+      "pe_ttm": -117.39331432,
+      "pe_date": "2026-12-14",
+      "valuation_close": 41.08,
+      "total_market_cap": 3363007750.44,
+      "market_cap_yi": 33.6300775044,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "003005",
       "company_name": "竞业达",
       "pe_ttm": -33.43792074,
@@ -10985,6 +12175,16 @@
       "valuation_close": 17.92,
       "total_market_cap": 1863680000.0,
       "market_cap_yi": 18.6368,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "003009",
+      "company_name": "中天火箭",
+      "pe_ttm": -168.11253289,
+      "pe_date": "2026-12-14",
+      "valuation_close": 39.53,
+      "total_market_cap": 6511279533.54,
+      "market_cap_yi": 65.1127953354,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -11085,6 +12285,16 @@
       "valuation_close": 14.08,
       "total_market_cap": 3213318141.44,
       "market_cap_yi": 32.1331814144,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "003021",
+      "company_name": "兆威机电",
+      "pe_ttm": 124.40841687,
+      "pe_date": "2026-12-14",
+      "valuation_close": 90.8,
+      "total_market_cap": 24341632220.0,
+      "market_cap_yi": 243.4163222,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -11198,6 +12408,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "003036",
+      "company_name": "泰坦股份",
+      "pe_ttm": 169.76272059,
+      "pe_date": "2026-12-14",
+      "valuation_close": 26.59,
+      "total_market_cap": 5759702284.46,
+      "market_cap_yi": 57.5970228446,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "003037",
+      "company_name": "三和管桩",
+      "pe_ttm": -103.13896198,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.24,
+      "total_market_cap": 3139151312.72,
+      "market_cap_yi": 31.3915131272,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "003038",
       "company_name": "鑫铂股份",
       "pe_ttm": -5.85020557,
@@ -11215,6 +12445,26 @@
       "valuation_close": 13.19,
       "total_market_cap": 8145072048.7,
       "market_cap_yi": 81.450720487,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "003040",
+      "company_name": "楚天龙",
+      "pe_ttm": -147.82057103,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.79,
+      "total_market_cap": 5897929081.88,
+      "market_cap_yi": 58.9792908188,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "003041",
+      "company_name": "真爱美家",
+      "pe_ttm": 118.7820228,
+      "pe_date": "2026-12-14",
+      "valuation_close": 32.9,
+      "total_market_cap": 4737600000.0,
+      "market_cap_yi": 47.376,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -11415,6 +12665,16 @@
       "valuation_close": 8.9,
       "total_market_cap": 77390756740.5,
       "market_cap_yi": 773.907567405,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600048",
+      "company_name": "保利发展",
+      "pe_ttm": 109.66035273,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.4,
+      "total_market_cap": 64640394457.2,
+      "market_cap_yi": 646.403944572,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -11638,6 +12898,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600088",
+      "company_name": "中视传媒",
+      "pe_ttm": -190.21944762,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.23,
+      "total_market_cap": 4863949272.0,
+      "market_cap_yi": 48.63949272,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600094",
       "company_name": "大名城",
       "pe_ttm": -71.23680171,
@@ -11668,6 +12938,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600097",
+      "company_name": "开创国际",
+      "pe_ttm": -148.94616881,
+      "pe_date": "2026-12-14",
+      "valuation_close": 8.22,
+      "total_market_cap": 1980498514.98,
+      "market_cap_yi": 19.8049851498,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600098",
       "company_name": "广州发展",
       "pe_ttm": 14.89691911,
@@ -11688,6 +12968,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600100",
+      "company_name": "同方股份",
+      "pe_ttm": 188.58625534,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.3,
+      "total_market_cap": 21106875591.9,
+      "market_cap_yi": 211.068755919,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600101",
       "company_name": "明星电力",
       "pe_ttm": 24.01772125,
@@ -11698,6 +12988,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600103",
+      "company_name": "青山纸业",
+      "pe_ttm": 134.45322721,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.36,
+      "total_market_cap": 7433425597.92,
+      "market_cap_yi": 74.3342559792,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600105",
       "company_name": "永鼎股份",
       "pe_ttm": 49.76640803,
@@ -11705,6 +13005,16 @@
       "valuation_close": 22.04,
       "total_market_cap": 32222365436.08,
       "market_cap_yi": 322.2236543608,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600108",
+      "company_name": "亚盛集团",
+      "pe_ttm": 122.65018774,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.22,
+      "total_market_cap": 6269066689.62,
+      "market_cap_yi": 62.6906668962,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -11798,6 +13108,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600126",
+      "company_name": "杭钢股份",
+      "pe_ttm": -127.32856276,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.51,
+      "total_market_cap": 21985500930.33,
+      "market_cap_yi": 219.85500930330002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600128",
       "company_name": "苏豪弘业",
       "pe_ttm": 70.67919087,
@@ -11875,6 +13195,26 @@
       "valuation_close": 11.87,
       "total_market_cap": 31647635950.95,
       "market_cap_yi": 316.4763595095,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600148",
+      "company_name": "长春一东",
+      "pe_ttm": 100.64148472,
+      "pe_date": "2026-12-14",
+      "valuation_close": 13.17,
+      "total_market_cap": 1863771646.5,
+      "market_cap_yi": 18.637716465,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600149",
+      "company_name": "廊坊发展",
+      "pe_ttm": 135.03671254,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.54,
+      "total_market_cap": 1725926400.0,
+      "market_cap_yi": 17.259264,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -11968,6 +13308,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600162",
+      "company_name": "香江控股",
+      "pe_ttm": -132.35296743,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.64,
+      "total_market_cap": 11897114764.08,
+      "market_cap_yi": 118.9711476408,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600163",
       "company_name": "中闽能源",
       "pe_ttm": 17.84277738,
@@ -11975,6 +13325,16 @@
       "valuation_close": 4.89,
       "total_market_cap": 9305651139.27,
       "market_cap_yi": 93.0565113927,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600165",
+      "company_name": "宁科生物",
+      "pe_ttm": -140.33084871,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.64,
+      "total_market_cap": 4265933166.0,
+      "market_cap_yi": 42.65933166,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -12088,6 +13448,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600184",
+      "company_name": "光电股份",
+      "pe_ttm": 197.58120936,
+      "pe_date": "2026-12-14",
+      "valuation_close": 13.27,
+      "total_market_cap": 7732793500.36,
+      "market_cap_yi": 77.32793500359999,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600185",
       "company_name": "珠免集团",
       "pe_ttm": -21.52816357,
@@ -12105,6 +13475,16 @@
       "valuation_close": 9.34,
       "total_market_cap": 16744421746.94,
       "market_cap_yi": 167.4442174694,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600189",
+      "company_name": "泉阳泉",
+      "pe_ttm": 180.57421971,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.41,
+      "total_market_cap": 6730011410.92,
+      "market_cap_yi": 67.3001141092,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -12178,6 +13558,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600202",
+      "company_name": "哈空调",
+      "pe_ttm": 150.57588796,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.81,
+      "total_market_cap": 1843868632.32,
+      "market_cap_yi": 18.4386863232,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600203",
       "company_name": "福日电子",
       "pe_ttm": -78.10469032,
@@ -12185,6 +13575,16 @@
       "valuation_close": 8.1,
       "total_market_cap": 4803203464.2,
       "market_cap_yi": 48.032034642,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600206",
+      "company_name": "有研新材",
+      "pe_ttm": 121.65854193,
+      "pe_date": "2026-12-14",
+      "valuation_close": 40.63,
+      "total_market_cap": 34395461879.16,
+      "market_cap_yi": 343.9546187916,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -12388,6 +13788,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600235",
+      "company_name": "民丰特纸",
+      "pe_ttm": 133.16157887,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.86,
+      "total_market_cap": 2058618000.0,
+      "market_cap_yi": 20.58618,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600236",
       "company_name": "桂冠电力",
       "pe_ttm": 20.69556414,
@@ -12465,6 +13875,16 @@
       "valuation_close": 1.84,
       "total_market_cap": 5858860048.8,
       "market_cap_yi": 58.588600488000004,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600255",
+      "company_name": "鑫科材料",
+      "pe_ttm": 118.27057473,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.07,
+      "total_market_cap": 5544871151.85,
+      "market_cap_yi": 55.448711518500005,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -12575,6 +13995,16 @@
       "valuation_close": 7.31,
       "total_market_cap": 13544586703.78,
       "market_cap_yi": 135.4458670378,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600272",
+      "company_name": "开开实业",
+      "pe_ttm": 112.94421494,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.25,
+      "total_market_cap": 3217486326.25,
+      "market_cap_yi": 32.1748632625,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -12798,6 +14228,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600313",
+      "company_name": "农发种业",
+      "pe_ttm": 106.97533242,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.84,
+      "total_market_cap": 6782423978.96,
+      "market_cap_yi": 67.8242397896,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600315",
       "company_name": "上海家化",
       "pe_ttm": 19.70525653,
@@ -12805,6 +14245,16 @@
       "valuation_close": 19.6,
       "total_market_cap": 13175629208.0,
       "market_cap_yi": 131.75629208,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600318",
+      "company_name": "新力金融",
+      "pe_ttm": 103.85626842,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.94,
+      "total_market_cap": 3045602134.08,
+      "market_cap_yi": 30.4560213408,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -12918,6 +14368,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600333",
+      "company_name": "长春燃气",
+      "pe_ttm": 163.39618924,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.36,
+      "total_market_cap": 3264404466.24,
+      "market_cap_yi": 32.6440446624,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600335",
       "company_name": "国机汽车",
       "pe_ttm": 15.85673956,
@@ -12945,6 +14405,16 @@
       "valuation_close": 10,
       "total_market_cap": 9142101680.0,
       "market_cap_yi": 91.4210168,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600339",
+      "company_name": "中油工程",
+      "pe_ttm": 137.80666425,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.91,
+      "total_market_cap": 16246959140.61,
+      "market_cap_yi": 162.4695914061,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -13228,6 +14698,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600391",
+      "company_name": "航发科技",
+      "pe_ttm": 188.47212245,
+      "pe_date": "2026-12-14",
+      "valuation_close": 34.25,
+      "total_market_cap": 11306930819.75,
+      "market_cap_yi": 113.0693081975,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600392",
       "company_name": "盛和资源",
       "pe_ttm": 20.97959033,
@@ -13418,6 +14898,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600433",
+      "company_name": "冠豪高新",
+      "pe_ttm": 155.21080559,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.88,
+      "total_market_cap": 5040804191.04,
+      "market_cap_yi": 50.4080419104,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600435",
+      "company_name": "北方导航",
+      "pe_ttm": -181.67919876,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.11,
+      "total_market_cap": 13777579093.39,
+      "market_cap_yi": 137.7757909339,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600438",
       "company_name": "通威股份",
       "pe_ttm": -4.8721957,
@@ -13548,6 +15048,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600467",
+      "company_name": "好当家",
+      "pe_ttm": 160.65048673,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.88,
+      "total_market_cap": 5668657899.52,
+      "market_cap_yi": 56.6865789952,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600468",
+      "company_name": "百利电气",
+      "pe_ttm": 122.44095436,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.35,
+      "total_market_cap": 5819383967.35,
+      "market_cap_yi": 58.1938396735,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600469",
       "company_name": "风神股份",
       "pe_ttm": 37.99135606,
@@ -13575,6 +15095,16 @@
       "valuation_close": 11.54,
       "total_market_cap": 10973990753.7,
       "market_cap_yi": 109.73990753700001,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600477",
+      "company_name": "杭萧钢构",
+      "pe_ttm": 165.97438227,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.14,
+      "total_market_cap": 5048192453.04,
+      "market_cap_yi": 50.4819245304,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -13648,6 +15178,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600488",
+      "company_name": "津药药业",
+      "pe_ttm": 104.06907022,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.49,
+      "total_market_cap": 4902571193.2,
+      "market_cap_yi": 49.025711932,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600490",
       "company_name": "鹏欣资源",
       "pe_ttm": 13.95729829,
@@ -13655,6 +15195,16 @@
       "valuation_close": 5.03,
       "total_market_cap": 11130822007.37,
       "market_cap_yi": 111.30822007370001,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600495",
+      "company_name": "晋西车轴",
+      "pe_ttm": 123.95711605,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.85,
+      "total_market_cap": 4651534911.1,
+      "market_cap_yi": 46.515349111000006,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -13675,6 +15225,16 @@
       "valuation_close": 6.89,
       "total_market_cap": 34728221527.87,
       "market_cap_yi": 347.28221527870005,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600498",
+      "company_name": "烽火通信",
+      "pe_ttm": 173.28393397,
+      "pe_date": "2026-12-14",
+      "valuation_close": 30.35,
+      "total_market_cap": 41220383078.7,
+      "market_cap_yi": 412.20383078699996,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -13725,6 +15285,16 @@
       "valuation_close": 1.9,
       "total_market_cap": 3044351000.0,
       "market_cap_yi": 30.44351,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600506",
+      "company_name": "统一股份",
+      "pe_ttm": 130.46793479,
+      "pe_date": "2026-12-14",
+      "valuation_close": 14.82,
+      "total_market_cap": 3699436779.48,
+      "market_cap_yi": 36.9943677948,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -13798,6 +15368,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600515",
+      "company_name": "海南机场",
+      "pe_ttm": 195.34166581,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.4,
+      "total_market_cap": 27420743044.8,
+      "market_cap_yi": 274.20743044799997,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600517",
       "company_name": "国网英大",
       "pe_ttm": 16.24924004,
@@ -13805,6 +15385,26 @@
       "valuation_close": 4.48,
       "total_market_cap": 25618592133.12,
       "market_cap_yi": 256.1859213312,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600518",
+      "company_name": "康美药业",
+      "pe_ttm": 187.63111992,
+      "pe_date": "2026-12-14",
+      "valuation_close": 1.23,
+      "total_market_cap": 17009542928.7,
+      "market_cap_yi": 170.095429287,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600520",
+      "company_name": "三佳科技",
+      "pe_ttm": 139.59406767,
+      "pe_date": "2026-12-14",
+      "valuation_close": 21.43,
+      "total_market_cap": 3424269698.0,
+      "market_cap_yi": 34.24269698,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -13855,6 +15455,16 @@
       "valuation_close": 4.21,
       "total_market_cap": 3740474866.4,
       "market_cap_yi": 37.404748664,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600527",
+      "company_name": "江南高纤",
+      "pe_ttm": 105.71274436,
+      "pe_date": "2026-12-14",
+      "valuation_close": 1.86,
+      "total_market_cap": 3221075277.72,
+      "market_cap_yi": 32.2107527772,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -14128,6 +15738,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600571",
+      "company_name": "信雅达",
+      "pe_ttm": -112.68823817,
+      "pe_date": "2026-12-14",
+      "valuation_close": 11.64,
+      "total_market_cap": 5427945116.76,
+      "market_cap_yi": 54.2794511676,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600572",
       "company_name": "康恩贝",
       "pe_ttm": 23.42869832,
@@ -14155,6 +15775,16 @@
       "valuation_close": 3.04,
       "total_market_cap": 21787048196.8,
       "market_cap_yi": 217.87048196799998,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600576",
+      "company_name": "祥源文旅",
+      "pe_ttm": 143.9198366,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.63,
+      "total_market_cap": 5937107717.2,
+      "market_cap_yi": 59.371077172,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -14318,6 +15948,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600597",
+      "company_name": "光明乳业",
+      "pe_ttm": -125.4379926,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.88,
+      "total_market_cap": 9483899489.44,
+      "market_cap_yi": 94.8389948944,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600598",
       "company_name": "北大荒",
       "pe_ttm": -56.36066171,
@@ -14368,6 +16008,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600605",
+      "company_name": "汇通能源",
+      "pe_ttm": 140.39742496,
+      "pe_date": "2026-12-14",
+      "valuation_close": 22.43,
+      "total_market_cap": 4626914882.47,
+      "market_cap_yi": 46.269148824700004,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600606",
       "company_name": "绿地控股",
       "pe_ttm": -0.7775298,
@@ -14385,6 +16035,16 @@
       "valuation_close": 3.14,
       "total_market_cap": 4096313872.12,
       "market_cap_yi": 40.963138721199996,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600610",
+      "company_name": "中毅达",
+      "pe_ttm": 114.0065564,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.26,
+      "total_market_cap": 6706179027.3,
+      "market_cap_yi": 67.061790273,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -14748,6 +16408,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600671",
+      "company_name": "天目药业",
+      "pe_ttm": 139.96271795,
+      "pe_date": "2026-12-14",
+      "valuation_close": 13.24,
+      "total_market_cap": 1612352437.4,
+      "market_cap_yi": 16.123524374000002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600675",
       "company_name": "中华企业",
       "pe_ttm": -18.40107509,
@@ -14765,6 +16435,16 @@
       "valuation_close": 5.07,
       "total_market_cap": 5214459226.08,
       "market_cap_yi": 52.144592260799996,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600679",
+      "company_name": "上海凤凰",
+      "pe_ttm": 109.56219259,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.89,
+      "total_market_cap": 4898460399.53,
+      "market_cap_yi": 48.9846039953,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -14825,6 +16505,16 @@
       "valuation_close": 8.33,
       "total_market_cap": 5973004983.61,
       "market_cap_yi": 59.730049836099994,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600689",
+      "company_name": "上海三毛",
+      "pe_ttm": 156.66206093,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.39,
+      "total_market_cap": 2088300053.77,
+      "market_cap_yi": 20.8830005377,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -14918,6 +16608,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600707",
+      "company_name": "彩虹股份",
+      "pe_ttm": 196.7869174,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.53,
+      "total_market_cap": 23432184949.96,
+      "market_cap_yi": 234.32184949959998,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600708",
       "company_name": "光明地产",
       "pe_ttm": -1.2767065,
@@ -14965,6 +16665,16 @@
       "valuation_close": 5.04,
       "total_market_cap": 6593149790.64,
       "market_cap_yi": 65.9314979064,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600714",
+      "company_name": "金瑞矿业",
+      "pe_ttm": 152.75373816,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.82,
+      "total_market_cap": 3694419819.86,
+      "market_cap_yi": 36.9441981986,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -15018,6 +16728,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600721",
+      "company_name": "百花医药",
+      "pe_ttm": 131.00370372,
+      "pe_date": "2026-12-14",
+      "valuation_close": 8.46,
+      "total_market_cap": 3253272992.1,
+      "market_cap_yi": 32.532729921,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600722",
+      "company_name": "金牛化工",
+      "pe_ttm": 137.66107836,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.65,
+      "total_market_cap": 8606043901.4,
+      "market_cap_yi": 86.060439014,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600724",
       "company_name": "宁波富达",
       "pe_ttm": 35.11265607,
@@ -15025,6 +16755,26 @@
       "valuation_close": 4.44,
       "total_market_cap": 6416870355.24,
       "market_cap_yi": 64.1687035524,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600725",
+      "company_name": "云维股份",
+      "pe_ttm": -140.8705569,
+      "pe_date": "2026-12-14",
+      "valuation_close": 2.72,
+      "total_market_cap": 3352318400.0,
+      "market_cap_yi": 33.523184,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600726",
+      "company_name": "华电能源",
+      "pe_ttm": 101.26968024,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.6,
+      "total_market_cap": 36373746566.0,
+      "market_cap_yi": 363.73746566,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -15188,6 +16938,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600749",
+      "company_name": "西藏旅游",
+      "pe_ttm": 120.61979099,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.72,
+      "total_market_cap": 2887001376.24,
+      "market_cap_yi": 28.8700137624,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600750",
       "company_name": "华润江中",
       "pe_ttm": 18.1855011,
@@ -15298,6 +17058,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600770",
+      "company_name": "综艺股份",
+      "pe_ttm": 123.11799012,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.36,
+      "total_market_cap": 6968000000.0,
+      "market_cap_yi": 69.68,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600771",
       "company_name": "广誉远",
       "pe_ttm": 92.595336,
@@ -15328,6 +17098,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600775",
+      "company_name": "南京熊猫",
+      "pe_ttm": 126.74140676,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.31,
+      "total_market_cap": 8507836704.99,
+      "market_cap_yi": 85.0783670499,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600776",
       "company_name": "东方通信",
       "pe_ttm": 55.92536781,
@@ -15345,6 +17125,16 @@
       "valuation_close": 4.06,
       "total_market_cap": 27610013049.5,
       "market_cap_yi": 276.100130495,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600778",
+      "company_name": "友好集团",
+      "pe_ttm": 144.96612585,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.61,
+      "total_market_cap": 1435975132.72,
+      "market_cap_yi": 14.3597513272,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -15538,6 +17328,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600805",
+      "company_name": "悦达投资",
+      "pe_ttm": 156.83709814,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.01,
+      "total_market_cap": 3412086920.94,
+      "market_cap_yi": 34.1208692094,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600807",
       "company_name": "济高发展",
       "pe_ttm": -9.44023653,
@@ -15645,6 +17445,16 @@
       "valuation_close": 5.4,
       "total_market_cap": 10097659006.2,
       "market_cap_yi": 100.97659006200001,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600822",
+      "company_name": "上海物贸",
+      "pe_ttm": 171.80992184,
+      "pe_date": "2026-12-14",
+      "valuation_close": 7.97,
+      "total_market_cap": 3952904124.58,
+      "market_cap_yi": 39.5290412458,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -15938,6 +17748,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600865",
+      "company_name": "百大集团",
+      "pe_ttm": 168.05047545,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.61,
+      "total_market_cap": 3615669436.76,
+      "market_cap_yi": 36.156694367600004,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600867",
       "company_name": "通化东宝",
       "pe_ttm": 27.24299114,
@@ -15955,6 +17775,16 @@
       "valuation_close": 2.37,
       "total_market_cap": 4498612369.23,
       "market_cap_yi": 44.9861236923,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600869",
+      "company_name": "远东股份",
+      "pe_ttm": 183.5557635,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.54,
+      "total_market_cap": 27830683434.84,
+      "market_cap_yi": 278.3068343484,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -16278,6 +18108,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "600959",
+      "company_name": "江苏有线",
+      "pe_ttm": 138.1349253,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3,
+      "total_market_cap": 15002153058.0,
+      "market_cap_yi": 150.02153058,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "600961",
       "company_name": "株冶集团",
       "pe_ttm": 6.80767378,
@@ -16355,6 +18195,16 @@
       "valuation_close": 6.59,
       "total_market_cap": 7908032185.56,
       "market_cap_yi": 79.0803218556,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "600973",
+      "company_name": "宝胜股份",
+      "pe_ttm": 123.85134184,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.09,
+      "total_market_cap": 6980254202.32,
+      "market_cap_yi": 69.80254202319999,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -16555,6 +18405,16 @@
       "valuation_close": 4.6,
       "total_market_cap": 4423593312.0,
       "market_cap_yi": 44.23593312,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "601003",
+      "company_name": "柳钢股份",
+      "pe_ttm": 196.25524593,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.25,
+      "total_market_cap": 8561220755.75,
+      "market_cap_yi": 85.6122075575,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -16805,6 +18665,16 @@
       "valuation_close": 11.67,
       "total_market_cap": 20959320000.0,
       "market_cap_yi": 209.5932,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "601099",
+      "company_name": "太平洋",
+      "pe_ttm": 173.68582321,
+      "pe_date": "2026-12-14",
+      "valuation_close": 3.14,
+      "total_market_cap": 21403233401.8,
+      "market_cap_yi": 214.032334018,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -17085,6 +18955,16 @@
       "valuation_close": 28.89,
       "total_market_cap": 29184185223.27,
       "market_cap_yi": 291.8418522327,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "601212",
+      "company_name": "白银有色",
+      "pe_ttm": 188.16713076,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.49,
+      "total_market_cap": 33247437554.39,
+      "market_cap_yi": 332.4743755439,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -18168,6 +20048,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603009",
+      "company_name": "北特科技",
+      "pe_ttm": 188.96059793,
+      "pe_date": "2026-12-14",
+      "valuation_close": 70.89,
+      "total_market_cap": 24555573985.35,
+      "market_cap_yi": 245.55573985349997,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603010",
       "company_name": "万盛股份",
       "pe_ttm": -4.72490457,
@@ -18468,6 +20358,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603048",
+      "company_name": "浙江黎明",
+      "pe_ttm": 140.48103851,
+      "pe_date": "2026-12-14",
+      "valuation_close": 18.98,
+      "total_market_cap": 2832954800.0,
+      "market_cap_yi": 28.329548,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603049",
       "company_name": "中策橡胶",
       "pe_ttm": 9.99334755,
@@ -18485,6 +20385,16 @@
       "valuation_close": 13.83,
       "total_market_cap": 5577904439.19,
       "market_cap_yi": 55.779044391899994,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603052",
+      "company_name": "可川科技",
+      "pe_ttm": -103.27311623,
+      "pe_date": "2026-12-14",
+      "valuation_close": 33.21,
+      "total_market_cap": 6240068735.22,
+      "market_cap_yi": 62.4006873522,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -18568,6 +20478,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603065",
+      "company_name": "宿迁联盛",
+      "pe_ttm": -108.90898008,
+      "pe_date": "2026-12-14",
+      "valuation_close": 11.88,
+      "total_market_cap": 4977334755.36,
+      "market_cap_yi": 49.7733475536,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603066",
       "company_name": "音飞储存",
       "pe_ttm": 23.49869484,
@@ -18648,6 +20568,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603076",
+      "company_name": "乐惠国际",
+      "pe_ttm": 109.07221034,
+      "pe_date": "2026-12-14",
+      "valuation_close": 18.31,
+      "total_market_cap": 2210041608.64,
+      "market_cap_yi": 22.1004160864,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603077",
       "company_name": "和邦生物",
       "pe_ttm": -95.54289854,
@@ -18655,6 +20585,16 @@
       "valuation_close": 1.9,
       "total_market_cap": 16780349183.2,
       "market_cap_yi": 167.80349183200002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603078",
+      "company_name": "江化微",
+      "pe_ttm": 104.96475537,
+      "pe_date": "2026-12-14",
+      "valuation_close": 25.52,
+      "total_market_cap": 9841462568.96,
+      "market_cap_yi": 98.41462568959999,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -18715,6 +20655,16 @@
       "valuation_close": 7.79,
       "total_market_cap": 3093409000.0,
       "market_cap_yi": 30.93409,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603086",
+      "company_name": "先达股份",
+      "pe_ttm": -182.75032457,
+      "pe_date": "2026-12-14",
+      "valuation_close": 4.64,
+      "total_market_cap": 2017532983.52,
+      "market_cap_yi": 20.1753298352,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -18878,6 +20828,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603106",
+      "company_name": "恒银科技",
+      "pe_ttm": 142.72225622,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.6,
+      "total_market_cap": 3435432000.0,
+      "market_cap_yi": 34.35432,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603107",
       "company_name": "上海汽配",
       "pe_ttm": 26.91153853,
@@ -18958,6 +20918,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603118",
+      "company_name": "共进股份",
+      "pe_ttm": 104.10846359,
+      "pe_date": "2026-12-14",
+      "valuation_close": 13.75,
+      "total_market_cap": 10825050582.5,
+      "market_cap_yi": 108.250505825,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603119",
       "company_name": "浙江荣泰",
       "pe_ttm": 83.07200845,
@@ -18985,6 +20955,16 @@
       "valuation_close": 10.19,
       "total_market_cap": 3449658555.85,
       "market_cap_yi": 34.4965855585,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603122",
+      "company_name": "合富中国",
+      "pe_ttm": -157.61169829,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.65,
+      "total_market_cap": 4239260541.45,
+      "market_cap_yi": 42.3926054145,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -19065,6 +21045,16 @@
       "valuation_close": 15.47,
       "total_market_cap": 15129660000.0,
       "market_cap_yi": 151.2966,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603135",
+      "company_name": "中重科技",
+      "pe_ttm": 122.1080259,
+      "pe_date": "2026-12-14",
+      "valuation_close": 8.12,
+      "total_market_cap": 5161254537.6,
+      "market_cap_yi": 51.61254537600001,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -19398,6 +21388,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603191",
+      "company_name": "望变电气",
+      "pe_ttm": -142.2728512,
+      "pe_date": "2026-12-14",
+      "valuation_close": 13.53,
+      "total_market_cap": 4728164250.48,
+      "market_cap_yi": 47.2816425048,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603192",
       "company_name": "汇得科技",
       "pe_ttm": 42.36198072,
@@ -19478,6 +21478,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603200",
+      "company_name": "上海洗霸",
+      "pe_ttm": -148.15474469,
+      "pe_date": "2026-12-14",
+      "valuation_close": 41.96,
+      "total_market_cap": 7363145121.88,
+      "market_cap_yi": 73.6314512188,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603201",
       "company_name": "常润股份",
       "pe_ttm": 12.62972139,
@@ -19515,6 +21525,16 @@
       "valuation_close": 19.72,
       "total_market_cap": 3076320000.0,
       "market_cap_yi": 30.7632,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603206",
+      "company_name": "嘉环科技",
+      "pe_ttm": 120.73823495,
+      "pe_date": "2026-12-14",
+      "valuation_close": 14.14,
+      "total_market_cap": 4315527830.32,
+      "market_cap_yi": 43.1552783032,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -19558,6 +21578,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603211",
+      "company_name": "晋拓股份",
+      "pe_ttm": 103.58702888,
+      "pe_date": "2026-12-14",
+      "valuation_close": 16.34,
+      "total_market_cap": 4441342720.0,
+      "market_cap_yi": 44.4134272,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603212",
       "company_name": "赛伍技术",
       "pe_ttm": -23.54078839,
@@ -19578,6 +21608,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603215",
+      "company_name": "比依股份",
+      "pe_ttm": -156.51879456,
+      "pe_date": "2026-12-14",
+      "valuation_close": 14.65,
+      "total_market_cap": 3143817892.7,
+      "market_cap_yi": 31.438178927,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603216",
+      "company_name": "梦天家居",
+      "pe_ttm": 182.24562939,
+      "pe_date": "2026-12-14",
+      "valuation_close": 15.64,
+      "total_market_cap": 3482871600.0,
+      "market_cap_yi": 34.828716,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603217",
       "company_name": "元利科技",
       "pe_ttm": 19.85984321,
@@ -19595,6 +21645,16 @@
       "valuation_close": 8.4,
       "total_market_cap": 8650710600.0,
       "market_cap_yi": 86.507106,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603219",
+      "company_name": "富佳股份",
+      "pe_ttm": 102.4211047,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.61,
+      "total_market_cap": 7079254000.0,
+      "market_cap_yi": 70.79254,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -19888,6 +21948,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603273",
+      "company_name": "天元智能",
+      "pe_ttm": 141.55708184,
+      "pe_date": "2026-12-14",
+      "valuation_close": 14.66,
+      "total_market_cap": 3158253644.0,
+      "market_cap_yi": 31.58253644,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603275",
       "company_name": "众辰科技",
       "pe_ttm": 28.01008986,
@@ -19998,6 +22068,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603290",
+      "company_name": "斯达半导",
+      "pe_ttm": 132.60013576,
+      "pe_date": "2026-12-14",
+      "valuation_close": 65.61,
+      "total_market_cap": 15711854104.26,
+      "market_cap_yi": 157.11854104260001,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603291",
       "company_name": "联合水务",
       "pe_ttm": 32.62103603,
@@ -20085,6 +22165,16 @@
       "valuation_close": 12.74,
       "total_market_cap": 14723727003.44,
       "market_cap_yi": 147.2372700344,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603306",
+      "company_name": "华懋科技",
+      "pe_ttm": 168.76324338,
+      "pe_date": "2026-12-14",
+      "valuation_close": 43.08,
+      "total_market_cap": 14194821572.64,
+      "market_cap_yi": 141.9482157264,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -20185,6 +22275,26 @@
       "valuation_close": 15.88,
       "total_market_cap": 16865784554.44,
       "market_cap_yi": 168.6578455444,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603318",
+      "company_name": "水发燃气",
+      "pe_ttm": 104.74831033,
+      "pe_date": "2026-12-14",
+      "valuation_close": 7.37,
+      "total_market_cap": 4087941616.66,
+      "market_cap_yi": 40.879416166599995,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603319",
+      "company_name": "美湖股份",
+      "pe_ttm": 133.53902682,
+      "pe_date": "2026-12-14",
+      "valuation_close": 18.87,
+      "total_market_cap": 6413837104.86,
+      "market_cap_yi": 64.13837104859999,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -20438,6 +22548,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603353",
+      "company_name": "和顺石油",
+      "pe_ttm": 111.61867823,
+      "pe_date": "2026-12-14",
+      "valuation_close": 23.7,
+      "total_market_cap": 4038906600.0,
+      "market_cap_yi": 40.389066,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603355",
       "company_name": "莱克电气",
       "pe_ttm": 43.06202012,
@@ -20455,6 +22575,16 @@
       "valuation_close": 11.69,
       "total_market_cap": 1558744600.0,
       "market_cap_yi": 15.587446,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603357",
+      "company_name": "设计总院",
+      "pe_ttm": 199.5557272,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.1,
+      "total_market_cap": 3419313843.3,
+      "market_cap_yi": 34.193138433,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -20625,6 +22755,16 @@
       "valuation_close": 4.58,
       "total_market_cap": 1743445553.44,
       "market_cap_yi": 17.4344555344,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603386",
+      "company_name": "骏亚科技",
+      "pe_ttm": 102.68078206,
+      "pe_date": "2026-12-14",
+      "valuation_close": 15.56,
+      "total_market_cap": 5077579033.6,
+      "market_cap_yi": 50.77579033600001,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -20908,6 +23048,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603496",
+      "company_name": "恒为科技",
+      "pe_ttm": 199.05847913,
+      "pe_date": "2026-12-14",
+      "valuation_close": 21.89,
+      "total_market_cap": 7009380329.27,
+      "market_cap_yi": 70.0938032927,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603499",
       "company_name": "翔港科技",
       "pe_ttm": 31.36296825,
@@ -20925,6 +23075,16 @@
       "valuation_close": 12.28,
       "total_market_cap": 4086621351.4,
       "market_cap_yi": 40.866213514,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603505",
+      "company_name": "金石资源",
+      "pe_ttm": 133.28584461,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.88,
+      "total_market_cap": 9157356685.44,
+      "market_cap_yi": 91.5735668544,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -21015,6 +23175,36 @@
       "valuation_close": 13.56,
       "total_market_cap": 3611405496.84,
       "market_cap_yi": 36.114054968400005,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603520",
+      "company_name": "司太立",
+      "pe_ttm": 120.39756257,
+      "pe_date": "2026-12-14",
+      "valuation_close": 7.3,
+      "total_market_cap": 3200392131.3,
+      "market_cap_yi": 32.003921313,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603527",
+      "company_name": "众源新材",
+      "pe_ttm": 112.96144932,
+      "pe_date": "2026-12-14",
+      "valuation_close": 7.86,
+      "total_market_cap": 2491393632.0,
+      "market_cap_yi": 24.91393632,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603528",
+      "company_name": "多伦科技",
+      "pe_ttm": -126.25292792,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.73,
+      "total_market_cap": 4750909781.63,
+      "market_cap_yi": 47.5090978163,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -21258,6 +23448,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603595",
+      "company_name": "东尼电子",
+      "pe_ttm": 111.46844049,
+      "pe_date": "2026-12-14",
+      "valuation_close": 29.26,
+      "total_market_cap": 6801262458.76,
+      "market_cap_yi": 68.0126245876,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603596",
       "company_name": "伯特利",
       "pe_ttm": 17.1307707,
@@ -21285,6 +23485,16 @@
       "valuation_close": 12.26,
       "total_market_cap": 4051110664.2,
       "market_cap_yi": 40.511106642,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603601",
+      "company_name": "再升科技",
+      "pe_ttm": 197.8327817,
+      "pe_date": "2026-12-14",
+      "valuation_close": 7.11,
+      "total_market_cap": 8122044303.81,
+      "market_cap_yi": 81.2204430381,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -21325,6 +23535,26 @@
       "valuation_close": 16.18,
       "total_market_cap": 2888401824.0,
       "market_cap_yi": 28.88401824,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603609",
+      "company_name": "禾丰股份",
+      "pe_ttm": -147.71104056,
+      "pe_date": "2026-12-14",
+      "valuation_close": 6.47,
+      "total_market_cap": 5848988262.51,
+      "market_cap_yi": 58.4898826251,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603610",
+      "company_name": "麒盛科技",
+      "pe_ttm": -111.87287854,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.48,
+      "total_market_cap": 3699352188.08,
+      "market_cap_yi": 36.993521880799996,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -21448,6 +23678,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603639",
+      "company_name": "海利尔",
+      "pe_ttm": 120.17103109,
+      "pe_date": "2026-12-14",
+      "valuation_close": 8.62,
+      "total_market_cap": 3013967794.32,
+      "market_cap_yi": 30.139677943200002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603648",
       "company_name": "畅联股份",
       "pe_ttm": 24.27691584,
@@ -21475,6 +23715,16 @@
       "valuation_close": 22.31,
       "total_market_cap": 2364860000.0,
       "market_cap_yi": 23.6486,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603656",
+      "company_name": "泰禾智能",
+      "pe_ttm": 100.09736949,
+      "pe_date": "2026-12-14",
+      "valuation_close": 16.85,
+      "total_market_cap": 3098018977.05,
+      "market_cap_yi": 30.9801897705,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -21535,6 +23785,26 @@
       "valuation_close": 61.78,
       "total_market_cap": 17384204265.04,
       "market_cap_yi": 173.8420426504,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603663",
+      "company_name": "三祥新材",
+      "pe_ttm": 117.01674865,
+      "pe_date": "2026-12-14",
+      "valuation_close": 28.7,
+      "total_market_cap": 17035462644.9,
+      "market_cap_yi": 170.354626449,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603665",
+      "company_name": "康隆达",
+      "pe_ttm": 112.18332125,
+      "pe_date": "2026-12-14",
+      "valuation_close": 20.62,
+      "total_market_cap": 3302658118.34,
+      "market_cap_yi": 33.026581183400005,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -21658,6 +23928,26 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603687",
+      "company_name": "大胜达",
+      "pe_ttm": 132.31651349,
+      "pe_date": "2026-12-14",
+      "valuation_close": 13.42,
+      "total_market_cap": 7381427614.88,
+      "market_cap_yi": 73.8142761488,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603688",
+      "company_name": "石英股份",
+      "pe_ttm": 112.54564413,
+      "pe_date": "2026-12-14",
+      "valuation_close": 31.36,
+      "total_market_cap": 16987031143.04,
+      "market_cap_yi": 169.87031143040002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603689",
       "company_name": "皖天然气",
       "pe_ttm": 11.63472356,
@@ -21685,6 +23975,16 @@
       "valuation_close": 10.8,
       "total_market_cap": 9627939504.0,
       "market_cap_yi": 96.27939504,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603696",
+      "company_name": "安记食品",
+      "pe_ttm": 145.89211679,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.93,
+      "total_market_cap": 3041136000.0,
+      "market_cap_yi": 30.41136,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -21818,6 +24118,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603721",
+      "company_name": "中广天择",
+      "pe_ttm": 107.12117063,
+      "pe_date": "2026-12-14",
+      "valuation_close": 16.74,
+      "total_market_cap": 2176200000.0,
+      "market_cap_yi": 21.762,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603722",
       "company_name": "阿科力",
       "pe_ttm": -31.89876789,
@@ -21845,6 +24155,16 @@
       "valuation_close": 20.41,
       "total_market_cap": 3787265313.0,
       "market_cap_yi": 37.87265313,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603728",
+      "company_name": "鸣志电器",
+      "pe_ttm": 199.58112308,
+      "pe_date": "2026-12-14",
+      "valuation_close": 53.12,
+      "total_market_cap": 22251038400.0,
+      "market_cap_yi": 222.510384,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -21905,6 +24225,16 @@
       "valuation_close": 25.29,
       "total_market_cap": 2493939992.49,
       "market_cap_yi": 24.9393999249,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603757",
+      "company_name": "大元泵业",
+      "pe_ttm": 120.28804528,
+      "pe_date": "2026-12-14",
+      "valuation_close": 35.03,
+      "total_market_cap": 6534750482.77,
+      "market_cap_yi": 65.3475048277,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -22075,6 +24405,16 @@
       "valuation_close": 5.17,
       "total_market_cap": 2245597167.11,
       "market_cap_yi": 22.455971671100002,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603803",
+      "company_name": "瑞斯康达",
+      "pe_ttm": -149.74454291,
+      "pe_date": "2026-12-14",
+      "valuation_close": 8.6,
+      "total_market_cap": 3653998590.2,
+      "market_cap_yi": 36.539985902,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -22408,6 +24748,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603881",
+      "company_name": "数据港",
+      "pe_ttm": 116.63839894,
+      "pe_date": "2026-12-14",
+      "valuation_close": 18.89,
+      "total_market_cap": 16284169817.11,
+      "market_cap_yi": 162.8416981711,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603882",
       "company_name": "金域医学",
       "pe_ttm": 45.42950961,
@@ -22488,6 +24838,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603896",
+      "company_name": "寿仙谷",
+      "pe_ttm": -146.12241594,
+      "pe_date": "2026-12-14",
+      "valuation_close": 12.92,
+      "total_market_cap": 2561311678.96,
+      "market_cap_yi": 25.6131167896,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603897",
       "company_name": "长城科技",
       "pe_ttm": 15.03232599,
@@ -22515,6 +24875,16 @@
       "valuation_close": 25.26,
       "total_market_cap": 23132991223.02,
       "market_cap_yi": 231.3299122302,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "603900",
+      "company_name": "莱绅通灵",
+      "pe_ttm": -133.74416659,
+      "pe_date": "2026-12-14",
+      "valuation_close": 5.26,
+      "total_market_cap": 1803674198.4,
+      "market_cap_yi": 18.036741984000003,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -22828,6 +25198,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "603976",
+      "company_name": "正川股份",
+      "pe_ttm": 166.04706377,
+      "pe_date": "2026-12-14",
+      "valuation_close": 19.91,
+      "total_market_cap": 3416845272.39,
+      "market_cap_yi": 34.168452723899996,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "603977",
       "company_name": "国泰集团",
       "pe_ttm": 26.57579606,
@@ -22998,6 +25378,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "605006",
+      "company_name": "山东玻纤",
+      "pe_ttm": 158.2687451,
+      "pe_date": "2026-12-14",
+      "valuation_close": 10.94,
+      "total_market_cap": 7150398265.76,
+      "market_cap_yi": 71.5039826576,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "605007",
       "company_name": "五洲特纸",
       "pe_ttm": 14.47282261,
@@ -23005,6 +25395,16 @@
       "valuation_close": 11.74,
       "total_market_cap": 5571535189.22,
       "market_cap_yi": 55.715351892200005,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "605008",
+      "company_name": "长鸿高科",
+      "pe_ttm": -100.49601,
+      "pe_date": "2026-12-14",
+      "valuation_close": 13.66,
+      "total_market_cap": 8823846575.24,
+      "market_cap_yi": 88.2384657524,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -23035,6 +25435,16 @@
       "valuation_close": 18.71,
       "total_market_cap": 7858430507.2,
       "market_cap_yi": 78.58430507199999,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "605018",
+      "company_name": "长华集团",
+      "pe_ttm": 144.27001528,
+      "pe_date": "2026-12-14",
+      "valuation_close": 11.1,
+      "total_market_cap": 5217730302.3,
+      "market_cap_yi": 52.177303023,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -23218,6 +25628,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "605100",
+      "company_name": "华丰股份",
+      "pe_ttm": 156.33084046,
+      "pe_date": "2026-12-14",
+      "valuation_close": 18.11,
+      "total_market_cap": 4320017352.0,
+      "market_cap_yi": 43.20017352,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "605108",
       "company_name": "同庆楼",
       "pe_ttm": 56.38769643,
@@ -23295,6 +25715,16 @@
       "valuation_close": 23.06,
       "total_market_cap": 6578445005.12,
       "market_cap_yi": 65.7844500512,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "605136",
+      "company_name": "丽人丽妆",
+      "pe_ttm": -191.91641183,
+      "pe_date": "2026-12-14",
+      "valuation_close": 8.01,
+      "total_market_cap": 3207672585.0,
+      "market_cap_yi": 32.07672585,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -23588,6 +26018,16 @@
       "market_cap_date": "2026-12-14"
     },
     {
+      "ticker": "605298",
+      "company_name": "必得科技",
+      "pe_ttm": 142.64474527,
+      "pe_date": "2026-12-14",
+      "valuation_close": 35.9,
+      "total_market_cap": 6743815000.0,
+      "market_cap_yi": 67.43815,
+      "market_cap_date": "2026-12-14"
+    },
+    {
       "ticker": "605299",
       "company_name": "舒华体育",
       "pe_ttm": 33.57482589,
@@ -23595,6 +26035,16 @@
       "valuation_close": 10.29,
       "total_market_cap": 4194814279.32,
       "market_cap_yi": 41.9481427932,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "605300",
+      "company_name": "佳禾食品",
+      "pe_ttm": 109.88460776,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.52,
+      "total_market_cap": 4325874643.44,
+      "market_cap_yi": 43.258746434399995,
       "market_cap_date": "2026-12-14"
     },
     {
@@ -23655,6 +26105,16 @@
       "valuation_close": 23.8,
       "total_market_cap": 5701686555.6,
       "market_cap_yi": 57.016865556000006,
+      "market_cap_date": "2026-12-14"
+    },
+    {
+      "ticker": "605358",
+      "company_name": "立昂微",
+      "pe_ttm": 157.78950821,
+      "pe_date": "2026-12-14",
+      "valuation_close": 28.54,
+      "total_market_cap": 22038570105.42,
+      "market_cap_yi": 220.38570105419998,
       "market_cap_date": "2026-12-14"
     },
     {

@@ -220,7 +220,7 @@ def render_st_limit_preview():
 
 def render_bottom_volume():
     st.title('底部爆量 股票监控')
-    st.caption('沪深主板 · 剔除ST · −100 ≤ PE-TTM ≤ 100 · 总市值＜800亿元 · 当日成交量 ≥ 此前20日均量的3倍')
+    st.caption('沪深主板 · 剔除ST · −200 ≤ PE-TTM ≤ 200 · 总市值＜800亿元 · 当日成交量 ≥ 此前20日均量的3倍')
     if st.button('刷新数据', help='读取云端已生成的收盘结果；不会在网页内重新扫描。'):
         st.rerun()
     folder = DATA_DIR / 'bottom-volume'

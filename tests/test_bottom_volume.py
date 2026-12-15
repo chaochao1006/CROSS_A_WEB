@@ -27,9 +27,9 @@ class BottomVolumeTests(unittest.TestCase):
             self.assertTrue(is_mainboard(code))
         for code in ['688001', '300001', '301001', '920001', '600001.HK', '200001']:
             self.assertFalse(is_mainboard(code))
-        for pe in [-100, -50, -20, -1, 0, 80, 100]:
+        for pe in [-200, -172.55, -100, -50, -20, -1, 0, 80, 100, 113.19, 200]:
             self.assertTrue(valid_pe(pe))
-        for pe in [-100.01, 100.01, None, float('nan')]:
+        for pe in [-200.01, 200.01, None, float('nan')]:
             self.assertFalse(valid_pe(pe))
         for cap in [1, 79_999_999_999]:
             self.assertTrue(valid_market_cap(cap))

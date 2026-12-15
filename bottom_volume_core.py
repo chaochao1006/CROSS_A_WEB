@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 RULES = {
-    'pe_min': -100, 'pe_max': 100, 'market_cap_max_yuan': 80_000_000_000, 'volume_min': 3,
+    'pe_min': -200, 'pe_max': 200, 'market_cap_max_yuan': 80_000_000_000, 'volume_min': 3,
     'low_lookback': 250, 'low_position_max': .35,
     'box_lookback': 40, 'box_amplitude_max': .25,
     'ma20_change_sessions': 10, 'ma20_change_abs_max': .035,

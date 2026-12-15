@@ -4,10 +4,10 @@
   "data_interval": "1d",
   "data_date": "2026-12-14",
   "previous_session": "2026-12-11",
-  "run_time_cn": "2026-12-15T15:53:43.058228+08:00",
+  "run_time_cn": "2026-12-15T17:40:58.668964+08:00",
   "rules": {
-    "pe_min": -100,
-    "pe_max": 100,
+    "pe_min": -200,
+    "pe_max": 200,
     "market_cap_max_yuan": 80000000000,
     "volume_min": 3,
     "low_lookback": 250,
@@ -21,23 +21,23 @@
   },
   "master_count": 3193,
   "excluded_st_count": 140,
-  "excluded_pe_count": 504,
+  "excluded_pe_count": 255,
   "missing_pe_count": 0,
-  "excluded_market_cap_count": 165,
+  "excluded_market_cap_count": 168,
   "missing_market_cap_count": 0,
-  "stock_pool_count": 2384,
-  "evaluated_count": 2384,
+  "stock_pool_count": 2630,
+  "evaluated_count": 2630,
   "failure_count": 0,
   "exclusion_counts": {
-    "放量不足3倍": 2313,
-    "此前40日振幅超过25%": 26,
-    "不在250日低位区域": 14,
+    "放量不足3倍": 2547,
+    "此前40日振幅超过25%": 35,
+    "不在250日低位区域": 16,
     "放量转弱，已排除": 1,
     "历史不足251根日线": 24,
     "MA20近10日变化超过±3.5%": 2
   },
   "category_counts": {
-    "低位放量异动": 4
+    "低位放量异动": 5
   },
   "records": [
     {
@@ -66,6 +66,31 @@
       "rank": 1
     },
     {
+      "ticker": "001338",
+      "company_name": "永顺泰",
+      "pe_ttm": 113.19415545,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.11,
+      "total_market_cap": 4570767897.74,
+      "market_cap_yi": 45.7076789774,
+      "market_cap_date": "2026-12-14",
+      "data_date": "2026-12-14",
+      "category": "低位放量异动",
+      "close": 9.11,
+      "change_pct": 0.1098901098901095,
+      "volume": 31315855.0,
+      "average_volume20": 7308022.5,
+      "volume_multiple20": 4.285133905923251,
+      "volume_label": "爆量",
+      "low_position_pct": 25.78783231678754,
+      "box_amplitude_pct": 23.783783783783786,
+      "ma20_change10_pct": -0.8754623921085058,
+      "box_high": 9.16,
+      "box_low": 7.4,
+      "close_position_pct": 44.827586206896505,
+      "rank": 2
+    },
+    {
       "ticker": "600085",
       "company_name": "同仁堂",
       "pe_ttm": 40.24319883,
@@ -88,7 +113,7 @@
       "box_high": 25.92,
       "box_low": 23.05,
       "close_position_pct": 69.82248520710053,
-      "rank": 2
+      "rank": 3
     },
     {
       "ticker": "605009",
@@ -113,7 +138,7 @@
       "box_high": 25.29,
       "box_low": 20.81,
       "close_position_pct": 42.45283018867909,
-      "rank": 3
+      "rank": 4
     },
     {
       "ticker": "603811",
@@ -138,7 +163,7 @@
       "box_high": 6.95,
       "box_low": 6.1,
       "close_position_pct": 70.83333333333324,
-      "rank": 4
+      "rank": 5
     }
   ],
   "failures": [],

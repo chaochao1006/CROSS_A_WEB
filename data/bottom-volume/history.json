@@ -28,6 +28,31 @@
       "rank": 1
     },
     {
+      "ticker": "001338",
+      "company_name": "永顺泰",
+      "pe_ttm": 113.19415545,
+      "pe_date": "2026-12-14",
+      "valuation_close": 9.11,
+      "total_market_cap": 4570767897.74,
+      "market_cap_yi": 45.7076789774,
+      "market_cap_date": "2026-12-14",
+      "data_date": "2026-12-14",
+      "category": "低位放量异动",
+      "close": 9.11,
+      "change_pct": 0.1098901098901095,
+      "volume": 31315855.0,
+      "average_volume20": 7308022.5,
+      "volume_multiple20": 4.285133905923251,
+      "volume_label": "爆量",
+      "low_position_pct": 25.78783231678754,
+      "box_amplitude_pct": 23.783783783783786,
+      "ma20_change10_pct": -0.8754623921085058,
+      "box_high": 9.16,
+      "box_low": 7.4,
+      "close_position_pct": 44.827586206896505,
+      "rank": 2
+    },
+    {
       "ticker": "600085",
       "company_name": "同仁堂",
       "pe_ttm": 40.24319883,
@@ -50,7 +75,7 @@
       "box_high": 25.92,
       "box_low": 23.05,
       "close_position_pct": 69.82248520710053,
-      "rank": 2
+      "rank": 3
     },
     {
       "ticker": "605009",
@@ -75,7 +100,7 @@
       "box_high": 25.29,
       "box_low": 20.81,
       "close_position_pct": 42.45283018867909,
-      "rank": 3
+      "rank": 4
     },
     {
       "ticker": "603811",
@@ -100,7 +125,7 @@
       "box_high": 6.95,
       "box_low": 6.1,
       "close_position_pct": 70.83333333333324,
-      "rank": 4
+      "rank": 5
     }
   ],
   "history_retention": {
