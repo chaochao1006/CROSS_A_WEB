@@ -1,11 +1,12 @@
 {
   "data_date": "2026-12-15",
-  "source": "沪深交易所证券名单＋东方财富当日PE_TTM及TOTAL_MARKET_CAP（元）",
+  "source": "东方财富同日全市场估值证券名单（按主板代码筛选）＋东方财富当日PE_TTM及TOTAL_MARKET_CAP（元）",
   "master_source": {
     "data_date": "2026-12-15",
     "master_count": 3193,
-    "source": "沪深交易所证券名单",
-    "fallback": false
+    "source": "东方财富同日全市场估值证券名单（按主板代码筛选）",
+    "fallback": true,
+    "primary_error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   },
   "rules": {
     "pe_min": -200,
@@ -26,7 +27,7 @@
   "records": [
     {
       "ticker": "000002",
-      "company_name": "万  科Ａ",
+      "company_name": "万科A",
       "pe_ttm": -0.4222407,
       "pe_date": "2026-12-15",
       "valuation_close": 2.99,
@@ -36,7 +37,7 @@
     },
     {
       "ticker": "000006",
-      "company_name": "深振业Ａ",
+      "company_name": "深振业A",
       "pe_ttm": -46.34415125,
       "pe_date": "2026-12-15",
       "valuation_close": 5.06,
@@ -76,7 +77,7 @@
     },
     {
       "ticker": "000012",
-      "company_name": "南  玻Ａ",
+      "company_name": "南玻A",
       "pe_ttm": -15.42531206,
       "pe_date": "2026-12-15",
       "valuation_close": 3.11,
@@ -116,7 +117,7 @@
     },
     {
       "ticker": "000020",
-      "company_name": "深华发Ａ",
+      "company_name": "深华发A",
       "pe_ttm": 105.91736124,
       "pe_date": "2026-12-15",
       "valuation_close": 9.53,
@@ -136,7 +137,7 @@
     },
     {
       "ticker": "000025",
-      "company_name": "特  力Ａ",
+      "company_name": "特力A",
       "pe_ttm": 40.77939563,
       "pe_date": "2026-12-15",
       "valuation_close": 13.31,
@@ -196,7 +197,7 @@
     },
     {
       "ticker": "000032",
-      "company_name": "深桑达Ａ",
+      "company_name": "深桑达A",
       "pe_ttm": -133.80072417,
       "pe_date": "2026-12-15",
       "valuation_close": 10.82,
@@ -256,7 +257,7 @@
     },
     {
       "ticker": "000045",
-      "company_name": "深纺织Ａ",
+      "company_name": "深纺织A",
       "pe_ttm": 52.45325577,
       "pe_date": "2026-12-15",
       "valuation_close": 8.72,
@@ -286,7 +287,7 @@
     },
     {
       "ticker": "000050",
-      "company_name": "深天马Ａ",
+      "company_name": "深天马A",
       "pe_ttm": -9.3068549,
       "pe_date": "2026-12-15",
       "valuation_close": 5.39,
@@ -306,7 +307,7 @@
     },
     {
       "ticker": "000058",
-      "company_name": "深 赛 格",
+      "company_name": "深赛格",
       "pe_ttm": 184.31464445,
       "pe_date": "2026-12-15",
       "valuation_close": 5.75,
@@ -326,7 +327,7 @@
     },
     {
       "ticker": "000061",
-      "company_name": "农 产 品",
+      "company_name": "农产品",
       "pe_ttm": 23.76867133,
       "pe_date": "2026-12-15",
       "valuation_close": 5.45,
@@ -366,7 +367,7 @@
     },
     {
       "ticker": "000069",
-      "company_name": "华侨城Ａ",
+      "company_name": "华侨城A",
       "pe_ttm": -0.77470046,
       "pe_date": "2026-12-15",
       "valuation_close": 1.43,
@@ -386,7 +387,7 @@
     },
     {
       "ticker": "000088",
-      "company_name": "盐 田 港",
+      "company_name": "盐田港",
       "pe_ttm": 16.3277199,
       "pe_date": "2026-12-15",
       "valuation_close": 4.8,
@@ -526,7 +527,7 @@
     },
     {
       "ticker": "000402",
-      "company_name": "金 融 街",
+      "company_name": "金融街",
       "pe_ttm": -1.2911814,
       "pe_date": "2026-12-15",
       "valuation_close": 1.89,
@@ -666,7 +667,7 @@
     },
     {
       "ticker": "000429",
-      "company_name": "粤高速Ａ",
+      "company_name": "粤高速A",
       "pe_ttm": 19.14789219,
       "pe_date": "2026-12-15",
       "valuation_close": 14.31,
@@ -786,7 +787,7 @@
     },
     {
       "ticker": "000514",
-      "company_name": "渝 开 发",
+      "company_name": "渝开发",
       "pe_ttm": -18.44238367,
       "pe_date": "2026-12-15",
       "valuation_close": 3.6,
@@ -896,7 +897,7 @@
     },
     {
       "ticker": "000528",
-      "company_name": "柳    工",
+      "company_name": "柳工",
       "pe_ttm": 10.72721774,
       "pe_date": "2026-12-15",
       "valuation_close": 7.75,
@@ -916,7 +917,7 @@
     },
     {
       "ticker": "000531",
-      "company_name": "穗恒运Ａ",
+      "company_name": "穗恒运A",
       "pe_ttm": 38.11816545,
       "pe_date": "2026-12-15",
       "valuation_close": 4.98,
@@ -976,7 +977,7 @@
     },
     {
       "ticker": "000539",
-      "company_name": "粤电力Ａ",
+      "company_name": "粤电力A",
       "pe_ttm": -17.6301312,
       "pe_date": "2026-12-15",
       "valuation_close": 5.17,
@@ -1156,7 +1157,7 @@
     },
     {
       "ticker": "000563",
-      "company_name": "陕国投Ａ",
+      "company_name": "陕国投A",
       "pe_ttm": 11.16117845,
       "pe_date": "2026-12-15",
       "valuation_close": 2.74,
@@ -1176,7 +1177,7 @@
     },
     {
       "ticker": "000565",
-      "company_name": "渝三峡Ａ",
+      "company_name": "渝三峡A",
       "pe_ttm": 197.74114372,
       "pe_date": "2026-12-15",
       "valuation_close": 5.29,
@@ -1206,7 +1207,7 @@
     },
     {
       "ticker": "000570",
-      "company_name": "苏常柴Ａ",
+      "company_name": "苏常柴A",
       "pe_ttm": 25.02691282,
       "pe_date": "2026-12-15",
       "valuation_close": 4.53,
@@ -1236,7 +1237,7 @@
     },
     {
       "ticker": "000573",
-      "company_name": "粤宏远Ａ",
+      "company_name": "粤宏远A",
       "pe_ttm": 94.47348367,
       "pe_date": "2026-12-15",
       "valuation_close": 4.1,
@@ -1526,7 +1527,7 @@
     },
     {
       "ticker": "000635",
-      "company_name": "英 力 特",
+      "company_name": "英力特",
       "pe_ttm": -3.57419901,
       "pe_date": "2026-12-15",
       "valuation_close": 6.63,
@@ -1996,7 +1997,7 @@
     },
     {
       "ticker": "000726",
-      "company_name": "鲁  泰Ａ",
+      "company_name": "鲁泰A",
       "pe_ttm": 10.58071322,
       "pe_date": "2026-12-15",
       "valuation_close": 6.2,
@@ -2056,7 +2057,7 @@
     },
     {
       "ticker": "000735",
-      "company_name": "罗 牛 山",
+      "company_name": "罗牛山",
       "pe_ttm": -18.99037467,
       "pe_date": "2026-12-15",
       "valuation_close": 4.81,
@@ -2666,7 +2667,7 @@
     },
     {
       "ticker": "000876",
-      "company_name": "新 希 望",
+      "company_name": "新希望",
       "pe_ttm": -6.74580088,
       "pe_date": "2026-12-15",
       "valuation_close": 6.95,
@@ -2756,7 +2757,7 @@
     },
     {
       "ticker": "000888",
-      "company_name": "峨眉山Ａ",
+      "company_name": "峨眉山A",
       "pe_ttm": 42.15984909,
       "pe_date": "2026-12-15",
       "valuation_close": 15.92,
@@ -3006,7 +3007,7 @@
     },
     {
       "ticker": "000931",
-      "company_name": "中 关 村",
+      "company_name": "中关村",
       "pe_ttm": -53.72418198,
       "pe_date": "2026-12-15",
       "valuation_close": 3.54,
@@ -3346,7 +3347,7 @@
     },
     {
       "ticker": "000997",
-      "company_name": "新 大 陆",
+      "company_name": "新大陆",
       "pe_ttm": 18.59400195,
       "pe_date": "2026-12-15",
       "valuation_close": 18.8,
@@ -4496,7 +4497,7 @@
     },
     {
       "ticker": "002001",
-      "company_name": "新 和 成",
+      "company_name": "新和成",
       "pe_ttm": 10.78250231,
       "pe_date": "2026-12-15",
       "valuation_close": 25.65,
@@ -4716,7 +4717,7 @@
     },
     {
       "ticker": "002029",
-      "company_name": "七 匹 狼",
+      "company_name": "七匹狼",
       "pe_ttm": -36.78673536,
       "pe_date": "2026-12-15",
       "valuation_close": 6.3,
@@ -4746,7 +4747,7 @@
     },
     {
       "ticker": "002032",
-      "company_name": "苏 泊 尔",
+      "company_name": "苏泊尔",
       "pe_ttm": 23.04489868,
       "pe_date": "2026-12-15",
       "valuation_close": 57.91,
@@ -4826,7 +4827,7 @@
     },
     {
       "ticker": "002040",
-      "company_name": "南 京 港",
+      "company_name": "南京港",
       "pe_ttm": 19.80622874,
       "pe_date": "2026-12-15",
       "valuation_close": 7.67,
@@ -4856,7 +4857,7 @@
     },
     {
       "ticker": "002043",
-      "company_name": "兔 宝 宝",
+      "company_name": "兔宝宝",
       "pe_ttm": 22.00663668,
       "pe_date": "2026-12-15",
       "valuation_close": 14.51,
@@ -5196,7 +5197,7 @@
     },
     {
       "ticker": "002081",
-      "company_name": "金 螳 螂",
+      "company_name": "金螳螂",
       "pe_ttm": 28.94874263,
       "pe_date": "2026-12-15",
       "valuation_close": 4.26,
@@ -5606,7 +5607,7 @@
     },
     {
       "ticker": "002136",
-      "company_name": "安 纳 达",
+      "company_name": "安纳达",
       "pe_ttm": 94.95320636,
       "pe_date": "2026-12-15",
       "valuation_close": 9.41,
@@ -5746,7 +5747,7 @@
     },
     {
       "ticker": "002154",
-      "company_name": "报 喜 鸟",
+      "company_name": "报喜鸟",
       "pe_ttm": 12.1311703,
       "pe_date": "2026-12-15",
       "valuation_close": 3.43,
@@ -5816,7 +5817,7 @@
     },
     {
       "ticker": "002161",
-      "company_name": "远 望 谷",
+      "company_name": "远望谷",
       "pe_ttm": -12.9477033,
       "pe_date": "2026-12-15",
       "valuation_close": 4.64,
@@ -5846,7 +5847,7 @@
     },
     {
       "ticker": "002165",
-      "company_name": "红 宝 丽",
+      "company_name": "红宝丽",
       "pe_ttm": -7.31524666,
       "pe_date": "2026-12-15",
       "valuation_close": 5.81,
@@ -5976,7 +5977,7 @@
     },
     {
       "ticker": "002183",
-      "company_name": "怡 亚 通",
+      "company_name": "怡亚通",
       "pe_ttm": -24.61651385,
       "pe_date": "2026-12-15",
       "valuation_close": 3.63,
@@ -6146,7 +6147,7 @@
     },
     {
       "ticker": "002206",
-      "company_name": "海 利 得",
+      "company_name": "海利得",
       "pe_ttm": 10.92582288,
       "pe_date": "2026-12-15",
       "valuation_close": 4.86,
@@ -6166,7 +6167,7 @@
     },
     {
       "ticker": "002209",
-      "company_name": "达 意 隆",
+      "company_name": "达意隆",
       "pe_ttm": 13.880362,
       "pe_date": "2026-12-15",
       "valuation_close": 11.78,
@@ -6206,7 +6207,7 @@
     },
     {
       "ticker": "002215",
-      "company_name": "诺 普 信",
+      "company_name": "诺普信",
       "pe_ttm": 9.53291759,
       "pe_date": "2026-12-15",
       "valuation_close": 6.79,
@@ -6276,7 +6277,7 @@
     },
     {
       "ticker": "002224",
-      "company_name": "三 力 士",
+      "company_name": "三力士",
       "pe_ttm": -89.81804548,
       "pe_date": "2026-12-15",
       "valuation_close": 3.13,
@@ -6566,7 +6567,7 @@
     },
     {
       "ticker": "002264",
-      "company_name": "新 华 都",
+      "company_name": "新华都",
       "pe_ttm": 26.32053743,
       "pe_date": "2026-12-15",
       "valuation_close": 5.61,
@@ -18136,7 +18137,7 @@
     },
     {
       "ticker": "600961",
-      "company_name": "XD株冶集",
+      "company_name": "株冶集团",
       "pe_ttm": 6.8325042,
       "pe_date": "2026-12-15",
       "valuation_close": 16.51,
@@ -19596,7 +19597,7 @@
     },
     {
       "ticker": "601788",
-      "company_name": "XD光大证",
+      "company_name": "光大证券",
       "pe_ttm": 14.22558614,
       "pe_date": "2026-12-15",
       "valuation_close": 13.41,

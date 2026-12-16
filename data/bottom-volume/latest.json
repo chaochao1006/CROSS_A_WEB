@@ -5,7 +5,7 @@
   "data_date": "2026-12-15",
   "low_filter_enabled": true,
   "previous_session": "2026-12-14",
-  "run_time_cn": "2026-12-16T09:31:00.226361+08:00",
+  "run_time_cn": "2026-12-16T13:04:10.658227+08:00",
   "rules": {
     "pe_min": -200,
     "pe_max": 200,
@@ -25,8 +25,9 @@
   "master_source": {
     "data_date": "2026-12-15",
     "master_count": 3193,
-    "source": "沪深交易所证券名单",
-    "fallback": false
+    "source": "东方财富同日全市场估值证券名单（按主板代码筛选）",
+    "fallback": true,
+    "primary_error": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   },
   "excluded_pe_count": 256,
   "missing_pe_count": 0,
