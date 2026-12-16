@@ -3,9 +3,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import Counter
 import argparse
 import inspect
+from io import BytesIO
 import json
 import math
 from pathlib import Path
+from zipfile import BadZipFile
 import threading
 import time
 
@@ -69,23 +71,65 @@ def dated_valuations(day, audit):
     return lookup
 
 
-def mainboard_master(day, audit):
-    path = audit / f'master-{day}.json'
-    if path.exists():
-        return json.loads(path.read_text(encoding='utf-8'))
-    # Exchange masters include stocks whose dated PE is missing; never silently drop them.
-    sh = ak.stock_info_sh_name_code(symbol='主板A股')
-    sz = ak.stock_info_sz_name_code(symbol='A股列表')
+def exchange_mainboard_master(day):
+    """Bounded, retried requests; AKShare's SSE helper has no request timeout."""
+    sh_payload = request('https://query.sse.com.cn/sseQuery/commonQuery.do',
+        headers={'Referer': 'https://www.sse.com.cn/assortment/stock/list/share/'},
+        params={'STOCK_TYPE': '1', 'sqlId': 'COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L',
+                'COMPANY_STATUS': '2,4,5,7,8', 'type': 'inParams', 'isPagination': 'true',
+                'pageHelp.pageSize': '10000', 'pageHelp.pageNo': '1'}).json()
+    sh = pd.DataFrame(sh_payload['result']).rename(columns={
+        'A_STOCK_CODE': '证券代码', 'SEC_NAME_CN': '证券简称', 'LIST_DATE': '上市日期'})
+    response = request('https://www.szse.cn/api/report/ShowReport',
+        params={'SHOWTYPE': 'xlsx', 'CATALOGID': '1110', 'TABKEY': 'tab1'})
+    sz = pd.read_excel(BytesIO(response.content), dtype={'A股代码': str})
     pool = {}
     for df, code_col, name_col, listing_col in [
         (sh, '证券代码', '证券简称', '上市日期'),
         (sz, 'A股代码', 'A股简称', 'A股上市日期')]:
         for row in df.to_dict('records'):
-            code = str(row[code_col]).zfill(6)
-            if is_mainboard(code) and str(row[listing_col])[:10] <= day:
+            code = str(row[code_col]).split('.')[0].zfill(6)
+            listed = pd.to_datetime(row[listing_col], errors='coerce')
+            if is_mainboard(code) and pd.notna(listed) and listed.normalize() <= pd.Timestamp(day):
                 pool[code] = str(row[name_col])
-    if len(pool) < 2800:
+    return pool
+
+
+def validate_mainboard_master(pool, day):
+    if len(pool) < 2800 or any(not is_mainboard(c) or not n or str(n) == 'nan' for c, n in pool.items()):
         raise ValueError('沪深主板证券名单异常或不完整')
+    # A fallback must not silently shrink the universe after a partial upstream response.
+    for module in ('bottom-volume', 'sideways-volume'):
+        path = DATA_DIR/module/'latest.json'
+        if not path.exists():
+            continue
+        previous = json.loads(path.read_text(encoding='utf-8'))
+        if previous.get('data_date') and previous.get('master_count'):
+            age = (pd.Timestamp(day)-pd.Timestamp(previous['data_date'])).days
+            if 0 <= age <= 31 and len(pool) < previous['master_count']*.99:
+                raise ValueError('主板证券名单较最近完整扫描减少超过1%，拒绝当作完整股票池')
+
+
+def mainboard_master(day, audit):
+    path = audit / f'master-{day}.json'
+    if path.exists():
+        pool = json.loads(path.read_text(encoding='utf-8'))
+        validate_mainboard_master(pool, day)
+        return pool
+    try:
+        pool = exchange_mainboard_master(day)
+        validate_mainboard_master(pool, day)
+        source = {'source': '沪深交易所证券名单', 'fallback': False}
+    except (requests.RequestException, ValueError, KeyError, TypeError, BadZipFile) as exc:
+        # This is the full dated valuation snapshot, before any PE/cap/ST screening.
+        # Missing PE remains missing and will be disclosed by the normal PE filter.
+        values = dated_valuations(day, audit)
+        pool = {code: str(row['SECURITY_NAME_ABBR']) for code, row in values.items() if is_mainboard(code)}
+        validate_mainboard_master(pool, day)
+        source = {'source': '东方财富同日全市场估值证券名单（按主板代码筛选）', 'fallback': True,
+                  'primary_error': str(exc)[:500]}
+        print(f'交易所名单获取失败，改用{day}完整估值证券名单：{len(pool)}只', flush=True)
+    save_json(audit/f'master-source-{day}.json', {'data_date': day, 'master_count': len(pool), **source})
     save_json(path, pool)
     return pool
 
@@ -161,6 +205,9 @@ def run(as_of=None, output=None, workers=8, *, require_low=True):
     audit.mkdir(parents=True, exist_ok=True)
     master = mainboard_master(day, audit)
     valuations = dated_valuations(day, audit)
+    source_path = audit/f'master-source-{day}.json'
+    master_source = (json.loads(source_path.read_text(encoding='utf-8')) if source_path.exists()
+                     else {'source': '沪深交易所证券名单（同日缓存）', 'fallback': False})
     eligible, missing_pe, missing_cap, rejected_pe, rejected_cap, st_count = [], [], [], 0, 0, 0
     for code, name in sorted(master.items()):
         row = valuations.get(code)
@@ -187,7 +234,8 @@ def run(as_of=None, output=None, workers=8, *, require_low=True):
                              'pe_date': day, 'valuation_close': row['CLOSE_PRICE'],
                              'total_market_cap': float(row['TOTAL_MARKET_CAP']),
                              'market_cap_yi': float(row['TOTAL_MARKET_CAP'])/1e8, 'market_cap_date': day})
-    save_json(output/'universe.json', {'data_date': day, 'source': '沪深交易所证券名单＋东方财富当日PE_TTM及TOTAL_MARKET_CAP（元）',
+    save_json(output/'universe.json', {'data_date': day, 'source': master_source['source']+'＋东方财富当日PE_TTM及TOTAL_MARKET_CAP（元）',
+                                     'master_source': master_source,
                                      'rules': RULES, 'low_filter_enabled': require_low,
                                      'mainboard_count': len(master), 'records': eligible,
                                      'missing_pe': missing_pe, 'missing_market_cap': missing_cap})
@@ -230,6 +278,7 @@ def run(as_of=None, output=None, workers=8, *, require_low=True):
                 'low_filter_enabled': require_low,
                 'previous_session': previous, 'run_time_cn': pd.Timestamp.now(tz='Asia/Shanghai').isoformat(),
                 'rules': RULES, 'master_count': len(master), 'excluded_st_count': st_count,
+                'master_source': master_source,
                 'excluded_pe_count': rejected_pe, 'missing_pe_count': len(missing_pe),
                 'excluded_market_cap_count': rejected_cap, 'missing_market_cap_count': len(missing_cap),
                 'stock_pool_count': len(eligible), 'evaluated_count': len(eligible)-len(errors),

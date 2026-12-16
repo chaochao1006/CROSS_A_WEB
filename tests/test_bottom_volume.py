@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import pandas as pd
+import requests
 from streamlit.testing.v1 import AppTest
 
 from bottom_volume_core import RULES, evaluate, is_mainboard, valid_pe, valid_market_cap, rank_records
@@ -16,6 +17,67 @@ import bottom_volume_monitor as monitor
 
 
 class BottomVolumeTests(unittest.TestCase):
+    def master_fixture(self):
+        codes = [f'{prefix}{i:03d}' for prefix in ('600', '601', '603', '605') for i in range(1000)][:3193]
+        return {code: {'SECURITY_NAME_ABBR': f'股票{code}', 'PE_TTM': None} for code in codes}
+
+    def test_exchange_dns_failure_uses_complete_dated_universe_and_caches_it(self):
+        values = self.master_fixture()
+        values.update({code: {'SECURITY_NAME_ABBR': '非主板'} for code in ['300001', '688001', '920001', '200001']})
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(monitor, 'DATA_DIR', Path(folder)), \
+                patch.object(monitor, 'exchange_mainboard_master', side_effect=requests.ConnectionError('DNS failed')) as exchange, \
+                patch.object(monitor, 'dated_valuations', return_value=values) as valuations:
+            audit = Path(folder)/'audit'
+            pool = monitor.mainboard_master('2026-12-15', audit)
+            self.assertEqual(len(pool), 3193)
+            self.assertIn('600000', pool)  # Missing PE was not filtered from the master.
+            self.assertNotIn('300001', pool)
+            self.assertEqual(pool, monitor.mainboard_master('2026-12-15', audit))
+            exchange.assert_called_once()
+            valuations.assert_called_once_with('2026-12-15', audit)
+            source = json.loads((audit/'master-source-2026-12-15.json').read_text(encoding='utf-8'))
+            self.assertTrue(source['fallback'])
+
+    def test_incomplete_primary_and_fallback_are_not_saved_as_valid_universe(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(monitor, 'DATA_DIR', Path(folder)), \
+                patch.object(monitor, 'exchange_mainboard_master', return_value={'600001': '部分名单'}), \
+                patch.object(monitor, 'dated_valuations', return_value={'600001': {'SECURITY_NAME_ABBR': '部分名单'}}):
+            with self.assertRaisesRegex(ValueError, '不完整'):
+                monitor.mainboard_master('2026-12-15', Path(folder)/'audit')
+            self.assertFalse((Path(folder)/'audit/master-2026-12-15.json').exists())
+
+    def test_universe_drop_is_checked_against_recent_complete_count(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(monitor, 'DATA_DIR', Path(folder)):
+            target = Path(folder)/'bottom-volume/latest.json'
+            target.parent.mkdir()
+            target.write_text(json.dumps({'data_date': '2026-12-14', 'master_count': 3500}), encoding='utf-8')
+            pool = {code: row['SECURITY_NAME_ABBR'] for code, row in self.master_fixture().items()}
+            with self.assertRaisesRegex(ValueError, '减少超过1%'):
+                monitor.validate_mainboard_master(pool, '2026-12-15')
+
+    def test_request_retries_transport_errors_with_timeout(self):
+        from unittest.mock import Mock
+        session, response = Mock(), Mock()
+        session.get.side_effect = [requests.ConnectionError('DNS failed'), requests.ConnectionError('reset'), response]
+        with patch.object(monitor._local, 'session', session, create=True), patch.object(monitor.time, 'sleep'):
+            self.assertIs(monitor.request('https://example.com/list'), response)
+        self.assertEqual(session.get.call_count, 3)
+        self.assertEqual(session.get.call_args.kwargs['timeout'], (10, 25))
+
+    def test_exchange_dates_are_parsed_instead_of_compared_as_strings(self):
+        from unittest.mock import Mock
+        sh, sz = Mock(), Mock()
+        sh.json.return_value = {'result': [
+            {'A_STOCK_CODE': '603284', 'SEC_NAME_CN': '已上市', 'LIST_DATE': '2026-2-9'},
+            {'A_STOCK_CODE': '603999', 'SEC_NAME_CN': '未上市', 'LIST_DATE': '2027-01-01'}]}
+        sz.content = b'xlsx'
+        sz_frame = pd.DataFrame([{'A股代码': '000001', 'A股简称': '深市股票', 'A股上市日期': '1991-04-03'}])
+        with patch.object(monitor, 'request', side_effect=[sh, sz]), patch.object(monitor.pd, 'read_excel', return_value=sz_frame):
+            self.assertEqual(monitor.exchange_mainboard_master('2026-12-15'),
+                             {'603284': '已上市', '000001': '深市股票'})
+
     def bars(self, close=11., volume=300.):
         dates = pd.bdate_range(end='2026-12-14', periods=270)
         frame = pd.DataFrame({'Open': 10., 'High': 10.3, 'Low': 9.8,

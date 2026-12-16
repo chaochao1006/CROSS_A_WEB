@@ -279,6 +279,11 @@ def render_bottom_volume(module='bottom-volume', title='底部爆量', require_l
                  '收盘跌破横盘下沿或当天跌幅达到3%的股票排除；其余未满足突破条件的归为低位放量异动。')
         st.write(snapshot.get('coverage_note', ''))
         st.write(snapshot.get('price_note', ''))
+        source = snapshot.get('master_source', {})
+        if source:
+            st.caption('股票池名单来源：'+source.get('source', ''))
+            if source.get('fallback'):
+                st.caption('交易所名单接口不可用，已改用同日全市场估值名单；PE、市值及策略条件保持一致。')
         st.caption('每天与其他模块共用北京时间19:00的自动任务。历史记录按现有最近三个整年起点规则滚动保留；首次运行不追溯历史信号。')
         if snapshot.get('exclusion_counts'):
             st.dataframe(pd.DataFrame([{'未入选原因': key, '数量': value}

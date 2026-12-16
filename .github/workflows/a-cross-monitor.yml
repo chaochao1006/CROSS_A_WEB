@@ -5,6 +5,12 @@ on:
     # 11:00 UTC = 19:00 Beijing time; the calendar step skips A-share holidays.
     - cron: "0 11 * * 1-5"
   workflow_dispatch:
+    inputs:
+      scope:
+        description: '运行范围；all为全部模块，volume-only仅验证两个爆量模块'
+        type: choice
+        options: [all, volume-only]
+        default: all
 
 permissions:
   contents: write
@@ -59,17 +65,17 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Run Supertrend and SMC monitors
-        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' && inputs.scope != 'volume-only' }}
         timeout-minutes: 45
         run: python run_monitor.py
 
       - name: Run A-share short-risk monitor
-        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' && inputs.scope != 'volume-only' }}
         timeout-minutes: 10
         run: python run_short_risk.py
 
       - name: Run st-limit buy-only monitor
-        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' && inputs.scope != 'volume-only' }}
         timeout-minutes: 30
         run: python st_limit_monitor.py
 
@@ -84,7 +90,7 @@ jobs:
         run: python sideways_volume_monitor.py
 
       - name: Run Supertrend and SMC for the selected watchlist
-        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' && inputs.scope != 'volume-only' }}
         timeout-minutes: 100
         run: python run_smc_selected.py
 
