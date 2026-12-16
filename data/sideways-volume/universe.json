@@ -1,6 +1,12 @@
 {
   "data_date": "2026-12-15",
   "source": "沪深交易所证券名单＋东方财富当日PE_TTM及TOTAL_MARKET_CAP（元）",
+  "master_source": {
+    "data_date": "2026-12-15",
+    "master_count": 3193,
+    "source": "沪深交易所证券名单",
+    "fallback": false
+  },
   "rules": {
     "pe_min": -200,
     "pe_max": 200,
@@ -2421,11 +2427,11 @@
     {
       "ticker": "000810",
       "company_name": "创维数字",
-      "pe_ttm": 33.53291544,
+      "pe_ttm": 33.53029157,
       "pe_date": "2026-12-15",
       "valuation_close": 9.86,
-      "total_market_cap": 11340928408.94,
-      "market_cap_yi": 113.4092840894,
+      "total_market_cap": 11340041008.94,
+      "market_cap_yi": 113.40041008940001,
       "market_cap_date": "2026-12-15"
     },
     {
@@ -14070,7 +14076,7 @@
     },
     {
       "ticker": "600282",
-      "company_name": "XD南钢股",
+      "company_name": "南钢股份",
       "pe_ttm": 11.56384753,
       "pe_date": "2026-12-15",
       "valuation_close": 4.67,
@@ -17480,7 +17486,7 @@
     },
     {
       "ticker": "600826",
-      "company_name": "XD兰生股",
+      "company_name": "兰生股份",
       "pe_ttm": 21.99176844,
       "pe_date": "2026-12-15",
       "valuation_close": 9.18,
@@ -18130,7 +18136,7 @@
     },
     {
       "ticker": "600961",
-      "company_name": "株冶集团",
+      "company_name": "XD株冶集",
       "pe_ttm": 6.8325042,
       "pe_date": "2026-12-15",
       "valuation_close": 16.51,
@@ -19590,7 +19596,7 @@
     },
     {
       "ticker": "601788",
-      "company_name": "光大证券",
+      "company_name": "XD光大证",
       "pe_ttm": 14.22558614,
       "pe_date": "2026-12-15",
       "valuation_close": 13.41,
@@ -21150,7 +21156,7 @@
     },
     {
       "ticker": "603155",
-      "company_name": "XD新亚强",
+      "company_name": "新亚强",
       "pe_ttm": 47.14242481,
       "pe_date": "2026-12-15",
       "valuation_close": 10.37,
@@ -25231,11 +25237,11 @@
     {
       "ticker": "603979",
       "company_name": "金诚信",
-      "pe_ttm": 9.96587019,
+      "pe_ttm": 10.14450887,
       "pe_date": "2026-12-15",
       "valuation_close": 47.51,
-      "total_market_cap": 30614871124.42,
-      "market_cap_yi": 306.1487112442,
+      "total_market_cap": 31163644121.26,
+      "market_cap_yi": 311.6364412126,
       "market_cap_date": "2026-12-15"
     },
     {
