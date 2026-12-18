@@ -74,6 +74,7 @@ class DashboardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
             (Path(folder)/'latest.json').write_text(json.dumps({'app':'A-CROSS','triggered':[{'ticker':'000977'}]}),encoding='utf-8')
             app=AppTest.from_file(str(APP)).run(timeout=15)
+            app.sidebar.radio[0].set_value('Supertrend').run(timeout=15)
             self.assertFalse(app.exception)
             self.assertEqual(len(app.subheader),0)
             self.assertIn('首次Supertrend',app.info[0].value)
@@ -88,6 +89,7 @@ class DashboardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder,patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
             (Path(folder)/'latest.json').write_text(json.dumps(snapshot),encoding='utf-8')
             app=AppTest.from_file(str(APP)).run(timeout=15)
+            app.sidebar.radio[0].set_value('Supertrend').run(timeout=15)
             self.assertFalse(app.exception)
             self.assertEqual(len(app.subheader),3)
             self.assertEqual(app.subheader[0].value,'当日触发记录')

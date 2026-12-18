@@ -65,31 +65,37 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Run Supertrend and SMC monitors
+        id: main
         if: ${{ !cancelled() && steps.verify.outcome == 'success' && inputs.scope != 'volume-only' }}
         timeout-minutes: 45
         run: python run_monitor.py
 
       - name: Run A-share short-risk monitor
+        id: risk
         if: ${{ !cancelled() && steps.verify.outcome == 'success' && inputs.scope != 'volume-only' }}
         timeout-minutes: 10
         run: python run_short_risk.py
 
       - name: Run st-limit buy-only monitor
+        id: board
         if: ${{ !cancelled() && steps.verify.outcome == 'success' && inputs.scope != 'volume-only' }}
         timeout-minutes: 30
         run: python st_limit_monitor.py
 
       - name: Run bottom-volume mainboard monitor
+        id: bottom
         if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
         timeout-minutes: 40
         run: python bottom_volume_monitor.py
 
       - name: Run sideways-volume mainboard monitor
+        id: sideways
         if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
         timeout-minutes: 40
         run: python sideways_volume_monitor.py
 
       - name: Run Supertrend and SMC for the selected watchlist
+        id: selected
         if: ${{ !cancelled() && steps.verify.outcome == 'success' && inputs.scope != 'volume-only' }}
         timeout-minutes: 100
         run: python run_smc_selected.py
@@ -98,12 +104,23 @@ jobs:
         if: ${{ always() && !cancelled() && (github.event_name != 'schedule' || steps.market_day.outputs.is_open == 'true') }}
         run: python history_retention.py
 
+      - name: Record module run status
+        if: ${{ always() && !cancelled() && (github.event_name != 'schedule' || steps.market_day.outputs.is_open == 'true') }}
+        env:
+          MONITOR_OUTCOMES: '{"main":"${{ steps.main.outcome }}","risk":"${{ steps.risk.outcome }}","board":"${{ steps.board.outcome }}","bottom":"${{ steps.bottom.outcome }}","sideways":"${{ steps.sideways.outcome }}","selected":"${{ steps.selected.outcome }}"}'
+          MONITOR_RUN_URL: '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'
+          MONITOR_SCOPE: '${{ inputs.scope }}'
+        run: python monitor_overview.py
+
       - name: Commit updated data
         if: ${{ always() && !cancelled() && (github.event_name != 'schedule' || steps.market_day.outputs.is_open == 'true') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/latest.json data/history.json
+          if [ -f data/last_run_status.json ]; then
+            git add data/last_run_status.json
+          fi
           if [ -f data/bottom-volume/latest.json ] && [ -f data/bottom-volume/history.json ]; then
             git add data/bottom-volume/latest.json data/bottom-volume/history.json data/bottom-volume/universe.json
           fi

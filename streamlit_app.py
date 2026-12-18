@@ -8,6 +8,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 from history_retention import trim_history
+from monitor_overview import overview_rows
 
 ROOT=Path(__file__).resolve().parent
 DATA_DIR=Path(os.environ.get('SUPER_TREND_DATA_DIR',ROOT/'data'))
@@ -293,8 +294,38 @@ def render_bottom_volume(module='bottom-volume', title='底部爆量', require_l
             st.dataframe(pd.DataFrame(snapshot['failures']), hide_index=True, width='stretch')
 
 
+def render_overview():
+    st.title('A股监控总览')
+    if st.button('刷新数据'):
+        st.rerun()
+    status = load_json(DATA_DIR/'last_run_status.json')
+    rows = overview_rows(DATA_DIR, status)
+    cols = st.columns(4)
+    for col, (label, value) in zip(cols, [
+        ('监控模块', len(rows)), ('本次运行成功', sum(r['本次运行']=='运行成功' for r in rows)),
+        ('本次运行失败', sum(r['本次运行']=='运行失败' for r in rows)),
+        ('数据异常或未更新', sum(r['数据状态']!='数据正常' for r in rows))]):
+        col.metric(label, value)
+    if status:
+        st.caption(f"最近状态记录：{status.get('updated_at_cn', '—')} · 应更新交易日：{status.get('expected_date') or '暂无法确认'}")
+    else:
+        st.info('尚无云端任务状态记录。下表展示已保存数据的健康情况；下一次自动或手动任务会记录实际运行结果。')
+    if status.get('calendar_error'):
+        st.warning('交易日历暂不可用，无法确认数据是否为最新交易日。')
+    if any(r['本次运行']=='运行失败' for r in rows):
+        st.error('部分模块运行失败，旧数据仍可能保留，请查看对应模块及云端日志。')
+    st.subheader('各模块运行状态')
+    st.dataframe(pd.DataFrame(rows), width='stretch', hide_index=True)
+    if status.get('run_url', '').startswith('https://github.com/'):
+        st.link_button('查看本次云端运行日志', status['run_url'])
+    st.caption('运行结果与数据状态分别显示；本次未运行不等于失败。零触发是正常结果。每日自动任务计划于北京时间19:00启动。')
+
+
 st.set_page_config(page_title='股票监控',page_icon='📈',layout='wide')
-module = st.sidebar.radio('监控模块', ['Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险', 'st-板', '底部爆量', '横盘爆量'])
+module = st.sidebar.radio('监控模块', ['总览', 'Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险', 'st-板', '底部爆量', '横盘爆量'])
+if module == '总览':
+    render_overview()
+    st.stop()
 if module == '横盘爆量':
     render_bottom_volume('sideways-volume', '横盘爆量', require_low=False)
     st.stop()
