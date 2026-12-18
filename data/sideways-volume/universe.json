@@ -4367,11 +4367,11 @@
     {
       "ticker": "001389",
       "company_name": "广合科技",
-      "pe_ttm": 23.90149823,
+      "pe_ttm": 23.90152553,
       "pe_date": "2026-12-17",
       "valuation_close": 90,
-      "total_market_cap": 42546047760.0,
-      "market_cap_yi": 425.4604776,
+      "total_market_cap": 42546096360.0,
+      "market_cap_yi": 425.4609636,
       "market_cap_date": "2026-12-17"
     },
     {
@@ -12147,11 +12147,11 @@
     {
       "ticker": "003004",
       "company_name": "声迅股份",
-      "pe_ttm": -109.59185989,
+      "pe_ttm": -109.59208881,
       "pe_date": "2026-12-17",
       "valuation_close": 38.35,
-      "total_market_cap": 3139516729.05,
-      "market_cap_yi": 31.3951672905,
+      "total_market_cap": 3139523286.9,
+      "market_cap_yi": 31.395232869,
       "market_cap_date": "2026-12-17"
     },
     {
@@ -12966,7 +12966,7 @@
     },
     {
       "ticker": "600098",
-      "company_name": "XD广州发",
+      "company_name": "广州发展",
       "pe_ttm": 14.54691808,
       "pe_date": "2026-12-17",
       "valuation_close": 6.65,
@@ -13166,7 +13166,7 @@
     },
     {
       "ticker": "600132",
-      "company_name": "重庆啤酒",
+      "company_name": "XD重庆啤",
       "pe_ttm": 19.41160583,
       "pe_date": "2026-12-17",
       "valuation_close": 44.49,
@@ -14596,7 +14596,7 @@
     },
     {
       "ticker": "600372",
-      "company_name": "XD中航机",
+      "company_name": "中航机载",
       "pe_ttm": 49.03477892,
       "pe_date": "2026-12-17",
       "valuation_close": 10.27,
@@ -22406,7 +22406,7 @@
     },
     {
       "ticker": "603325",
-      "company_name": "XD博隆技",
+      "company_name": "博隆技术",
       "pe_ttm": 20.54840358,
       "pe_date": "2026-12-17",
       "valuation_close": 47.23,
@@ -23166,7 +23166,7 @@
     },
     {
       "ticker": "603508",
-      "company_name": "思维列控",
+      "company_name": "XD思维列",
       "pe_ttm": 13.77895327,
       "pe_date": "2026-12-17",
       "valuation_close": 20.3,
