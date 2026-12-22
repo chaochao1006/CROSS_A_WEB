@@ -4347,11 +4347,11 @@
     {
       "ticker": "001389",
       "company_name": "广合科技",
-      "pe_ttm": 21.2803249,
+      "pe_ttm": 21.29108357,
       "pe_date": "2026-12-22",
       "valuation_close": 80.13,
-      "total_market_cap": 37880207792.52,
-      "market_cap_yi": 378.80207792519997,
+      "total_market_cap": 37899358862.52,
+      "market_cap_yi": 378.99358862519995,
       "market_cap_date": "2026-12-22"
     },
     {
@@ -22702,16 +22702,6 @@
       "valuation_close": 15.3,
       "total_market_cap": 7187069062.8,
       "market_cap_yi": 71.870690628,
-      "market_cap_date": "2026-12-22"
-    },
-    {
-      "ticker": "603360",
-      "company_name": "百傲化学",
-      "pe_ttm": 66.67739925,
-      "pe_date": "2026-12-22",
-      "valuation_close": 13.13,
-      "total_market_cap": 9272716577.02,
-      "market_cap_yi": 92.7271657702,
       "market_cap_date": "2026-12-22"
     },
     {

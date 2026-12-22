@@ -5,7 +5,7 @@
   "data_date": "2026-12-22",
   "low_filter_enabled": true,
   "previous_session": "2026-12-21",
-  "run_time_cn": "2026-12-22T18:36:26.066414+08:00",
+  "run_time_cn": "2026-12-23T01:56:50.478941+08:00",
   "rules": {
     "pe_min": -200,
     "pe_max": 200,
@@ -21,7 +21,7 @@
     "weak_return_max": -0.03
   },
   "master_count": 3193,
-  "excluded_st_count": 140,
+  "excluded_st_count": 141,
   "master_source": {
     "data_date": "2026-12-22",
     "master_count": 3193,
@@ -32,16 +32,15 @@
   "missing_pe_count": 0,
   "excluded_market_cap_count": 163,
   "missing_market_cap_count": 0,
-  "stock_pool_count": 2640,
-  "evaluated_count": 2640,
+  "stock_pool_count": 2639,
+  "evaluated_count": 2639,
   "failure_count": 0,
   "exclusion_counts": {
     "放量不足3倍": 2562,
     "此前40日振幅超过25%": 39,
     "不在250日低位区域": 8,
     "历史不足251根日线": 24,
-    "放量转弱，已排除": 1,
-    "停牌/行情未更新至目标日": 1
+    "放量转弱，已排除": 1
   },
   "category_counts": {
     "放量突破": 1,
