@@ -11807,11 +11807,11 @@
     {
       "ticker": "002957",
       "company_name": "科瑞技术",
-      "pe_ttm": 34.94413157,
+      "pe_ttm": 34.94889955,
       "pe_date": "2026-12-24",
       "valuation_close": 23.07,
-      "total_market_cap": 9700014645.42,
-      "market_cap_yi": 97.0001464542,
+      "total_market_cap": 9701338171.32,
+      "market_cap_yi": 97.01338171319999,
       "market_cap_date": "2026-12-24"
     },
     {
@@ -17117,11 +17117,11 @@
     {
       "ticker": "600755",
       "company_name": "厦门国贸",
-      "pe_ttm": 25.14728852,
+      "pe_ttm": 26.5506907,
       "pe_date": "2026-12-24",
       "valuation_close": 5.19,
-      "total_market_cap": 11065902547.53,
-      "market_cap_yi": 110.65902547530001,
+      "total_market_cap": 11683460647.53,
+      "market_cap_yi": 116.8346064753,
       "market_cap_date": "2026-12-24"
     },
     {
@@ -17472,16 +17472,6 @@
       "valuation_close": 3.75,
       "total_market_cap": 3190854352.5,
       "market_cap_yi": 31.908543525,
-      "market_cap_date": "2026-12-24"
-    },
-    {
-      "ticker": "600807",
-      "company_name": "济高发展",
-      "pe_ttm": -8.75678049,
-      "pe_date": "2026-12-24",
-      "valuation_close": 2.05,
-      "total_market_cap": 1813501198.55,
-      "market_cap_yi": 18.1350119855,
       "market_cap_date": "2026-12-24"
     },
     {

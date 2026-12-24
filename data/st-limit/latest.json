@@ -34,7 +34,7 @@
     "source": "东方财富 RPT_VALUEANALYSIS_DET"
   },
   "raw_current_pool_count": 57,
-  "generated_at_cn": "2026-12-24T18:22:46.117786+08:00",
+  "generated_at_cn": "2026-12-25T01:34:55.762588+08:00",
   "strategy": {
     "interval": "1d",
     "atr_length": 10,
