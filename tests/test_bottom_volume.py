@@ -132,13 +132,21 @@ class BottomVolumeTests(unittest.TestCase):
         frame.iloc[-11:-1, :4] = [11.5, 11.6, 11.4, 11.5]
         self.assertIn('MA20', evaluate(frame, '2026-12-14', '2026-12-11')[1])
 
+    def test_strict_change_for_both_scans(self):
+        for low in (False, True):
+            for close in (10.49, 10.50, 10.51):
+                row, reason = evaluate(self.bars(close=close), '2026-12-14', '2026-12-11', require_low=low)
+                self.assertEqual(row is not None, close > 10.50)
+                if not row:
+                    self.assertEqual(reason, '当日涨幅未超过5%')
+
     def test_categories_and_display_priority(self):
         breakout, _ = evaluate(self.bars(), '2026-12-14', '2026-12-11')
-        unusual, _ = evaluate(self.bars(close=10.2, volume=400.), '2026-12-14', '2026-12-11')
+        unusual, _ = evaluate(self.bars(close=10.6, volume=400.), '2026-12-14', '2026-12-11')
         weak, reason = evaluate(self.bars(close=9.6, volume=600.), '2026-12-14', '2026-12-11')
         self.assertEqual(unusual['category'], '低位放量异动')
         self.assertIsNone(weak)
-        self.assertEqual(reason, '放量转弱，已排除')
+        self.assertEqual(reason, '当日涨幅未超过5%')
         weak = {**unusual, 'category': '放量转弱'}
         ordered = rank_records([{**r, 'ticker': code} for r, code in [(weak, '600001'), (unusual, '600002'), (breakout, '600003')]])
         self.assertEqual([r['ticker'] for r in ordered], ['600003', '600002'])
@@ -154,7 +162,7 @@ class BottomVolumeTests(unittest.TestCase):
         self.assertEqual(evaluate(frame, '2026-12-14', '2026-12-11')[1], 'MA20近10日变化超过±3.5%')
 
     def test_new_limits_accept_box_below25_and_ma_below3point5(self):
-        frame = self.bars()
+        frame = self.bars(close=11.3)
         frame.iloc[-11:-1, :4] = [10.68, 10.8, 10.6, 10.68]
         frame.iloc[-15, frame.columns.get_loc('High')] = 12.2
         row, reason = evaluate(frame, '2026-12-14', '2026-12-11')

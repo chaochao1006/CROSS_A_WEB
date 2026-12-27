@@ -10,7 +10,7 @@ RULES = {
     'low_lookback': 250, 'low_position_max': .35,
     'box_lookback': 40, 'box_amplitude_max': .25,
     'ma20_change_sessions': 10, 'ma20_change_abs_max': .035,
-    'breakout_close_position_min': .70, 'weak_return_max': -.03,
+    'breakout_close_position_min': .70, 'change_min_exclusive': .05,
 }
 ALLOWED_CATEGORIES = ('放量突破', '低位放量异动')
 
@@ -89,7 +89,9 @@ def evaluate(frame, day, previous_session, *, require_low=True):
         return None, 'MA20近10日变化超过±3.5%'
     change = float(today.Close / prior.Close.iloc[-1] - 1)
     close_position = float((today.Close-today.Low)/(today.High-today.Low)) if today.High > today.Low else 1.0
-    if today.Close < box_low or change <= RULES['weak_return_max']:
+    if round(change, 12) <= RULES['change_min_exclusive']:
+        return None, '当日涨幅未超过5%'
+    if today.Close < box_low:
         return None, '放量转弱，已排除'
     elif today.Close > box_high and close_position >= RULES['breakout_close_position_min']:
         category = '放量突破'

@@ -83,7 +83,7 @@ class LimitTrialTests(unittest.TestCase):
             self.assertTrue(metadata['count_verified'])
             self.assertEqual(len(monitor.validate_limit_pool(json.loads(path.read_text(encoding='utf-8')))),2)
 
-    def test_five_day_retention_and_prior_three_sessions_exclude_today(self):
+    def test_today_only_at_calendar_end_and_prior_three_sessions_exclude_today(self):
         dates = pd.bdate_range('2026-10-01', '2026-12-10')
         target = pd.Timestamp('2026-11-26')
         pos = dates.get_loc(target)
@@ -117,18 +117,19 @@ class LimitTrialTests(unittest.TestCase):
                 patch.object(monitor, '_daily_block', return_value=bars), \
                 patch.object(monitor, 'completed_prices', return_value=(bars, 'fixture', 'fixture')), \
                 patch.object(monitor, 'calculate_supertrend', return_value=indicators):
-            result = monitor.run_trial('2026-11-26', Path(folder))
+            with patch.object(monitor, 'a_trade_dates', return_value=dates[:pos+1]):
+                result = monitor.run_trial('2026-11-26', Path(folder))
             indicators.loc[target, 'event'] = '卖出'
             indicators.loc[target, 'direction'] = -1
             sell_result = monitor.run_trial('2026-11-26', Path(folder)/'sell-only')
         rows = {r['ticker']:r for r in result['records']}
         self.assertEqual(result['failure_count'], 0)
         self.assertEqual(result['as_of'], result['pool_date'])
-        self.assertEqual(result['pool_sources'][0]['requested_date'], str(dates[pos-5].date()))
-        self.assertEqual(rows['000001']['remaining_sessions'], 1)
-        self.assertEqual(rows['000001']['expiry_date'], '2026-11-26')
-        self.assertEqual(rows['000003']['tracking_state'], '当日名单')
-        self.assertIsNone(rows['000003']['remaining_sessions'])
+        self.assertEqual([r['requested_date'] for r in result['pool_sources']], ['2026-11-26'])
+        self.assertEqual(set(rows), {'000002','000003'})
+        self.assertEqual(result['strategy']['carry_sessions'], 0)
+        self.assertTrue(all(r['tracking_state']=='当日名单' and not r['execution_date'] for r in rows.values()))
+        self.assertTrue(all(r['execution_date']=='2026-11-27' for r in sell_result['records']))
         self.assertEqual({r['ticker'] for r in result['triggers']}, {'000002','000003'})
         self.assertTrue(all(r['volume_label']=='明显放量' for r in result['triggers']))
         self.assertEqual(result['volume_filter']['min_multiple'],2.5)

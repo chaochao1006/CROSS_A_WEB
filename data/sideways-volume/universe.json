@@ -19,7 +19,7 @@
     "ma20_change_sessions": 10,
     "ma20_change_abs_max": 0.035,
     "breakout_close_position_min": 0.7,
-    "weak_return_max": -0.03
+    "change_min_exclusive": 0.05
   },
   "low_filter_enabled": false,
   "mainboard_count": 3193,

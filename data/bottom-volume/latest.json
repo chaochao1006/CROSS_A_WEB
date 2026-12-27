@@ -18,7 +18,7 @@
     "ma20_change_sessions": 10,
     "ma20_change_abs_max": 0.035,
     "breakout_close_position_min": 0.7,
-    "weak_return_max": -0.03
+    "change_min_exclusive": 0.05
   },
   "master_count": 3193,
   "excluded_st_count": 141,
@@ -42,11 +42,12 @@
     "历史不足251根日线": 24,
     "此前40日振幅超过25%": 25,
     "MA20近10日变化超过±3.5%": 1,
-    "复牌首日/前一交易日日线缺失": 2
+    "复牌首日/前一交易日日线缺失": 2,
+    "当日涨幅未超过5%": 4
   },
   "category_counts": {
     "放量突破": 2,
-    "低位放量异动": 6
+    "低位放量异动": 2
   },
   "records": [
     {
@@ -100,31 +101,6 @@
       "rank": 2
     },
     {
-      "ticker": "603113",
-      "company_name": "金能科技",
-      "pe_ttm": -5.23020354,
-      "pe_date": "2026-12-25",
-      "valuation_close": 4.18,
-      "total_market_cap": 3546690774.88,
-      "market_cap_yi": 35.466907748800004,
-      "market_cap_date": "2026-12-25",
-      "data_date": "2026-12-25",
-      "category": "低位放量异动",
-      "close": 4.18,
-      "change_pct": -1.8779342723004744,
-      "volume": 39439235.0,
-      "average_volume20": 8306085.9,
-      "volume_multiple20": 4.748233460961438,
-      "volume_label": "爆量",
-      "low_position_pct": 11.574952561669779,
-      "box_amplitude_pct": 23.035230352303525,
-      "ma20_change10_pct": 0.13920526449002768,
-      "box_high": 4.54,
-      "box_low": 3.69,
-      "close_position_pct": 2.4390243902438495,
-      "rank": 3
-    },
-    {
       "ticker": "600058",
       "company_name": "五矿发展",
       "pe_ttm": -94.67605678,
@@ -147,7 +123,7 @@
       "box_high": 8.85,
       "box_low": 7.1,
       "close_position_pct": 100.0,
-      "rank": 4
+      "rank": 3
     },
     {
       "ticker": "601696",
@@ -172,85 +148,11 @@
       "box_high": 10.650204712535645,
       "box_low": 9.31,
       "close_position_pct": 51.57894736842101,
-      "rank": 5
-    },
-    {
-      "ticker": "003012",
-      "company_name": "东鹏控股",
-      "pe_ttm": 100.72859088,
-      "pe_date": "2026-12-25",
-      "valuation_close": 4.69,
-      "total_market_cap": 5426241631.02,
-      "market_cap_yi": 54.2624163102,
-      "market_cap_date": "2026-12-25",
-      "data_date": "2026-12-25",
-      "category": "低位放量异动",
-      "close": 4.69,
-      "change_pct": 3.076923076923088,
-      "volume": 42002670.0,
-      "average_volume20": 12551298.1,
-      "volume_multiple20": 3.346480154112506,
-      "volume_label": "大幅放量",
-      "low_position_pct": 18.508422073262217,
-      "box_amplitude_pct": 22.3918575063613,
-      "ma20_change10_pct": 1.199854563083269,
-      "box_high": 4.81,
-      "box_low": 3.93,
-      "close_position_pct": 35.135135135135336,
-      "rank": 6
-    },
-    {
-      "ticker": "002107",
-      "company_name": "沃华医药",
-      "pe_ttm": 26.54587993,
-      "pe_date": "2026-12-25",
-      "valuation_close": 5.72,
-      "total_market_cap": 3301638912.0,
-      "market_cap_yi": 33.01638912,
-      "market_cap_date": "2026-12-25",
-      "data_date": "2026-12-25",
-      "category": "低位放量异动",
-      "close": 5.72,
-      "change_pct": 1.9607843137254832,
-      "volume": 18461788.0,
-      "average_volume20": 5528273.4,
-      "volume_multiple20": 3.339521522217045,
-      "volume_label": "大幅放量",
-      "low_position_pct": 17.3861456512949,
-      "box_amplitude_pct": 21.626984126984116,
-      "ma20_change10_pct": 0.06443298969069922,
-      "box_high": 6.13,
-      "box_low": 5.04,
-      "close_position_pct": 30.43478260869545,
-      "rank": 7
-    },
-    {
-      "ticker": "000155",
-      "company_name": "川能动力",
-      "pe_ttm": 21.88868724,
-      "pe_date": "2026-12-25",
-      "valuation_close": 8.66,
-      "total_market_cap": 15987817841.72,
-      "market_cap_yi": 159.8781784172,
-      "market_cap_date": "2026-12-25",
-      "data_date": "2026-12-25",
-      "category": "低位放量异动",
-      "close": 8.66,
-      "change_pct": 3.0952380952380842,
-      "volume": 86497951.0,
-      "average_volume20": 26599334.05,
-      "volume_multiple20": 3.2518840824137096,
-      "volume_label": "大幅放量",
-      "low_position_pct": 7.395798372753112,
-      "box_amplitude_pct": 24.735449735449745,
-      "ma20_change10_pct": -0.6625360407336967,
-      "box_high": 9.43,
-      "box_low": 7.56,
-      "close_position_pct": 74.07407407407402,
-      "rank": 8
+      "rank": 4
     }
   ],
   "failures": [],
   "coverage_note": "PE-TTM与总市值均使用目标日数据；总市值以元计，严格小于800亿元；ST按证券源名称剔除；不足251根日线及停牌/复牌首日不入选。",
-  "price_note": "新浪真实日线与后复权因子，统一归一至目标日原始报价；成交量不复权。"
+  "price_note": "新浪真实日线与后复权因子，统一归一至目标日原始报价；成交量不复权。",
+  "refiltered_at_cn": "2026-12-27T23:17:23.033562+08:00"
 }

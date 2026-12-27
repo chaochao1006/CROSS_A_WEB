@@ -271,10 +271,9 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
     if target not in dates:
         raise ValueError('Requested date is not an A-share trading session')
     pos = dates.get_loc(target)
-    if pos < 5 or pos+5 >= len(dates):
-        raise ValueError('Trading calendar does not cover lookback and tracking expiry')
-    # Include T: T-5 is retained on its fifth absent session; T-6 expires.
-    pool_dates = dates[pos-5:pos+1]
+    if pos < 3:
+        raise ValueError('Trading calendar does not cover prior three sessions')
+    execution_date = str(dates[pos+1].date()) if pos+1 < len(dates) else ''
     window = dates[pos-3:pos]
     output.mkdir(parents=True, exist_ok=True)
     audit = output / f'audit-{as_of}'
@@ -285,37 +284,21 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
         benchmark = load_trend_benchmark(as_of, str(dates[pos-20].date()), audit)
     except Exception as exc:
         benchmark = {'name':'沪深300','as_of':as_of,'status':'数据不足','error':str(exc)}
-    pools, sources = {}, []
-    for day in pool_dates:
-        key = str(day.date())
-        pools[key], metadata = fetch_limit_pool(key, audit, archive_dir=output/'pools')
-        sources.append(metadata)
-        print(f'pool {key}: {len(pools[key])} main-board stocks', flush=True)
-    current_day = str(pool_dates[-1].date())
-    raw_current_count = len(pools[current_day])
-    valuations = fetch_pe_history({ticker for pool in pools.values() for ticker in pool},
-                                  str(pool_dates[0].date()), as_of, audit)
-    for metadata in sources:
-        day = metadata['requested_date']
-        metadata.setdefault('main_board_count', len(pools[day]))
-        pools[day], summary = filter_pool_by_pe(pools[day], day, valuations)
-        metadata.update(summary)
-        print(f'PE filter {day}: {summary}', flush=True)
-    if sum(s['main_board_count']-s['pe_missing_count'] for s in sources) == 0:
+    pool, metadata = fetch_limit_pool(as_of, audit, archive_dir=output/'pools')
+    raw_current_count = len(pool)
+    metadata.setdefault('main_board_count', raw_current_count)
+    valuations = fetch_pe_history(set(pool), as_of, as_of, audit)
+    pool, summary = filter_pool_by_pe(pool, as_of, valuations)
+    metadata.update(summary)
+    print(f'PE filter {as_of}: {summary}', flush=True)
+    if raw_current_count and raw_current_count == summary['pe_missing_count']:
         raise ValueError('No valid dated PE-TTM observations; cannot treat data failure as an empty pool')
     members = {}
-    for offset, day in enumerate(pool_dates):
-        key = str(day.date())
-        for ticker, item in pools[key].items():
-            current = offset == 5
-            remaining = None if current else offset + 1
-            members[ticker] = {'ticker':ticker, 'company_name':item['n'], 'market':'A',
-                'pool_date':key, 'tracking_state':'当日名单' if current else '延续跟踪',
-                'remaining_sessions':remaining,
-                'exit_date':None if current else str(dates[pos-5+offset+1].date()),
-                'expiry_date':None if current else str(dates[pos+remaining-1].date()),
-                'limit_close':item['p']/1000, 'consecutive_limits':item.get('lbc'),
-                'pe_ttm':item['pe_ttm'], 'pe_date':item['pe_date'], 'selection_rule':SELECTION_RULE}
+    for ticker, item in pool.items():
+        members[ticker] = {'ticker':ticker, 'company_name':item['n'], 'market':'A',
+            'pool_date':as_of, 'tracking_state':'当日名单',
+            'limit_close':item['p']/1000, 'consecutive_limits':item.get('lbc'),
+            'pe_ttm':item['pe_ttm'], 'pe_date':item['pe_date'], 'selection_rule':SELECTION_RULE}
 
     def worker(item):
         item = dict(item)
@@ -328,14 +311,11 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
                 raw = pd.read_csv(raw_path, index_col=0, parse_dates=True)
             else:
                 raw = _daily_block(('sh' if ticker.startswith('6') else 'sz')+ticker,
-                                   str((pool_dates[0]-pd.Timedelta(days=7)).date()), as_of, '')
+                                   str((target-pd.Timedelta(days=7)).date()), as_of, '')
                 raw.to_csv(raw_path)
-            for day, pool in pools.items():
-                if ticker not in pool:
-                    continue
-                row = raw.loc[pd.Timestamp(day)]
-                if abs(float(row.Close)-pool[ticker]['p']/1000) > .011 or abs(float(row.Close)-float(row.High)) > .011:
-                    raise ValueError(f'{day}: limit-up pool does not match dated raw close/high')
+            row = raw.loc[target]
+            if abs(float(row.Close)-item['limit_close']) > .011 or abs(float(row.Close)-float(row.High)) > .011:
+                raise ValueError(f'{as_of}: limit-up pool does not match dated raw close/high')
             price_path = audit / f'{ticker}-adjusted.csv'
             meta_path = audit / f'{ticker}-source.json'
             if price_path.exists() and meta_path.exists():
@@ -358,11 +338,10 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
             item.update(volume_confirmation(prices, as_of))
             recent = st.loc[st.index.isin(window) & (st.event == '买入')]
             events = st[st.event == '买入']
-            current = item['tracking_state'] == '当日名单'
             item.update({'data_date':as_of, 'close':float(st.iloc[-1].Close),
                 'supertrend':float(st.iloc[-1].supertrend),
                 'state':'持有' if st.iloc[-1].direction == 1 else '观望',
-                'signal':'买入' if st.iloc[-1].event == '买入' else '', 'execution_date':str(dates[pos+1].date()),
+                'signal':'买入' if st.iloc[-1].event == '买入' else '', 'execution_date':execution_date,
                 'last_event':events.iloc[-1].event if len(events) else '',
                 'last_event_date':str(events.index[-1].date()) if len(events) else '',
                 'recent_buy':'有' if len(recent) else '无', 'recent_buys':[],
@@ -370,16 +349,13 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
                 'daily_bar_count':len(prices), 'pool_price_verified':True})
             if not all(day in st.index for day in window):
                 item['recent_buy'] = '数据不足'
-            if current:
-                for day in recent.index:
-                    idx = dates.get_loc(day)
-                    item['recent_buys'].append({'ticker':ticker, 'company_name':item['company_name'],
-                        'pool_date':item['pool_date'], 'buy_date':str(day.date()),
-                        'pe_ttm':item['pe_ttm'], 'pe_date':item['pe_date'],
-                        'sessions_ago':int(pos-idx), 'original_execution_date':str(dates[idx+1].date()),
-                        'state':item['state']})
-            else:
-                item['recent_buy'] = '—'
+            for day in recent.index:
+                idx = dates.get_loc(day)
+                item['recent_buys'].append({'ticker':ticker, 'company_name':item['company_name'],
+                    'pool_date':item['pool_date'], 'buy_date':str(day.date()),
+                    'pe_ttm':item['pe_ttm'], 'pe_date':item['pe_date'],
+                    'sessions_ago':int(pos-idx), 'original_execution_date':str(dates[idx+1].date()),
+                    'state':item['state']})
             try:
                 if benchmark['status'] != '正常':
                     raise ValueError(benchmark['error'])
@@ -401,7 +377,7 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
     fresh = [r for r in records if r['health']=='正常']
     triggers = [r for r in fresh if qualifies_entry(r, as_of)]
     snapshot = {'module':'st-limit', 'schema_version':2, 'mode':mode, 'only_buy':True,
-        'as_of':as_of, 'pool_date':current_day, 'lookback_dates':[str(d.date()) for d in window],
+        'as_of':as_of, 'pool_date':as_of, 'lookback_dates':[str(d.date()) for d in window],
         'selection_rule':SELECTION_RULE,
         'volume_filter':{'version':1, 'rule':VOLUME_RULE, 'lookback':20,
                         'min_multiple':MIN_VOLUME_MULTIPLE, 'exclude_today':True, 'same_day_only':True,
@@ -411,9 +387,9 @@ def run_trial(as_of, output, *, now=None, mode='historical-trial'):
                      'date_basis':'涨停入池日', 'source':'东方财富 RPT_VALUEANALYSIS_DET'},
         'raw_current_pool_count':raw_current_count,
         'generated_at_cn':pd.Timestamp.now(tz='Asia/Shanghai').isoformat(),
-        'strategy':{'interval':'1d', 'atr_length':10, 'multiplier':3, 'carry_sessions':5},
+        'strategy':{'interval':'1d', 'atr_length':10, 'multiplier':3, 'carry_sessions':0},
         'coverage_note':'东方财富涨停池不含ST股票及未中断连续一字涨停的新股；接口qdate可能为服务当日，历史入池逐条用不复权收盘价及最高价核验。',
-        'pool_sources':sources, 'stock_pool_count':len(records), 'current_pool_count':len(pools[current_day]),
+        'pool_sources':[metadata], 'stock_pool_count':len(records), 'current_pool_count':len(pool),
         'success_count':len(fresh), 'failure_count':len(records)-len(fresh),
         'records':records, 'triggers':triggers,
         'recent_buys':[b for r in fresh for b in r['recent_buys']]}
