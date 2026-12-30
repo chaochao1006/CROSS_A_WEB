@@ -5,7 +5,7 @@
   "data_date": "2026-12-30",
   "low_filter_enabled": true,
   "previous_session": "2026-12-29",
-  "run_time_cn": "2026-12-31T02:14:54.537906+08:00",
+  "run_time_cn": "2026-12-31T02:26:18.156123+08:00",
   "rules": {
     "pe_min": -200,
     "pe_max": 200,
