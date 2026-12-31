@@ -13,7 +13,7 @@ MODULES = [
     ('短线风险', 'short-risk', 'short-risk/latest.json', 'risk'),
     ('st-板', 'st-limit', 'st-limit/latest.json', 'board'),
     ('底部爆量', 'bottom-volume', 'bottom-volume/latest.json', 'bottom'),
-    ('横盘爆量', 'sideways-volume', 'sideways-volume/latest.json', 'sideways'),
+    ('多头订单块', 'bullish-ob', 'bullish-ob/latest.json', 'ob'),
 ]
 
 
@@ -59,7 +59,7 @@ def overview_rows(folder, status=None):
         errors = snapshot.get('failures', []) or [r for r in records if r.get('error')]
         if errors:
             note.append(str(errors[0].get('error', ''))[:180])
-        triggers = snapshot.get('triggers', snapshot.get('records', []) if module in ('bottom-volume', 'sideways-volume') else [])
+        triggers = snapshot.get('triggers', snapshot.get('records', []) if module == 'bottom-volume' else [])
         rows.append({'模块': title, '本次运行': labels.get(outcome, '未记录'), '数据状态': health,
                      '行情日期': day or '—', '更新时间（北京）': snapshot.get('run_time_cn', snapshot.get('generated_at_cn', '—')) if valid else '—',
                      '股票池': total, '正常更新': snapshot.get('success_count', snapshot.get('evaluated_count', max(0, total-failed-stale))) if valid else 0,

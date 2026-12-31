@@ -271,8 +271,6 @@ def render_bottom_volume(module='bottom-volume', title='底部爆量', require_l
     with st.expander('筛选规则与数据状态'):
         if require_low:
             st.write('低位：前一交易日收盘在此前250根日线最高/最低区间的底部35%以内。')
-        else:
-            st.write('横盘爆量与底部爆量的唯一区别是取消低位35%筛选；此前250日位置仅供参考，不参与筛选。分类名称沿用底部爆量。')
         st.write('横盘：此前40根日线最高价/最低价−1不超过25%。'
                  'MA20走平：前一交易日MA20相对10个交易日前变化在±3.5%内。计算基线不包含信号当天。')
         st.write('当天收盘涨幅须严格超过5%。当天成交量/此前20根日线均量≥3；3至不足4倍为大幅放量，4至不足5倍为爆量，5倍及以上为极端爆量。')
@@ -322,12 +320,32 @@ def render_overview():
 
 
 st.set_page_config(page_title='股票监控',page_icon='📈',layout='wide')
-module = st.sidebar.radio('监控模块', ['总览', 'Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险', 'st-板', '底部爆量', '横盘爆量'])
+module = st.sidebar.radio('监控模块', ['总览', 'Supertrend', 'SMC', 'SMC-选', 'Supertrend-选', '短线风险', 'st-板', '底部爆量', '多头订单块'])
 if module == '总览':
     render_overview()
     st.stop()
-if module == '横盘爆量':
-    render_bottom_volume('sideways-volume', '横盘爆量', require_low=False)
+if module == '多头订单块':
+    st.title('多头订单块')
+    data = load_json(DATA_DIR/'bullish-ob'/'latest.json')
+    if not data:
+        st.info('等待首次多头订单块扫描')
+        st.stop()
+    st.caption(f"行情日期 {data['latest_date']} · 更新 {data['success_count']}/{data['pool_size']} 只")
+    if data.get('failures'):
+        st.warning('待更新股票 ' + '、'.join(r['ticker'] for r in data['failures']))
+    columns = dict(ticker='代码', company_name='名称', data_date='触发日期', signal='信号', kind='订单块类型',
+                   state='状态', ob_range='订单块区间', close='收盘价', reference='参考低点', entry='首次回踩',
+                   days='跟踪天数', sweep_date='扫荡日期', confirm_date='反弹确认', structure='结构转强',
+                   target='反弹目标', exit_date='退出日期', reason='退出原因', as_of='行情日期')
+    for title, key in [('当日触发记录','triggers'),('扫荡状态','records'),('历史记录（近6个月）','history')]:
+        st.subheader(title)
+        if not data[key]:
+            st.info('暂无记录')
+            continue
+        frame = pd.DataFrame(data[key])
+        if 'stale' in frame:
+            frame.loc[frame.stale == True,'state'] = '待更新'
+        st.dataframe(frame[[k for k in columns if k in frame]].rename(columns=columns), hide_index=True)
     st.stop()
 if module == '底部爆量':
     render_bottom_volume()

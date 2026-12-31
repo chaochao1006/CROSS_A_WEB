@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: '运行范围；all为全部模块，volume-only仅验证两个爆量模块'
+        description: '运行范围；all为全部模块，volume-only仅验证底部爆量'
         type: choice
         options: [all, volume-only]
         default: all
@@ -88,11 +88,11 @@ jobs:
         timeout-minutes: 40
         run: python bottom_volume_monitor.py
 
-      - name: Run sideways-volume mainboard monitor
-        id: sideways
-        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
-        timeout-minutes: 40
-        run: python sideways_volume_monitor.py
+      - name: Run bullish order block monitor
+        id: ob
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' && inputs.scope != 'volume-only' }}
+        timeout-minutes: 35
+        run: python ob_monitor.py
 
       - name: Run Supertrend and SMC for the selected watchlist
         id: selected
@@ -107,7 +107,7 @@ jobs:
       - name: Record module run status
         if: ${{ always() && !cancelled() && (github.event_name != 'schedule' || steps.market_day.outputs.is_open == 'true') }}
         env:
-          MONITOR_OUTCOMES: '{"main":"${{ steps.main.outcome }}","risk":"${{ steps.risk.outcome }}","board":"${{ steps.board.outcome }}","bottom":"${{ steps.bottom.outcome }}","sideways":"${{ steps.sideways.outcome }}","selected":"${{ steps.selected.outcome }}"}'
+          MONITOR_OUTCOMES: '{"main":"${{ steps.main.outcome }}","risk":"${{ steps.risk.outcome }}","board":"${{ steps.board.outcome }}","bottom":"${{ steps.bottom.outcome }}","ob":"${{ steps.ob.outcome }}","selected":"${{ steps.selected.outcome }}"}'
           MONITOR_RUN_URL: '${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'
           MONITOR_SCOPE: '${{ inputs.scope }}'
         run: python monitor_overview.py
@@ -124,8 +124,8 @@ jobs:
           if [ -f data/bottom-volume/latest.json ] && [ -f data/bottom-volume/history.json ]; then
             git add data/bottom-volume/latest.json data/bottom-volume/history.json data/bottom-volume/universe.json
           fi
-          if [ -f data/sideways-volume/latest.json ] && [ -f data/sideways-volume/history.json ]; then
-            git add data/sideways-volume/latest.json data/sideways-volume/history.json data/sideways-volume/universe.json
+          if [ -f data/bullish-ob/latest.json ]; then
+            git add data/bullish-ob/latest.json
           fi
           if [ -f data/st-limit/latest.json ] && [ -f data/st-limit/history.json ]; then
             git add data/st-limit/latest.json data/st-limit/history.json

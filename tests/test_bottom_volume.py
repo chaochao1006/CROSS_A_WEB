@@ -215,21 +215,13 @@ class BottomVolumeTests(unittest.TestCase):
             self.assertEqual(history['module'], 'sideways-volume')
             self.assertEqual(len(history['records']), 1)
 
-    def test_sideways_dashboard_has_own_data_and_no_low_requirement(self):
-        row, _ = evaluate(self.bars(), '2026-12-14', '2026-12-11')
-        row = {**row, 'ticker': '600001', 'company_name': '横盘测试', 'rank': 1}
-        snapshot = {'module': 'sideways-volume', 'schema_version': 1, 'data_date': '2026-12-14',
-                    'low_filter_enabled': False, 'records': [row]}
-        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'SUPER_TREND_DATA_DIR': folder}):
-            target = Path(folder)/'sideways-volume'
-            target.mkdir()
-            (target/'latest.json').write_text(json.dumps(snapshot), encoding='utf-8')
+    def test_removed_sideways_dashboard(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,{'SUPER_TREND_DATA_DIR':folder}):
             app = AppTest.from_file(str(Path(__file__).resolve().parents[1]/'streamlit_app.py')).run(timeout=15)
-            app.sidebar.radio[0].set_value('横盘爆量').run(timeout=15)
+            self.assertNotIn('横盘爆量',app.sidebar.radio[0].options)
+            app.sidebar.radio[0].set_value('多头订单块').run(timeout=15)
             self.assertFalse(app.exception)
-            self.assertEqual(app.title[0].value, '横盘爆量 股票监控')
-            self.assertEqual(app.dataframe[0].value['名称'].tolist(), ['横盘测试'])
-            self.assertTrue(any('取消低位35%筛选' in x.value for x in app.markdown))
+            self.assertIn('等待首次多头订单块扫描',app.info[0].value)
             app.sidebar.radio[0].set_value('底部爆量').run(timeout=15)
             self.assertIn('等待首次底部爆量扫描', app.info[0].value)
 
