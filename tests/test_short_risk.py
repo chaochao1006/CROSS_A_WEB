@@ -73,7 +73,7 @@ class ShortRiskTests(unittest.TestCase):
 
     def test_dashboard_and_exact_pool(self):
         tickers, names = monitor.load_pool(monitor.ROOT/'short_risk_pool.json')
-        self.assertEqual(tickers, ['603690', '600619', '000938', '002008', '603893', '001339', '603906', '002212', '002017', '600171', '002268', '002439', '600850', '003029'])
+        self.assertEqual(tickers, ['603690', '600619', '000938', '002008', '603893', '001339', '603906', '002212', '002017', '600171', '002268', '002439', '600850', '003029', '001270'])
         self.assertEqual(set(names), set(tickers))
         row = {'ticker':'000977', 'company_name':'浪潮信息', 'data_date':'2026-11-17',
                'health':'正常', 'rebound_state':'短线反弹确认', 'rebound_score':6,
